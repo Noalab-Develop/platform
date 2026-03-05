@@ -145,6 +145,20 @@ export const en = {
         ],
       },
       {
+        title: "Information Security Program — Governance, Compliance, and Technical Controls",
+        role: "Security Architect",
+        description:
+          "End-to-end information security program design: corporate policy development aligned with ISO 27001, technical controls implementation covering the OWASP Top 10, and cloud security posture management through AWS Security Hub.",
+        stack: ["ISO 27001", "OWASP Top 10", "AWS Security Hub", "LGPD/GDPR"],
+        highlights: [
+          "Developed the full corporate security policy framework: ISP, access control, incident management, and business continuity policies",
+          "ISO 27001 control mapping and risk treatment plan (RTP) definition by domain, with impact-and-likelihood-based prioritization",
+          "Implemented technical controls for all OWASP Top 10 vulnerabilities, including authentication hardening, injection prevention, CSRF protection, and sensitive data exposure mitigation",
+          "Activated and configured AWS Security Hub with custom compliance rules and baseline deviation alerts across cloud infrastructure",
+          "Defined a vulnerability management process with periodic scanning cycles, CVSSv3-based prioritization, and remediation SLAs by severity",
+        ],
+      },
+      {
         title: "Automotive Production Line Control and Supervision System",
         role: "Architect & Developer",
         description:

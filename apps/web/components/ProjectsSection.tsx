@@ -10,6 +10,7 @@ import {
   SiApacheairflow,
   SiGo,
   SiHashicorp,
+  SiOwasp,
 } from "react-icons/si";
 import type { IconType } from "react-icons";
 
@@ -39,6 +40,7 @@ const TECH_ICONS: Record<string, IconType> = {
   "Apache Airflow": SiApacheairflow,
   "Cofre de Senhas": SiHashicorp,
   "Password Vault": SiHashicorp,
+  "OWASP Top 10": SiOwasp,
 };
 
 function TechTag({ name }: { name: string }) {

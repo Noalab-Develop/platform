@@ -145,6 +145,20 @@ export const pt = {
         ],
       },
       {
+        title: "Programa de Segurança da Informação — Governança, Conformidade e Controles Técnicos",
+        role: "Arquiteto de Segurança",
+        description:
+          "Estruturação de um programa de segurança da informação end-to-end: desde a elaboração de políticas corporativas alinhadas à ISO 27001 até a implementação de controles técnicos para mitigação das principais vulnerabilidades de aplicação e postura de segurança em nuvem via AWS Security Hub.",
+        stack: ["ISO 27001", "OWASP Top 10", "AWS Security Hub", "LGPD"],
+        highlights: [
+          "Elaboração do conjunto de políticas de segurança corporativa: PSI, controle de acesso, gestão de incidentes e continuidade de negócios",
+          "Mapeamento dos controles da ISO 27001 e definição do plano de tratamento de riscos (RTP) por domínio, com priorização baseada em impacto e probabilidade",
+          "Implementação de controles técnicos para as 10 principais vulnerabilidades da OWASP, incluindo autenticação robusta, prevenção a injeção, proteção contra CSRF e mitigação de exposição de dados sensíveis",
+          "Ativação e configuração do AWS Security Hub com regras customizadas de conformidade e alertas para desvios de baseline de segurança na infraestrutura cloud",
+          "Definição de processo de gestão de vulnerabilidades com ciclos de varredura periódica, priorização por CVSSv3 e SLAs de remediação por criticidade",
+        ],
+      },
+      {
         title: "Sistema de Controle e Supervisão de Linha de Produção Automotiva",
         role: "Arquiteto e Desenvolvedor",
         description:
