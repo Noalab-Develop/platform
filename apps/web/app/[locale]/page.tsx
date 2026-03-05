@@ -41,7 +41,6 @@ export default async function LocalePage({
     { href: "servicos", label: t.nav.services },
     { href: "beneficios", label: t.nav.benefits },
     { href: "projetos", label: t.nav.projects },
-    { href: "contato", label: t.nav.contact },
   ];
 
   return (
@@ -83,7 +82,7 @@ export default async function LocalePage({
               </a>
             ))}
             <a
-              href="#contato"
+              href={`mailto:noalabconsulting@protomail.com?subject=${t.cta.emailSubject}&body=${t.cta.emailBody}`}
               className="rounded-full border border-blue-500/40 bg-blue-600/10 px-4 py-2 text-sm font-semibold text-blue-300 transition hover:bg-blue-600 hover:border-blue-600 hover:text-white"
             >
               {t.nav.cta}
