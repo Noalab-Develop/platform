@@ -36,9 +36,9 @@ export const en = {
     },
   ],
   services: {
-    heading: "How we work",
+    heading: "How I work",
     description:
-      "We act as an external CTO, embedding into your team to make critical technical decisions with speed and precision.",
+      "I act as an external CTO, embedding into your team to make critical technical decisions with speed and precision.",
     items: [
       {
         title: "Software Engineering",
@@ -66,7 +66,7 @@ export const en = {
     tag: "Why Noalab",
     heading: "Technical leadership that drives results",
     intro:
-      "We combine strategic vision with technical execution, delivering clarity where teams need it most: architecture, security, and product velocity.",
+      "I combine strategic vision with technical execution, delivering clarity where teams need it most: architecture, security, and product velocity.",
     items: [
       "Technical leadership without the cost of a full-time CTO",
       "Reduction of technical debt and rework",
@@ -80,7 +80,7 @@ export const en = {
     tag: "Let's talk",
     heading: "Ready to structure your technology?",
     description:
-      "Start with a free technical assessment. We identify the main risks and opportunities in your product.",
+      "Start with a free technical assessment. I identify the main risks and opportunities in your product.",
     button: "Request a free assessment",
     trust: "Response within 24h · No commitment",
     emailSubject: "Technical%20Assessment%20-%20Noalab",

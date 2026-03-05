@@ -11,7 +11,7 @@ export const pt = {
     services: "Serviços",
     benefits: "Benefícios",
     contact: "Contato",
-    cta: "Fale conosco",
+    cta: "Fale comigo",
   },
   hero: {
     title: "Liderança técnica para decisões críticas em tecnologia",
@@ -36,9 +36,9 @@ export const pt = {
     },
   ],
   services: {
-    heading: "Como atuamos",
+    heading: "Como atuo",
     description:
-      "Atuamos como CTO externo, integrando-nos à sua equipe para tomar decisões técnicas críticas com velocidade e precisão.",
+      "Atuo como CTO externo, integrando-me à sua equipe para tomar decisões técnicas críticas com velocidade e precisão.",
     items: [
       {
         title: "Engenharia de Software",
@@ -63,10 +63,10 @@ export const pt = {
     ],
   },
   benefits: {
-    tag: "Por que a Noalab",
+    tag: "Por que a Noalab?",
     heading: "Liderança técnica que impulsiona resultados",
     intro:
-      "Combinamos visão estratégica com execução técnica, entregando clareza onde os times precisam mais: arquitetura, segurança e velocidade de produto.",
+      "Combino visão estratégica com execução técnica, entregando clareza onde os times precisam mais: arquitetura, segurança e velocidade de produto.",
     items: [
       "Liderança técnica sem custo de CTO full-time",
       "Redução de dívida técnica e retrabalho",
@@ -80,7 +80,7 @@ export const pt = {
     tag: "Vamos conversar",
     heading: "Pronto para estruturar sua tecnologia?",
     description:
-      "Comece com uma avaliação técnica gratuita. Identificamos os principais riscos e oportunidades do seu produto.",
+      "Comece com uma avaliação técnica gratuita. Identifico os principais riscos e oportunidades do seu produto.",
     button: "Solicitar avaliação gratuita",
     trust: "Resposta em até 24h · Sem compromisso",
     emailSubject: "Avaliação%20Técnica%20-%20Noalab",
