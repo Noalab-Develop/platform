@@ -99,7 +99,7 @@ export const pt = {
         role: "Arquiteto e Desenvolvedor",
         description:
           "Pipeline distribuído para coleta em larga escala de informações de mercado, processamento em lotes e geração de insights via LLM para apoio à decisão estratégica de clientes.",
-        stack: ["Apache Airflow", "Amazon SQS", "Amazon EKS", "Amazon Bedrock", "Python", "Go"],
+        stack: ["Apache Airflow", "Amazon SQS", "Amazon EKS", "Amazon S3", "Amazon Bedrock", "Python", "Go"],
         highlights: [
           "Orquestração via Airflow com execução em pods Go no EKS, provisionados e encerrados por lote",
           "Coleta de alto volume com controle de concorrência e isolamento por empresa",
@@ -112,7 +112,7 @@ export const pt = {
         role: "Arquiteto e Desenvolvedor",
         description:
           "Integração do processo comercial ao Salesforce em contexto de fusão de empresa de telefonia, com automação via RPA para operar sistemas legados sem reescrita e em total conformidade com segurança.",
-        stack: ["RPA", "Salesforce", "Cofre de Senhas"],
+        stack: ["RPA", "IBM Automation", "Salesforce", "OCR", "Single Sign-On", "Cofre de Senhas"],
         highlights: [
           "Execução remota transparente na máquina do atendente do call center",
           "RPA consumindo dados de sistemas legados e alimentando o Salesforce de forma automatizada",
@@ -125,7 +125,7 @@ export const pt = {
         role: "Arquiteto e Desenvolvedor",
         description:
           "Solução de coleta e digitalização de documentos para o processo de aquisição de consórcios, eliminando completamente a necessidade de envio físico de documentos pelos correios.",
-        stack: ["OCR"],
+        stack: ["Node.js", "Python", "OCR"],
         highlights: [
           "Coleta digital dos documentos do cliente com extração automática de dados via OCR",
           "Eliminação total do processo físico de envio de documentos",
@@ -137,7 +137,7 @@ export const pt = {
         role: "Arquiteto e Desenvolvedor",
         description:
           "Algoritmo de extração e consolidação de dados de auditoria a partir de arquivos não estruturados, aplicado ao processo de coleta de soja, com geração automatizada de relatórios completos.",
-        stack: ["Node.js"],
+        stack: ["Node.js", "Python"],
         highlights: [
           "Processamento de arquivos não estruturados de múltiplos formatos e origens",
           "Consolidação automática dos dados extraídos em relatórios de auditoria padronizados",

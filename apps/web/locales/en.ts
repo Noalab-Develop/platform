@@ -99,7 +99,7 @@ export const en = {
         role: "Architect & Developer",
         description:
           "Distributed pipeline for large-scale market data collection, batch processing, and insight generation via LLM to support strategic decision-making.",
-        stack: ["Apache Airflow", "Amazon SQS", "Amazon EKS", "Amazon Bedrock", "Python", "Go"],
+        stack: ["Apache Airflow", "Amazon SQS", "Amazon EKS", "Amazon S3", "Amazon Bedrock", "Python", "Go"],
         highlights: [
           "Airflow orchestration with Go pods on EKS, provisioned and terminated per batch",
           "High-volume collection with concurrency control and per-company isolation",
@@ -112,7 +112,7 @@ export const en = {
         role: "Architect & Developer",
         description:
           "Integration of the commercial process into Salesforce during a telecom company merger, using RPA to operate legacy systems without rewriting them, in full compliance with security policies.",
-        stack: ["RPA", "Salesforce", "Password Vault"],
+        stack: ["RPA", "IBM Automation", "Salesforce", "OCR", "Single Sign-On", "Password Vault"],
         highlights: [
           "Transparent remote execution on call center agent machines",
           "RPA consuming legacy system data and feeding Salesforce automatically",
@@ -125,7 +125,7 @@ export const en = {
         role: "Architect & Developer",
         description:
           "Document collection and digitization solution for the consortium acquisition process, completely eliminating the need for physical document submission by mail.",
-        stack: ["OCR"],
+        stack: ["Node.js", "Python", "OCR"],
         highlights: [
           "Digital document collection with automatic data extraction via OCR",
           "Complete elimination of physical document mailing",
@@ -137,7 +137,7 @@ export const en = {
         role: "Architect & Developer",
         description:
           "Extraction and consolidation algorithm for audit data from unstructured files, applied to the soy collection process, with automated generation of comprehensive audit reports.",
-        stack: ["Node.js"],
+        stack: ["Node.js", "Python"],
         highlights: [
           "Processing of unstructured files from multiple formats and sources",
           "Automatic consolidation of extracted data into standardized audit reports",
