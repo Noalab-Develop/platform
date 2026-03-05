@@ -2,6 +2,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { HeroBanner } from "@/components/HeroBanner";
 import { ServicesCarousel } from "@/components/ServiceCarousel";
+import { ProjectsSection } from "@/components/ProjectsSection";
 import { Reveal } from "@/components/Reveal";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { getDictionary, locales, type Locale } from "@/locales";
@@ -39,6 +40,7 @@ export default async function LocalePage({
   const navItems = [
     { href: "servicos", label: t.nav.services },
     { href: "beneficios", label: t.nav.benefits },
+    { href: "projetos", label: t.nav.projects },
     { href: "contato", label: t.nav.contact },
   ];
 
@@ -167,6 +169,16 @@ export default async function LocalePage({
             </div>
           </Reveal>
         </div>
+      </section>
+
+      {/* Projetos */}
+      <section className="border-t border-white/10 bg-[#071220]">
+        <ProjectsSection
+          tag={t.projects.tag}
+          heading={t.projects.heading}
+          description={t.projects.description}
+          items={t.projects.items}
+        />
       </section>
 
       {/* CTA */}

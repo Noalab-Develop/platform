@@ -10,6 +10,7 @@ export const en = {
   nav: {
     services: "Services",
     benefits: "Benefits",
+    projects: "Projects",
     contact: "Contact",
     cta: "Get in touch",
   },
@@ -86,6 +87,78 @@ export const en = {
     emailSubject: "Technical%20Assessment%20-%20Noalab",
     emailBody:
       "Hello%20Noalab,%0A%0AI%20would%20like%20to%20request%20a%20technical%20assessment%20for%20my%20project.%0A%0ACompany:%0AProduct%20type:%20(SaaS,%20API,%20Marketplace,%20etc)%0AMain%20current%20challenges:%0A%0ALooking%20forward%20to%20hearing%20from%20you.%0A%0AThank%20you!",
+  },
+  projects: {
+    tag: "Featured Projects",
+    heading: "Work that speaks for itself",
+    description:
+      "A selection of complex technical projects where I acted as architect and developer, across different industries and contexts.",
+    items: [
+      {
+        title: "Data Collection Pipeline and AI-Powered Insights",
+        role: "Architect & Developer",
+        description:
+          "Distributed pipeline for large-scale market data collection, batch processing, and insight generation via LLM to support strategic decision-making.",
+        stack: ["Apache Airflow", "Amazon SQS", "Amazon EKS", "Amazon Bedrock", "Python", "Go"],
+        highlights: [
+          "Airflow orchestration with Go pods on EKS, provisioned and terminated per batch",
+          "High-volume collection with concurrency control and per-company isolation",
+          "Intelligent data summarization before LLM submission, significantly reducing token costs",
+          "Delivery of contextualized insights to support client strategic decisions",
+        ],
+      },
+      {
+        title: "Commercial Process Automation with RPA and Salesforce",
+        role: "Architect & Developer",
+        description:
+          "Integration of the commercial process into Salesforce during a telecom company merger, using RPA to operate legacy systems without rewriting them, in full compliance with security policies.",
+        stack: ["RPA", "Salesforce", "Password Vault"],
+        highlights: [
+          "Transparent remote execution on call center agent machines",
+          "RPA consuming legacy system data and feeding Salesforce automatically",
+          "Credentials stored in a password vault with controlled, auditable access",
+          "Project fully validated and approved by the information security team",
+        ],
+      },
+      {
+        title: "Consortium Acquisition Process Digitization via OCR",
+        role: "Architect & Developer",
+        description:
+          "Document collection and digitization solution for the consortium acquisition process, completely eliminating the need for physical document submission by mail.",
+        stack: ["OCR"],
+        highlights: [
+          "Digital document collection with automatic data extraction via OCR",
+          "Complete elimination of physical document mailing",
+          "Full digitization of the acquisition flow, making it faster and more accessible to the end customer",
+        ],
+      },
+      {
+        title: "Intelligent Audit Data Extraction — Agribusiness",
+        role: "Architect & Developer",
+        description:
+          "Extraction and consolidation algorithm for audit data from unstructured files, applied to the soy collection process, with automated generation of comprehensive audit reports.",
+        stack: ["Node.js"],
+        highlights: [
+          "Processing of unstructured files from multiple formats and sources",
+          "Automatic consolidation of extracted data into standardized audit reports",
+          "Significant reduction of manual analysis and data compilation work",
+        ],
+      },
+      {
+        title: "Automotive Production Line Control and Supervision System",
+        role: "Architect & Developer",
+        description:
+          "Real-time monitoring and control system for truck and bus production lines at a major manufacturer, with automatic line stoppage upon operational non-conformity detection.",
+        stack: [".NET", "ASP.NET Web API", "TCP/Sockets", "MQ", "SQL Server", "C++", "OpenProtocol", "RFID", "PLC"],
+        highlights: [
+          "Integration with PLCs, RFID antennas, and operational robots on the production line",
+          "Development of C++ drivers for communication with torque tools and engine block recorders",
+          "Implementation of the proprietary OpenProtocol for line-specific machines",
+          "Visual interface for operators and team leaders to track operations in real time",
+          "Automatic line stoppage when out-of-conformity operation is detected, ensuring full traceability",
+        ],
+      },
+    ],
   },
   footer: {
     rights: "All rights reserved.",
