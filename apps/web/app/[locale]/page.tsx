@@ -45,7 +45,7 @@ export default async function LocalePage({
   ];
 
   return (
-    <main className="min-h-screen bg-[#0A2540] text-white">
+    <main className="min-h-screen bg-[#0A2540] bg-dot-pattern text-white">
 
       {/* Header */}
       <header className="sticky top-0 z-50 bg-[#0A2540]/80 backdrop-blur-md border-b border-white/10">
@@ -101,8 +101,11 @@ export default async function LocalePage({
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-6 sm:grid-cols-3">
           {t.pillars.map(({ label, detail }, i) => (
             <Reveal key={label} direction="up" delay={i * 120}>
-              <div className="flex flex-col gap-2">
-                <span className="block h-px w-8 bg-blue-500" />
+              <div className="flex flex-col gap-3">
+                <span className="font-mono text-[10px] uppercase tracking-widest text-blue-400/60 select-none">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="block h-px w-8 bg-blue-500/60" />
                 <h3 className="text-sm font-semibold text-white">{label}</h3>
                 <p className="text-sm text-gray-400 leading-relaxed">{detail}</p>
               </div>
