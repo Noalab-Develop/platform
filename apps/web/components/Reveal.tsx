@@ -25,7 +25,7 @@ export function Reveal({
     <div
       ref={ref as React.Ref<HTMLDivElement>}
       className={`reveal-${direction} ${isVisible ? "is-visible" : ""} ${className}`}
-      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+      style={delay ? { transitionDelay: isVisible ? `${delay}ms` : "0ms" } : undefined}
     >
       {children}
     </div>
