@@ -82,7 +82,7 @@ export default async function LocalePage({
               </a>
             ))}
             <a
-              href={`mailto:noalabconsulting@protomail.com?subject=${t.cta.emailSubject}&body=${t.cta.emailBody}`}
+              href={`mailto:noalabconsulting@protonmail.com?subject=${t.cta.emailSubject}&body=${t.cta.emailBody}`}
               className="rounded-full border border-blue-500/40 bg-blue-600/10 px-4 py-2 text-sm font-semibold text-blue-300 transition hover:bg-blue-600 hover:border-blue-600 hover:text-white"
             >
               {t.nav.cta}
@@ -197,7 +197,7 @@ export default async function LocalePage({
               {t.cta.description}
             </p>
             <a
-              href={`mailto:noalabconsulting@protomail.com?subject=${t.cta.emailSubject}&body=${t.cta.emailBody}`}
+              href={`mailto:noalabconsulting@protonmail.com?subject=${t.cta.emailSubject}&body=${t.cta.emailBody}`}
               className="mt-8 inline-block rounded-full bg-blue-600 px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-500 hover:shadow-blue-500/30"
             >
               {t.cta.button}
@@ -220,10 +220,10 @@ export default async function LocalePage({
               </a>
             ))}
             <a
-              href="mailto:noalabconsulting@protomail.com"
+              href="mailto:noalabconsulting@protonmail.com"
               className="transition hover:text-gray-300"
             >
-              noalabconsulting@protomail.com
+              noalabconsulting@protonmail.com
             </a>
           </div>
         </div>
