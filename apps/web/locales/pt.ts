@@ -1,105 +1,135 @@
 export const pt = {
   meta: {
-    title: "Noalab | CTO as a Service – Engenharia, Segurança, Integrações",
+    title: "José Henrique de Sousa Albano — Senior Software Engineer | IA e Segurança",
     description:
-      "CTO as a Service para acelerar sua tecnologia com engenharia de software, arquitetura, integrações e segurança da informação.",
+      "José Henrique de Sousa Albano, Senior Software Engineer em Florianópolis: sistemas de IA seguros (LLMs, RAG, agentes e guardrails), Python, Go, AWS e segurança da informação. Projetos detalhados e estudos atuais.",
   },
-  brand: {
-    tagline: "CTO as a Service",
-  },
-  nav: {
-    services: "Serviços",
-    benefits: "Benefícios",
-    projects: "Projetos",
-    contact: "Contato",
-    cta: "Fale comigo",
-  },
-  hero: {
-    title: "Liderança técnica para decisões críticas em tecnologia",
-    subtitle:
-      "Apoio estratégico para acelerar seu negócio, reduzir riscos e aumentar resultados.",
-  },
-  pillars: [
-    {
-      label: "Expertise técnica sênior",
-      detail:
-        "Liderança com experiência real em produtos escaláveis e times de engenharia de alta performance.",
-    },
-    {
-      label: "Flexibilidade sob demanda",
-      detail:
-        "Disponível quando você precisa, sem overhead de contratação ou vínculo empregatício.",
-    },
-    {
-      label: "Estratégia orientada a resultado",
-      detail:
-        "Decisões técnicas alinhadas diretamente ao crescimento e aos objetivos do negócio.",
-    },
-  ],
-  services: {
-    heading: "Como atuo",
-    description:
-      "Atuo como CTO externo, integrando-me à sua equipe para tomar decisões técnicas críticas com velocidade e precisão.",
-    items: [
-      {
-        title: "Engenharia de Software",
-        description:
-          "Definição de padrões, revisão de arquitetura e direcionamento técnico para times de produto que precisam evoluir com qualidade e velocidade.",
-      },
-      {
-        title: "Arquitetura de Software",
-        description:
-          "Sistemas escaláveis, resilientes e de baixo custo operacional — projetados desde o início para suportar crescimento sem reescritas.",
-      },
-      {
-        title: "Integrações",
-        description:
-          "Conexão confiável entre APIs, webhooks, filas e pipelines de dados com segurança, rastreabilidade e tolerância a falhas.",
-      },
-      {
-        title: "Segurança da Informação",
-        description:
-          "Autenticação, autorização, criptografia e conformidade com LGPD — proteção aplicada na camada certa, não como afterthought.",
-      },
-    ],
-  },
-  benefits: {
-    tag: "Por que a Noalab?",
-    heading: "Liderança técnica que impulsiona resultados",
+  site: {
+    brand: "Noalab",
+    author: "José Henrique de Sousa Albano",
+    tagline: "Senior Software Engineer | Sistemas de IA seguros: LLMs, RAG, agentes de IA e guardrails | Python, Go | AWS | Segurança da Informação",
     intro:
-      "Combino visão estratégica com execução técnica, entregando clareza onde os times precisam mais: arquitetura, segurança e velocidade de produto.",
-    items: [
-      "Liderança técnica sem custo de CTO full-time",
-      "Redução de dívida técnica e retrabalho",
-      "Arquitetura preparada para escala",
-      "Segurança aplicada desde a concepção do produto",
-      "Tomada de decisão técnica mais rápida e assertiva",
-      "Visão estratégica independente de fornecedores",
+      "Diário dos projetos que construí e do que estou estudando: o problema, como resolvi, as tecnologias e o que aprendi.",
+    nav: { projects: "Projetos", studies: "Estudos", about: "Sobre" },
+    sections: {
+      studies: "Estudando agora",
+      projects: "Projetos",
+      tags: "Temas",
+      links: "Links",
+      about: "Sobre",
+      other: "Sem data",
+    },
+    count: { one: "projeto", many: "projetos" },
+    studiesEmpty: "Em breve: anotações sobre o que estou estudando.",
+    aboutShort:
+      "Sou José Henrique, engenheiro de software com mais de 13 anos de experiência em sistemas distribuídos, IA aplicada e segurança da informação. A Noalab é a minha consultoria.",
+    about: [
+      "Sou José Henrique de Sousa Albano, Senior Software Engineer com mais de 13 anos de experiência. Comecei com sistemas industriais de missão crítica na T-Systems, passei por consultoria na Deloitte, Grant Thornton e EY, e na Harmo evoluí de Back End Developer para Principal Engineer, liderando a arquitetura de uma plataforma SaaS com IA generativa. Hoje sou Python Developer na Zallpy Digital.",
+      "Trabalho principalmente com backend e sistemas distribuídos em Python, Go e Node.js, IA aplicada com LLMs, RAG e agentes, e segurança desde o design. Sou tecnólogo em Segurança da Informação e pós-graduado em Inteligência Artificial e Machine Learning.",
+      "A Noalab é a minha consultoria. Por ela atuo em arquitetura, integrações, segurança e IA para empresas que precisam de liderança técnica sem contratar um CTO em tempo integral.",
+      "Este site é o meu diário de engenharia: os projetos em que atuei, como foram feitos e o que estou estudando agora.",
     ],
+    facts: [
+      { label: "Localização", value: "Florianópolis, SC" },
+      { label: "Atuação", value: "Engenheiro de software · backend, IA aplicada e segurança" },
+      { label: "Formação", value: "Tecnólogo em Segurança da Informação (FATEC) · Pós-graduação em Inteligência Artificial e Machine Learning (PUC Minas)" },
+      { label: "Idiomas", value: "Português (nativo) · Inglês (avançado) · Francês (B1) · Espanhol (A2)" },
+    ],
+    timelineTitle: "Trajetória",
+    timeline: [
+      { period: "jun/2026 – atual", place: "Zallpy Digital", role: "Python Developer", detail: "Serviços em Python que integram APIs da AWS, Azure e GCP para coletar dados de recursos e custos, sinalizar recursos ociosos e orientar decisões de rightsizing. Alocado em uma empresa global de software, em squads distribuídos que trabalham em inglês." },
+      { period: "jan/2023 – atual", place: "Noalab", role: "Founder", detail: "Minha consultoria de engenharia, pela qual presto serviços de software e cloud como PJ." },
+      { period: "jan/2023 – jun/2026", place: "Harmo", role: "Back End Developer (2023–2024) → Principal Engineer (2025–2026)", detail: "Arquitetura e engenharia de uma plataforma SaaS de Feedback Intelligence com IA generativa: pipelines no Airflow, microsserviços em Go no Kubernetes, integrações em Node.js/TypeScript, agentes no Amazon Bedrock (Claude), RAG com pgvector e liderança de um time de 6 desenvolvedores." },
+      { period: "dez/2021 – out/2022", place: "EY", role: "Senior Consultant, FAAS Technology → TI Manager", detail: "Tecnologia em serviços financeiros: conciliação para bancos e plataformas reguladas." },
+      { period: "fev/2020 – nov/2021", place: "Grant Thornton", role: "Senior Technology Consultant", detail: "Mapeamento de processos, definição de arquitetura, portais e soluções de negócio, extração de dados e gestão de time de desenvolvimento web e APIs." },
+      { period: "set/2018 – fev/2020", place: "Deloitte", role: "Business Analyst → Technology and Digital Transformation Consultant", detail: "Automação de processos de negócio, integração entre sistemas legados, provas de conceito e propostas técnicas." },
+      { period: "nov/2013 – set/2018", place: "T-Systems do Brasil", role: "Intern → System Analyst", detail: "Sistemas .NET de missão crítica para automação industrial, com integração a CLPs e drivers de comunicação TCP/IP e serial." },
+    ],
+    tagTitle: "Tema",
+    contact: "Contato",
+    rights: "Todos os direitos reservados.",
   },
-  cta: {
-    tag: "Vamos conversar",
-    heading: "Pronto para estruturar sua tecnologia?",
-    description:
-      "Comece com uma avaliação técnica gratuita. Identifico os principais riscos e oportunidades do seu produto.",
-    button: "Solicitar avaliação gratuita",
-    trust: "Resposta em até 24h · Sem compromisso",
-    emailSubject: "Avaliação%20Técnica%20-%20Noalab",
-    emailBody:
-      "Olá%20Noalab,%0A%0AGostaria%20de%20solicitar%20uma%20avaliação%20técnica%20para%20meu%20projeto.%0A%0AEmpresa:%0ATipo%20de%20produto:%20(SaaS,%20API,%20Marketplace,%20etc)%0APrincipais%20desafios%20atuais:%0A%0AFico%20no%20aguardo.%0A%0AObrigado!",
+  project: {
+    role: "Papel",
+    period: "Período",
+    problem: "Problema",
+    solution: "Solução",
+    tech: "Tecnologias",
+    implementation: "Implementação",
+    results: "Resultados",
+    back: "Voltar",
   },
-  projects: {
-    tag: "Projetos Relevantes",
-    heading: "Trabalhos que falam por si",
-    description:
-      "Uma seleção de projetos técnicos complexos em que atuei como arquiteto e desenvolvedor, em diferentes setores e contextos.",
-    items: [
+  projects: [
       {
+        slug: "galeria-moderacao-nextjs",
+        period: "2026",
+        year: 2026,
+        tags: [
+          "nextjs",
+          "typescript",
+          "seguranca",
+          "vercel",
+        ],
+        title: "Galeria de fotos com upload e moderação em Next.js",
+        role: "Desenvolvedor",
+        description: "Evolução e correção de uma aplicação web de galeria de fotos com upload de mídia, painel administrativo e fluxo de moderação, publicada na Vercel com Vercel Blob.",
+        problem: "O build de produção falhava por erros de tipagem e incompatibilidades com o SDK de upload, e qualquer arquivo enviado ia direto para a galeria pública, sem moderação.",
+        solution: "Corrigi o build e a integração com o Vercel Blob e criei um fluxo de moderação: novos arquivos vão para uma área pendente e só aparecem na galeria depois de aprovados no painel administrativo.",
+        results: [
+          "Build de produção estável na Vercel.",
+          "Nenhuma mídia chega à galeria pública sem aprovação.",
+          "Segredos do Blob mantidos apenas no servidor.",
+          "Próximo passo de segurança mapeado: URL pública difícil de adivinhar não garante privacidade, então a proteção rigorosa pede Blob privado com rota autenticada.",
+        ],
+        implementation: [
+          "Diagnostiquei e corrigi as falhas de tipagem que quebravam o build de produção, validando com checagem de tipos (tsc).",
+          "Ajustei a integração com o Vercel Blob para buscar metadados com a função head, em vez de depender de propriedades que não vêm no retorno da listagem.",
+          "Corrigi incompatibilidades de versão e os callbacks exigidos pelo SDK de upload.",
+          "Criei o fluxo de moderação: uploads vão para uma área pendente, a galeria pública lista só arquivos aprovados e o painel administrativo permite aprovar, publicar ou excluir.",
+          "Protegi o caminho público contra publicação direta por upload e preservei as mídias existentes durante a mudança de fluxo.",
+          "Padronizei o acesso às variáveis de ambiente do Blob no servidor, sem expor segredos ao navegador.",
+        ],
+        stack: [
+          "Next.js 14",
+          "React",
+          "TypeScript",
+          "Vercel",
+          "Vercel Blob",
+          "Route Handlers",
+        ],
+        highlights: [
+          "Correção de falhas de tipagem e de compatibilidade com o SDK que quebravam o build",
+          "Fluxo de moderação com área pendente e painel administrativo",
+          "Segredos do Blob acessados apenas no servidor",
+        ],
+      },
+      {
+        slug: "pipeline-insights-ia",
+        period: "2023 – 2026",
+        year: 2026,
+        tags: ["ia", "llms", "pipelines-de-dados", "aws"],
         title: "Pipeline de Coleta de Dados e Geração de Insights com IA",
         role: "Arquiteto e Desenvolvedor",
         description:
           "Pipeline distribuído para coleta em larga escala de informações de mercado, processamento em lotes e geração de insights via LLM para apoio à decisão estratégica de clientes.",
-        stack: ["Apache Airflow", "Amazon SQS", "Amazon EKS", "Amazon S3", "Amazon Bedrock", "Python", "Go"],
+        problem:
+          "Clientes precisavam tomar decisões estratégicas com base em um grande volume de informações de mercado espalhadas em várias fontes. Analisar esses dados manualmente era inviável, e enviar tudo para um LLM sairia caro demais.",
+        solution:
+          "Um pipeline distribuído que coleta os dados em larga escala, processa em lotes, resume o conteúdo antes de chamar o modelo e entrega insights contextualizados para cada cliente.",
+        results: [
+          "Redução significativa do custo em tokens com o resumo antes do LLM.",
+          "Coleta de alto volume com isolamento dos dados de cada empresa.",
+          "Insights contextualizados entregues para apoiar as decisões estratégicas dos clientes.",
+        ],
+        implementation: [
+          "O Airflow orquestra os pipelines por lote: lê do S3 a lista de fontes a coletar de cada empresa e dispara a coleta.",
+          "Para cada lote, o Airflow provisiona pods em Go no EKS que fazem a coleta em paralelo, com controle de concorrência, e são encerrados ao final do lote, então só há custo quando há trabalho.",
+          "Os dados coletados vão para uma fila SQS, que desacopla a coleta da gravação, absorve picos e permite reprocessar o que falhou; um consumidor grava tudo no PostgreSQL, separado por empresa.",
+          "Um processador em Python aplica map reduce antes do LLM: resume os dados em lotes (map) e consolida os resumos (reduce), reduzindo bastante o consumo de tokens.",
+          "No Amazon Bedrock, agentes por empresa usam o Claude com saída estruturada para classificar o sentimento e extrair temas, elogios e reclamações.",
+          "Os resultados viram insights com pontos de atenção e sugestões de melhoria para cada cliente; as respostas geradas pela IA passam por revisão humana antes de qualquer publicação.",
+        ],
+        stack: ["Apache Airflow", "Amazon SQS", "Amazon EKS", "Amazon S3", "Amazon Bedrock", "Python", "Go", "PostgreSQL"],
         highlights: [
           "Orquestração via Airflow com execução em pods Go no EKS, provisionados e encerrados por lote",
           "Coleta de alto volume com controle de concorrência e isolamento por empresa",
@@ -108,11 +138,32 @@ export const pt = {
         ],
       },
       {
+        slug: "automacao-rpa-salesforce",
+        period: "2019",
+        year: 2019,
+        tags: ["rpa", "automacao", "integracoes", "seguranca"],
         title: "Automação de Processo Comercial com RPA e Salesforce",
         role: "Arquiteto e Desenvolvedor",
         description:
           "Integração do processo comercial ao Salesforce em contexto de fusão de empresa de telefonia, com automação via RPA para operar sistemas legados sem reescrita e em total conformidade com segurança.",
-        stack: ["RPA", "IBM Automation", "Salesforce", "OCR", "Single Sign-On", "Cofre de Senhas"],
+        problem:
+          "Na fusão de uma empresa de telefonia, o processo comercial precisava passar a operar no Salesforce, mas os dados continuavam em sistemas legados que não podiam ser reescritos, e qualquer solução precisava ser aprovada pelo time de segurança.",
+        solution:
+          "Automação com RPA para operar os sistemas legados sem reescrita e alimentar o Salesforce, executando de forma transparente na máquina do atendente, com credenciais protegidas em cofre de senhas.",
+        results: [
+          "SLA médio de atendimento reduzido de cerca de 3 horas para 15 minutos.",
+          "Processo comercial integrado ao Salesforce sem reescrever os sistemas legados.",
+          "Credenciais com acesso controlado e auditável, e projeto aprovado pelo time de segurança.",
+        ],
+        implementation: [
+          "Um trigger no Salesforce, acionado durante o atendimento, envia uma requisição HTTP que dispara o robô remotamente na máquina do atendente.",
+          "O robô faz login nos sistemas legados via Single Sign-On, com credenciais guardadas no cofre de senhas da própria empresa, com acesso controlado e auditável.",
+          "Nos sistemas legados, o robô busca a ficha de cadastro e os dados do cliente, como pacote contratado e endereço.",
+          "Os dados coletados são enviados ao Salesforce e preenchem o atendimento automaticamente, sem digitação manual.",
+          "Tudo roda de forma transparente para o atendente, que segue o atendimento direto no Salesforce.",
+          "A solução completa foi validada e aprovada pelo time de segurança da informação antes de entrar em produção.",
+        ],
+        stack: ["RPA", "WDG / IBM Automation", "Salesforce", "Single Sign-On", "Cofre de Senhas"],
         highlights: [
           "Execução remota transparente na máquina do atendente do call center",
           "RPA consumindo dados de sistemas legados e alimentando o Salesforce de forma automatizada",
@@ -121,11 +172,31 @@ export const pt = {
         ],
       },
       {
+        slug: "ocr-consorcios",
+        period: "2021",
+        year: 2021,
+        tags: ["ocr", "integracoes", "no-code"],
         title: "Digitalização do Processo de Aquisição de Consórcios via OCR",
         role: "Arquiteto e Desenvolvedor",
         description:
           "Solução de coleta e digitalização de documentos para o processo de aquisição de consórcios, eliminando completamente a necessidade de envio físico de documentos pelos correios.",
-        stack: ["Node.js", "Python", "OCR"],
+        problem:
+          "O processo de aquisição de consórcios dependia do envio físico de documentos pelos correios, o que deixava o fluxo lento, caro e pouco acessível para o cliente.",
+        solution:
+          "Uma plataforma de aquisição digital construída na Sydle (no-code), com coleta dos documentos do cliente, extração automática dos dados por OCR via API e indexação no Elasticsearch.",
+        results: [
+          "Tempo do processo reduzido de dias para horas.",
+          "Fim do uso de papel e do envio de documentos pelos correios.",
+          "Fluxo de aquisição totalmente digital e mais acessível ao cliente final.",
+        ],
+        implementation: [
+          "O cliente envia os documentos pela plataforma construída na Sydle, onde montamos todo o fluxo de aquisição.",
+          "Rotinas em Python coletam os arquivos recebidos e os organizam para processamento.",
+          "Integrações em Node.js enviam cada arquivo ao motor de OCR por API. A arquitetura permitia trocar de motor via API; usamos o de um fornecedor terceiro, que devolvia um JSON com os dados necessários.",
+          "Os dados extraídos são indexados no Elasticsearch e ficam disponíveis para consulta no processo de aquisição.",
+          "Com isso, o fluxo passou a ser totalmente digital, sem papel e sem envio pelos correios.",
+        ],
+        stack: ["Sydle (no-code)", "Node.js", "Python", "OCR via API", "Elasticsearch"],
         highlights: [
           "Coleta digital dos documentos do cliente com extração automática de dados via OCR",
           "Eliminação total do processo físico de envio de documentos",
@@ -133,11 +204,33 @@ export const pt = {
         ],
       },
       {
+        slug: "extracao-dados-auditoria",
+        period: "2021",
+        year: 2021,
+        tags: ["extracao-de-dados", "machine-learning", "nlp", "automacao"],
         title: "Extração Inteligente de Dados de Auditoria — Agronegócio",
         role: "Arquiteto e Desenvolvedor",
         description:
           "Algoritmo de extração e consolidação de dados de auditoria a partir de arquivos não estruturados, aplicado ao processo de coleta de soja, com geração automatizada de relatórios completos.",
-        stack: ["Node.js", "Python"],
+        problem:
+          "Na auditoria dos fornecedores de soja, os dados chegavam de fornecedores e auditores, principalmente em planilhas Excel, sem nenhum padrão de nomenclatura. Reunir e organizar todas as informações levava meses.",
+        solution:
+          "Um pipeline em Python que lê as planilhas, identifica cada coluna mesmo com nomes diferentes, combinando um dicionário de colunas com técnicas de similaridade de texto e machine learning, e consolida tudo em uma base central para gerar os relatórios de auditoria.",
+        results: [
+          "Dados de todos os fornecedores centralizados e organizados em um só lugar.",
+          "Menos tempo para reunir as informações, que antes levava meses; o envio continuou dependendo de fornecedores e auditores, então o maior ganho foi a centralização.",
+          "Relatórios de auditoria padronizados.",
+        ],
+        implementation: [
+          "As planilhas Excel enviadas por fornecedores e auditores são lidas com pandas e openpyxl, uma aba de cada vez.",
+          "Os nomes das colunas são normalizados: minúsculas, sem acentos, sem pontuação e sem espaços extras, para que variações simples virem o mesmo texto.",
+          "Um dicionário de colunas mapeia as nomenclaturas conhecidas para cada campo padrão. Esse dicionário foi o centro do projeto e o maior desafio, porque os arquivos não seguiam nenhum padrão.",
+          "Quando um nome não estava no dicionário, o algoritmo buscava o campo mais provável com fuzzy matching (fuzzywuzzy) e com similaridade de cosseno sobre TF-IDF (scikit-learn).",
+          "O conteúdo das colunas também era usado como pista: expressões regulares e regras reconheciam padrões como datas, CNPJ e valores numéricos, confirmando ou corrigindo o mapeamento.",
+          "Correspondências com baixa confiança iam para revisão humana; cada confirmação era adicionada ao dicionário, que ficava mais completo a cada rodada.",
+          "Os dados extraídos eram consolidados em uma base central e usados para gerar os relatórios padronizados de auditoria dos fornecedores de soja.",
+        ],
+        stack: ["Python", "pandas", "openpyxl", "scikit-learn", "fuzzywuzzy", "Node.js", "Excel"],
         highlights: [
           "Processamento de arquivos não estruturados de múltiplos formatos e origens",
           "Consolidação automática dos dados extraídos em relatórios de auditoria padronizados",
@@ -145,11 +238,32 @@ export const pt = {
         ],
       },
       {
+        slug: "programa-seguranca-informacao",
+        period: "2023 – 2026",
+        year: 2026,
+        tags: ["seguranca", "iso-27001", "owasp", "aws"],
         title: "Programa de Segurança da Informação — Governança, Conformidade e Controles Técnicos",
         role: "Arquiteto de Segurança",
         description:
           "Estruturação de um programa de segurança da informação end-to-end: desde a elaboração de políticas corporativas alinhadas à ISO 27001 até a implementação de controles técnicos para mitigação das principais vulnerabilidades de aplicação e postura de segurança em nuvem via AWS Security Hub.",
-        stack: ["ISO 27001", "OWASP Top 10", "AWS Security Hub", "LGPD"],
+        problem:
+          "Uma startup de pequeno porte, focada em inteligência de feedback, precisava estruturar a segurança da informação do zero: não havia políticas formais, os riscos não estavam mapeados e a aplicação e a nuvem precisavam de controles contra as vulnerabilidades mais comuns.",
+        solution:
+          "Um programa de segurança completo: políticas corporativas alinhadas à ISO 27001, plano de tratamento de riscos, controles para o OWASP Top 10 e monitoramento da postura de segurança na AWS com o Security Hub.",
+        results: [
+          "Conjunto de políticas de segurança alinhado à ISO 27001 em vigor.",
+          "Riscos mapeados e priorizados, com plano de tratamento por domínio.",
+          "Controles técnicos para o OWASP Top 10 na aplicação.",
+          "Monitoramento contínuo da conformidade da infraestrutura na AWS, com alertas para desvios de baseline.",
+        ],
+        implementation: [
+          "Escrevi o conjunto de políticas com base na ISO 27001: política de segurança da informação, controle de acesso, gestão de incidentes e continuidade de negócios.",
+          "Mapeei os controles da ISO 27001 e defini o plano de tratamento de riscos por domínio, priorizado por impacto e probabilidade.",
+          "Implementei controles para os 10 riscos do OWASP Top 10, como controle de acesso, autenticação robusta, prevenção a injeção, proteção contra CSRF e contra exposição de dados sensíveis.",
+          "Ativei o AWS Security Hub com os padrões AWS Foundational Security Best Practices e CIS AWS Foundations Benchmark, com foco em regras como MFA na conta root, buckets S3 sem acesso público, CloudTrail ativo, criptografia em repouso, security groups sem portas administrativas abertas para a internet e políticas IAM sem permissões curinga.",
+          "Defini o processo de gestão de vulnerabilidades, com varreduras periódicas, priorização por CVSS v3 e SLAs de correção por criticidade.",
+        ],
+        stack: ["ISO 27001", "OWASP Top 10", "AWS Security Hub", "CIS AWS Benchmark", "LGPD"],
         highlights: [
           "Elaboração do conjunto de políticas de segurança corporativa: PSI, controle de acesso, gestão de incidentes e continuidade de negócios",
           "Mapeamento dos controles da ISO 27001 e definição do plano de tratamento de riscos (RTP) por domínio, com priorização baseada em impacto e probabilidade",
@@ -159,11 +273,31 @@ export const pt = {
         ],
       },
       {
+        slug: "controle-linha-producao",
+        period: "2013 – 2018",
+        year: 2018,
+        tags: ["industria-4-0", "automacao-industrial", "integracoes"],
         title: "Sistema de Controle e Supervisão de Linha de Produção Automotiva",
         role: "Arquiteto e Desenvolvedor",
         description:
           "Sistema de monitoramento e controle em tempo real das linhas de produção de caminhões e ônibus em grande montadora, com parada automática da linha em caso de não conformidade operacional.",
-        stack: [".NET", "ASP.NET Web API", "TCP/Sockets", "MQ", "SQL Server", "C++", "OpenProtocol", "RFID", "CLP"],
+        problem:
+          "As linhas de produção de caminhões e ônibus de uma grande montadora precisavam de supervisão em tempo real, e uma operação fora de conformidade podia seguir adiante sem ser detectada.",
+        solution:
+          "Um sistema de supervisão e controle integrado aos equipamentos de toda a fábrica, que acompanha cada operação em tempo real e para a linha automaticamente quando detecta uma falha.",
+        results: [
+          "Supervisão em tempo real em todas as linhas da fábrica.",
+          "Nenhuma peça segue na linha com aperto fora do especificado sem conferência e correção.",
+          "Rastreabilidade das operações e base para a iniciativa de Indústria 4.0.",
+        ],
+        implementation: [
+          "Um middleware se comunica via TCP com os CLPs, as antenas RFID e os equipamentos, centralizando as coletas.",
+          "Drivers em C++ conversam diretamente com as apertadeiras e as gravadoras de bloco de motor, via HTTP e pelo protocolo OpenProtocol.",
+          "O sistema principal em ASP.NET (.NET) é um site com interface para acompanhar as coletas dos equipamentos e o status de funcionamento.",
+          "Quando há falha, como um aperto fora do especificado, o sistema sinaliza o CLP e a linha para. Ela só volta depois da conferência do aperto e da correção ou do reaperto.",
+          "O sistema foi expandido para a fábrica inteira: motor, câmbio, chassi, cabines, eixos e as demais peças de caminhões e ônibus. A última linha automatizada antes da minha saída foi a de montagem de caminhões, como parte da iniciativa de Indústria 4.0.",
+        ],
+        stack: [".NET", "ASP.NET", "C++", "OpenProtocol", "TCP/Sockets", "MQ", "SQL Server", "RFID", "CLP"],
         highlights: [
           "Integração com CLPs, antenas RFID e robôs operacionais da linha de produção",
           "Desenvolvimento de drivers em C++ para comunicação com apertadeiras e gravadoras de blocos de motor",
@@ -172,12 +306,5 @@ export const pt = {
           "Parada automática da linha ao detectar operação fora de conformidade, garantindo rastreabilidade",
         ],
       },
-    ],
-  },
-  footer: {
-    rights: "Todos os direitos reservados.",
-  },
-  imageAlt: {
-    benefits: "Decisões técnicas estratégicas",
-  },
+  ],
 };

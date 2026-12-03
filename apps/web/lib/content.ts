@@ -1,0 +1,391 @@
+import { getDictionary, type Locale } from "@/locales";
+
+type Text = Record<Locale, string>;
+
+export interface Study {
+  slug: string;
+  /** AAAA-MM-DD */
+  date: string;
+  title: Text;
+  summary: Text;
+  tags: Record<Locale, string[]>;
+  /** Parágrafos do texto */
+  body: Record<Locale, string[]>;
+}
+
+/**
+ * Anotações de estudo. Para publicar uma nova, adicione um item aqui.
+ * Exemplo:
+ * {
+ *   slug: "langgraph-na-pratica",
+ *   date: "2026-12-10",
+ *   title: { pt: "LangGraph na prática", en: "LangGraph in practice" },
+ *   summary: { pt: "...", en: "..." },
+ *   tags: { pt: ["ia", "agentes"], en: ["ai", "agents"] },
+ *   body: { pt: ["Parágrafo 1", "Parágrafo 2"], en: ["Paragraph 1", "Paragraph 2"] },
+ * },
+ */
+export const studies: Study[] = [
+{
+  "slug": "agentes-de-codigo-em-paralelo",
+  "date": "2026-12-03",
+  "title": {
+    "pt": "Agentes de programação em paralelo: tmux, SSH e Git worktrees",
+    "en": "Parallel coding agents: tmux, SSH and Git worktrees"
+  },
+  "summary": {
+    "pt": "Como organizar vários agentes de IA trabalhando ao mesmo tempo no mesmo projeto sem um atrapalhar o outro.",
+    "en": "How to organize several AI agents working at the same time on the same project without stepping on each other."
+  },
+  "tags": {
+    "pt": [
+      "agentes",
+      "produtividade",
+      "git"
+    ],
+    "en": [
+      "agents",
+      "productivity",
+      "git"
+    ]
+  },
+  "body": {
+    "pt": [
+      "Estou estudando como usar agentes de programação em paralelo como apoio ao ciclo de desenvolvimento, cada um com uma responsabilidade: backend, frontend, testes, infraestrutura e revisão.",
+      "O tmux mantém as sessões dos agentes vivas mesmo se o terminal fechar, em máquina local ou remota, e o SSH permite acompanhar tarefas longas de qualquer lugar.",
+      "Para evitar conflitos, cada agente trabalha em um Git worktree próprio: um diretório separado, ligado a um branch diferente do mesmo repositório. Assim dois agentes não editam o mesmo arquivo ao mesmo tempo.",
+      "O ponto que não muda: a revisão e a decisão de integrar o que cada agente produziu continuam sendo humanas."
+    ],
+    "en": [
+      "I'm studying how to use coding agents in parallel to support the development cycle, each with one responsibility: backend, frontend, tests, infrastructure and review.",
+      "tmux keeps agent sessions alive even if the terminal closes, on a local or remote machine, and SSH lets me follow long tasks from anywhere.",
+      "To avoid conflicts, each agent works in its own Git worktree: a separate directory tied to a different branch of the same repository. That way two agents never edit the same file at the same time.",
+      "What doesn't change: reviewing and deciding what to merge from each agent remains a human job."
+    ]
+  }
+},
+{
+  "slug": "apis-financeiras-pix-cobranca",
+  "date": "2026-12-03",
+  "title": {
+    "pt": "APIs financeiras: Pix, boletos e cobrança recorrente",
+    "en": "Financial APIs: Pix, boletos and recurring billing"
+  },
+  "summary": {
+    "pt": "Comparando plataformas de cobrança e infraestrutura bancária por API, como Asaas e Stark Bank, para integrar pagamentos a um produto.",
+    "en": "Comparing billing platforms and API banking infrastructure, such as Asaas and Stark Bank, to integrate payments into a product."
+  },
+  "tags": {
+    "pt": [
+      "integracoes",
+      "pagamentos",
+      "apis"
+    ],
+    "en": [
+      "integrations",
+      "payments",
+      "apis"
+    ]
+  },
+  "body": {
+    "pt": [
+      "Analisei APIs financeiras como Stark Bank e Asaas para integrar pagamentos a um produto: Pix, boletos, transferências, pagamentos e cartões.",
+      "Recursos que pesam na escolha: cobrança recorrente, split de pagamentos entre recebedores e automação financeira, como conciliação e notificações por webhook.",
+      "A diferença principal está no tipo de plataforma: algumas são voltadas à cobrança comercial, com foco em emitir e receber cobranças; outras funcionam como infraestrutura bancária integrada ao produto, para movimentar dinheiro dentro da própria aplicação.",
+      "A escolha depende do que o produto precisa fazer com o dinheiro, e não só do preço por transação."
+    ],
+    "en": [
+      "I analyzed financial APIs such as Stark Bank and Asaas to integrate payments into a product: Pix, boletos, transfers, payments and cards.",
+      "Features that matter for the choice: recurring billing, payment splitting between recipients and financial automation, such as reconciliation and webhook notifications.",
+      "The main difference is the kind of platform: some focus on commercial billing, issuing and collecting charges; others work as banking infrastructure embedded in the product, moving money inside the application itself.",
+      "The choice depends on what the product needs to do with the money, not just the price per transaction."
+    ]
+  }
+},
+{
+  "slug": "deteccao-cryptomining-multicloud",
+  "date": "2026-12-02",
+  "title": {
+    "pt": "Detecção de cryptomining em AWS, Azure e GCP",
+    "en": "Detecting cryptomining on AWS, Azure and GCP"
+  },
+  "summary": {
+    "pt": "Como os serviços nativos de segurança das três nuvens detectam mineração não autorizada em VMs, containers e Kubernetes, e como centralizar e responder.",
+    "en": "How the native security services of the three clouds detect unauthorized mining on VMs, containers and Kubernetes, and how to centralize and respond."
+  },
+  "tags": {
+    "pt": [
+      "seguranca",
+      "cloud",
+      "kubernetes"
+    ],
+    "en": [
+      "security",
+      "cloud",
+      "kubernetes"
+    ]
+  },
+  "body": {
+    "pt": [
+      "Cryptomining não autorizado costuma começar com uma credencial vazada ou um workload exposto: alguém sobe instâncias ou containers para minerar, e a conta chega no fim do mês.",
+      "Cada nuvem tem o seu serviço nativo de detecção: o AWS GuardDuty, o Microsoft Defender for Cloud e o Google Security Command Center. Eles observam sinais como conexões com pools de mineração, uso anormal de recursos e atividade suspeita em VMs, containers e clusters Kubernetes.",
+      "Em ambiente multicloud, o ponto é centralizar esses alertas em um SIEM, para ter uma visão única e correlacionar eventos entre as nuvens.",
+      "A resposta pode ser automatizada: isolar o recurso, revogar credenciais e encerrar workloads suspeitos, com passos destrutivos confirmados por uma pessoa."
+    ],
+    "en": [
+      "Unauthorized cryptomining usually starts with a leaked credential or an exposed workload: someone spins up instances or containers to mine, and the bill arrives at the end of the month.",
+      "Each cloud has a native detection service: AWS GuardDuty, Microsoft Defender for Cloud and Google Security Command Center. They watch signals such as connections to mining pools, abnormal resource usage and suspicious activity on VMs, containers and Kubernetes clusters.",
+      "In a multi-cloud setup, the key is centralizing these alerts in a SIEM, to get a single view and correlate events across clouds.",
+      "Response can be automated: isolate the resource, revoke credentials and stop suspicious workloads, with destructive steps confirmed by a person."
+    ]
+  }
+},
+{
+  "slug": "seguranca-de-aplicacoes-de-ia",
+  "date": "2026-12-02",
+  "title": {
+    "pt": "Segurança de aplicações de IA",
+    "en": "Security for AI applications"
+  },
+  "summary": {
+    "pt": "Os principais riscos de aplicações com LLMs, como prompt injection, jailbreak, vazamento de dados e uso indevido de ferramentas, e os guardrails para cada um.",
+    "en": "The main risks of LLM applications, such as prompt injection, jailbreak, data leakage and tool misuse, and the guardrails for each."
+  },
+  "tags": {
+    "pt": [
+      "seguranca",
+      "ia",
+      "llms"
+    ],
+    "en": [
+      "security",
+      "ai",
+      "llms"
+    ]
+  },
+  "body": {
+    "pt": [
+      "Prompt injection: texto vindo de fora, como um documento, uma página ou uma mensagem, tenta dar ordens ao modelo. A defesa começa por tratar todo conteúdo externo como dado, separando bem as instruções do sistema do conteúdo do usuário.",
+      "Jailbreak: o próprio usuário tenta fazer o modelo quebrar suas regras. Validar a saída e não depender só do prompt para impor limites reduz o impacto.",
+      "Vazamento de dados: o modelo só deve ver o que o usuário pode ver. Filtros por tenant na busca, mascaramento de dados pessoais e logs sem informação sensível ajudam a cumprir a LGPD.",
+      "Uso indevido de ferramentas: cada agente só com as ferramentas e permissões mínimas, e ações com impacto passando por regras determinísticas ou aprovação humana. Serviços como o Amazon Bedrock Guardrails ajudam a aplicar filtros de entrada e saída."
+    ],
+    "en": [
+      "Prompt injection: outside text, such as a document, page or message, tries to give orders to the model. Defense starts with treating all external content as data, keeping system instructions clearly separate from user content.",
+      "Jailbreak: the user tries to make the model break its rules. Validating output and not relying on the prompt alone to enforce limits reduces the impact.",
+      "Data leakage: the model should only see what the user is allowed to see. Tenant filters in retrieval, PII masking and logs without sensitive data help with data-protection compliance.",
+      "Tool misuse: each agent gets only the minimum tools and permissions, and impactful actions go through deterministic rules or human approval. Services like Amazon Bedrock Guardrails help apply input and output filters."
+    ]
+  }
+},
+  {
+    "slug": "rag-chunking-busca-hibrida-reranking",
+    "date": "2026-11-16",
+    "title": {
+      "pt": "RAG na prática: chunking, busca híbrida e reranking",
+      "en": "RAG in practice: chunking, hybrid search and reranking"
+    },
+    "summary": {
+      "pt": "O que faz um RAG funcionar de verdade: como dividir os documentos, combinar busca por significado e por palavra exata e reordenar os resultados antes do modelo.",
+      "en": "What makes RAG actually work: how to split documents, combine semantic and exact-match search, and rerank results before the model."
+    },
+    "tags": {
+      "pt": [
+        "ia",
+        "rag",
+        "llms"
+      ],
+      "en": [
+        "ai",
+        "rag",
+        "llms"
+      ]
+    },
+    "body": {
+      "pt": [
+        "RAG é buscar trechos relevantes numa base própria e colocá-los no contexto antes de o modelo responder. A parte difícil não é o modelo, e sim a recuperação: se os trechos errados chegam ao prompt, a resposta sai errada com toda a confiança.",
+        "Chunking: pedaços grandes trazem ruído, pedaços pequenos perdem contexto. Respeitar a estrutura do documento (seções, parágrafos) costuma funcionar melhor que um tamanho fixo. Em textos curtos, como avaliações de clientes, cada item já pode ser um chunk, com metadados como cliente, data e fonte.",
+        "Busca híbrida: a busca vetorial entende significado, mas erra termos exatos, como nomes de produto. No PostgreSQL dá para combinar pgvector com a busca textual do próprio banco e unir os rankings com Reciprocal Rank Fusion.",
+        "Reranking: um modelo compara a pergunta com cada trecho recuperado e reordena por relevância, para só os melhores irem ao prompt. O Bedrock oferece modelos de rerank, o que simplifica esse passo."
+      ],
+      "en": [
+        "RAG means retrieving relevant passages from your own data and putting them in the context before the model answers. The hard part isn't the model, it's retrieval: if the wrong passages reach the prompt, the answer comes out wrong with full confidence.",
+        "Chunking: large chunks bring noise, small ones lose context. Following the document's structure (sections, paragraphs) usually works better than a fixed size. For short texts, like customer reviews, each item can already be a chunk, with metadata such as customer, date and source.",
+        "Hybrid search: vector search understands meaning but misses exact terms, like product names. In PostgreSQL you can combine pgvector with the database's own full-text search and merge the rankings with Reciprocal Rank Fusion.",
+        "Reranking: a model compares the question with each retrieved passage and reorders them by relevance, so only the best ones go into the prompt. Bedrock offers rerank models, which simplifies this step."
+      ]
+    }
+  },
+  {
+    "slug": "agentes-multiagentes-langgraph",
+    "date": "2026-11-16",
+    "title": {
+      "pt": "Agentes e multiagentes com LangGraph",
+      "en": "Agents and multi-agent systems with LangGraph"
+    },
+    "summary": {
+      "pt": "Quando usar uma chain e quando usar um agente, os padrões multiagente e como o LangGraph organiza estado, memória e aprovação humana.",
+      "en": "When to use a chain versus an agent, multi-agent patterns, and how LangGraph handles state, memory and human approval."
+    },
+    "tags": {
+      "pt": [
+        "ia",
+        "agentes",
+        "langgraph"
+      ],
+      "en": [
+        "ai",
+        "agents",
+        "langgraph"
+      ]
+    },
+    "body": {
+      "pt": [
+        "Uma chain tem fluxo fixo; um agente decide o próximo passo e qual ferramenta chamar, em loop. O agente é mais flexível e menos previsível, então só vale quando a tarefa realmente exige decisão.",
+        "Multiagentes fazem sentido quando a tarefa tem partes bem diferentes: cada agente fica especializado, com menos ferramentas e um prompt mais simples. Os padrões mais comuns são o supervisor, os handoffs entre agentes e o roteador, que classifica a intenção e encaminha para o agente certo.",
+        "O LangGraph modela o fluxo como um grafo com estado tipado. O checkpointer salva o estado por conversa, o que funciona como memória de curto prazo; o store guarda memória de longo prazo entre conversas; e o interrupt pausa o grafo para aprovação humana antes de ações sensíveis.",
+        "Boas práticas que estou levando: estado pequeno, um nó por responsabilidade, limite de passos para evitar loops e cada agente só com as ferramentas de que precisa."
+      ],
+      "en": [
+        "A chain has a fixed flow; an agent decides the next step and which tool to call, in a loop. Agents are more flexible and less predictable, so they're only worth it when the task really requires decisions.",
+        "Multi-agent setups make sense when a task has very different parts: each agent becomes specialized, with fewer tools and a simpler prompt. Common patterns are the supervisor, handoffs between agents and the router, which classifies intent and sends it to the right agent.",
+        "LangGraph models the flow as a graph with typed state. The checkpointer saves state per conversation, acting as short-term memory; the store keeps long-term memory across conversations; and interrupt pauses the graph for human approval before sensitive actions.",
+        "Practices I'm adopting: small state, one node per responsibility, a step limit to avoid loops, and each agent with only the tools it needs."
+      ]
+    }
+  },
+  {
+    "slug": "observabilidade-evals-llm",
+    "date": "2026-11-16",
+    "title": {
+      "pt": "Observabilidade e avaliação de LLMs: LangFuse e evals",
+      "en": "LLM observability and evaluation: LangFuse and evals"
+    },
+    "summary": {
+      "pt": "Como acompanhar custo, latência e qualidade de uma aplicação com LLM em produção, e por que testes automatizados de qualidade são o que separa demo de produto.",
+      "en": "How to track cost, latency and quality of an LLM application in production, and why automated quality tests separate a demo from a product."
+    },
+    "tags": {
+      "pt": [
+        "ia",
+        "observabilidade",
+        "evals"
+      ],
+      "en": [
+        "ai",
+        "observability",
+        "evals"
+      ]
+    },
+    "body": {
+      "pt": [
+        "Numa aplicação com LLM, cada chamada precisa virar um trace: o prompt, o contexto recuperado, as ferramentas chamadas, a resposta, os tokens, o custo e a latência. Sem isso, não dá para investigar uma resposta ruim nem saber quanto cada funcionalidade custa.",
+        "O LangFuse organiza isso em traces, com gestão de prompts versionados e avaliações. Por ser open source e poder ser hospedado pela própria empresa, encaixa bem em ambientes regulados, como bancos, por causa da LGPD.",
+        "Evals são testes automatizados de qualidade: um conjunto de casos com critérios claros, rodado a cada mudança de prompt ou de modelo. Para classificação, comparo com rótulos feitos por pessoas; para texto livre, dá para usar um modelo como juiz, com critérios bem definidos.",
+        "O ponto principal: sem evals, não dá para saber se uma mudança melhorou ou piorou o sistema."
+      ],
+      "en": [
+        "In an LLM application, every call should become a trace: the prompt, retrieved context, tools called, response, tokens, cost and latency. Without it you can't investigate a bad answer or know what each feature costs.",
+        "LangFuse organizes this into traces, with versioned prompt management and evaluations. Being open source and self-hostable, it fits regulated environments, such as banks, because of data protection rules.",
+        "Evals are automated quality tests: a set of cases with clear criteria, run on every prompt or model change. For classification I compare against human labels; for free text, an LLM can act as judge, with well-defined criteria.",
+        "The key point: without evals you can't tell whether a change made the system better or worse."
+      ]
+    }
+  },
+  {
+    "slug": "sentimento-girias-multilinguas",
+    "date": "2026-11-17",
+    "title": {
+      "pt": "Sentimento com gírias, ironia e vários idiomas",
+      "en": "Sentiment with slang, irony and multiple languages"
+    },
+    "summary": {
+      "pt": "Onde os LLMs erram na análise de sentimento de avaliações reais e as técnicas para lidar com gírias, ironia e textos em idiomas diferentes.",
+      "en": "Where LLMs fail at sentiment analysis of real reviews, and techniques to handle slang, irony and text in different languages."
+    },
+    "tags": {
+      "pt": [
+        "ia",
+        "nlp",
+        "llms"
+      ],
+      "en": [
+        "ai",
+        "nlp",
+        "llms"
+      ]
+    },
+    "body": {
+      "pt": [
+        "LLMs entendem gíria pelo contexto, porque foram treinados com muito texto informal. Mesmo assim erram em ironia (\"ótimo, só esperei uma hora\"), em regionalismos, em gírias novas e em avaliações mistas.",
+        "O que funciona: dar contexto no prompt, incluir exemplos difíceis já classificados, classificar o sentimento por item (comida, atendimento, estacionamento) em vez de um único rótulo, e pedir na saída estruturada o trecho que justifica a decisão e um nível de confiança. Casos de baixa confiança vão para revisão humana, e as correções viram exemplos e glossário.",
+        "Para vários idiomas: detectar o idioma como metadado (pelo próprio LLM ou com o Amazon Comprehend), usar embeddings multilíngues para a busca não depender do idioma e extrair com uma taxonomia fechada, para que \"parking\" e \"estacionamento\" caiam no mesmo item. A resposta ao consumidor sai no idioma original; o relatório interno, num idioma só."
+      ],
+      "en": [
+        "LLMs understand slang from context, since they were trained on lots of informal text. Still, they fail at irony (\"great, I only waited an hour\"), regionalisms, new slang and mixed reviews.",
+        "What works: giving context in the prompt, including hard examples already labeled, classifying sentiment per item (food, service, parking) instead of a single label, and asking the structured output for the passage that justifies the decision plus a confidence score. Low-confidence cases go to human review, and corrections become examples and glossary entries.",
+        "For multiple languages: detect the language as metadata (with the LLM itself or Amazon Comprehend), use multilingual embeddings so search doesn't depend on language, and extract with a closed taxonomy so \"parking\" and \"estacionamento\" land on the same item. Replies to consumers go out in the original language; internal reports in a single one."
+      ]
+    }
+  },
+  {
+    "slug": "mcp-harness-guardrails",
+    "date": "2026-11-16",
+    "title": {
+      "pt": "MCP, harness e guardrails: o vocabulário da IA agêntica",
+      "en": "MCP, harness and guardrails: the vocabulary of agentic AI"
+    },
+    "summary": {
+      "pt": "Três conceitos que aparecem em toda conversa sobre agentes: como conectar modelos a ferramentas, o que roda em volta do modelo e como limitar o que entra e o que sai.",
+      "en": "Three concepts that show up in every conversation about agents: connecting models to tools, what runs around the model, and how to limit what goes in and out."
+    },
+    "tags": {
+      "pt": [
+        "ia",
+        "agentes",
+        "seguranca"
+      ],
+      "en": [
+        "ai",
+        "agents",
+        "security"
+      ]
+    },
+    "body": {
+      "pt": [
+        "MCP (Model Context Protocol) é um padrão aberto, criado pela Anthropic, para conectar modelos e agentes a ferramentas e fontes de dados. Cada integração vira um servidor MCP reutilizável. Não confundir com o A2A, do Google, que conecta agentes entre si.",
+        "Harness é tudo o que roda em volta do modelo para ele agir como agente: o loop, as ferramentas, a memória, a gestão de contexto, as permissões e os limites. O modelo decide; o harness executa e controla.",
+        "Guardrails são os controles do que entra e do que sai do modelo: filtros, validação da saída, mascaramento de dados pessoais e regras de negócio. Com a minha formação em segurança, o ponto que mais me interessa é o prompt injection: todo texto que vem de fora deve ser tratado como dado, nunca como instrução, e ações com impacto passam por regras determinísticas ou por aprovação humana."
+      ],
+      "en": [
+        "MCP (Model Context Protocol) is an open standard, created by Anthropic, for connecting models and agents to tools and data sources. Each integration becomes a reusable MCP server. Not to be confused with Google's A2A, which connects agents to each other.",
+        "A harness is everything that runs around the model so it can act as an agent: the loop, tools, memory, context management, permissions and limits. The model decides; the harness executes and controls.",
+        "Guardrails are the controls on what goes into and out of the model: filters, output validation, PII masking and business rules. With my security background, the point that interests me most is prompt injection: any text coming from outside must be treated as data, never as instructions, and impactful actions go through deterministic rules or human approval."
+      ]
+    }
+  }
+];
+
+export function sortedStudies() {
+  return [...studies].sort((a, b) => b.date.localeCompare(a.date));
+}
+
+export function getProjects(locale: Locale) {
+  return [...getDictionary(locale).projects].sort((a, b) => b.year - a.year);
+}
+
+export function getTags(locale: Locale) {
+  const counts = new Map<string, number>();
+  const add = (t: string) => counts.set(t, (counts.get(t) ?? 0) + 1);
+  getDictionary(locale).projects.forEach((p) => p.tags.forEach(add));
+  studies.forEach((s) => s.tags[locale].forEach(add));
+  return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+}
+
+export function formatDate(date: string, locale: Locale) {
+  return new Date(`${date}T12:00:00`).toLocaleDateString(locale === "pt" ? "pt-BR" : "en-US", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+}
