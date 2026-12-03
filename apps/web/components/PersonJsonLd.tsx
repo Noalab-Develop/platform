@@ -24,10 +24,7 @@ export function PersonJsonLd({ locale }: { locale: Locale }) {
         { "@type": "Organization", name: "Zallpy Digital" },
         { "@type": "Organization", name: "Noalab", url: SITE_URL },
       ],
-      alumniOf: [
-        { "@type": "CollegeOrUniversity", name: "FATEC" },
-        { "@type": "CollegeOrUniversity", name: "PUC Minas" },
-      ],
+      alumniOf: [{ "@type": "CollegeOrUniversity", name: "FATEC" }],
       knowsLanguage: ["pt-BR", "en", "fr", "es"],
       knowsAbout: [
         "Software Engineering", "Distributed Systems", "Backend Development",

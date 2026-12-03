@@ -25,14 +25,14 @@ export const pt = {
       "Sou José Henrique, engenheiro de software com mais de 13 anos de experiência em sistemas distribuídos, IA aplicada e segurança da informação. A Noalab é a minha consultoria.",
     about: [
       "Sou José Henrique de Sousa Albano, Senior Software Engineer com mais de 13 anos de experiência. Comecei com sistemas industriais de missão crítica na T-Systems, passei por consultoria na Deloitte, Grant Thornton e EY, e na Harmo evoluí de Back End Developer para Principal Engineer, liderando a arquitetura de uma plataforma SaaS com IA generativa. Hoje sou Python Developer na Zallpy Digital.",
-      "Trabalho principalmente com backend e sistemas distribuídos em Python, Go e Node.js, IA aplicada com LLMs, RAG e agentes, e segurança desde o design. Sou tecnólogo em Segurança da Informação e pós-graduado em Inteligência Artificial e Machine Learning.",
+      "Trabalho principalmente com backend e sistemas distribuídos em Python, Go e Node.js, IA aplicada com LLMs, RAG e agentes, e segurança desde o design. Sou tecnólogo em Segurança da Informação.",
       "A Noalab é a minha consultoria. Por ela atuo em arquitetura, integrações, segurança e IA para empresas que precisam de liderança técnica sem contratar um CTO em tempo integral.",
       "Este site é o meu diário de engenharia: os projetos em que atuei, como foram feitos e o que estou estudando agora.",
     ],
     facts: [
       { label: "Localização", value: "Florianópolis, SC" },
       { label: "Atuação", value: "Engenheiro de software · backend, IA aplicada e segurança" },
-      { label: "Formação", value: "Tecnólogo em Segurança da Informação (FATEC) · Pós-graduação em Inteligência Artificial e Machine Learning (PUC Minas)" },
+      { label: "Formação", value: "Tecnólogo em Segurança da Informação (FATEC)" },
       { label: "Idiomas", value: "Português (nativo) · Inglês (avançado) · Francês (B1) · Espanhol (A2)" },
     ],
     timelineTitle: "Trajetória",

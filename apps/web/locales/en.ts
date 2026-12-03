@@ -27,14 +27,14 @@ export const en: Dictionary = {
       "I'm José Henrique, a software engineer with 13+ years of experience in distributed systems, applied AI and information security. Noalab is my consultancy.",
     about: [
       "I'm José Henrique de Sousa Albano, a Senior Software Engineer with 13+ years of experience. I started with mission-critical industrial systems at T-Systems, worked in consulting at Deloitte, Grant Thornton and EY, and at Harmo grew from Back End Developer to Principal Engineer, leading the architecture of a generative-AI SaaS platform. I'm currently a Python Developer at Zallpy Digital.",
-      "I work mostly on backend and distributed systems in Python, Go and Node.js, applied AI with LLMs, RAG and agents, and security by design. I hold a technologist degree in Information Security and a postgraduate degree in Artificial Intelligence and Machine Learning.",
+      "I work mostly on backend and distributed systems in Python, Go and Node.js, applied AI with LLMs, RAG and agents, and security by design. I hold a technologist degree in Information Security.",
       "Noalab is my consultancy. Through it I work on architecture, integrations, security and AI for companies that need technical leadership without hiring a full-time CTO.",
       "This site is my engineering journal: the projects I've worked on, how they were built and what I'm studying now.",
     ],
     facts: [
       { label: "Location", value: "Florianópolis, Brazil" },
       { label: "Focus", value: "Software engineer · backend, applied AI and security" },
-      { label: "Education", value: "Technologist degree in Information Security (FATEC) · Postgraduate degree in Artificial Intelligence and Machine Learning (PUC Minas)" },
+      { label: "Education", value: "Technologist degree in Information Security (FATEC)" },
       { label: "Languages", value: "Portuguese (native) · English (advanced) · French (B1) · Spanish (A2)" },
     ],
     timelineTitle: "Career",
