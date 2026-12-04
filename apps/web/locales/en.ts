@@ -13,7 +13,7 @@ export const en: Dictionary = {
     intro:
       "A journal of the projects I've built and what I'm studying: the problem, how I solved it, the technologies and what I learned.",
     nav: { projects: "Projects", studies: "Studies", about: "About" },
-    labs: { title: "Noalab Labs", intro: "Open projects where I put what I am studying into practice.", code: "Code on GitHub", forStudy: "Lab for this study" },
+    labs: { title: "Noalab Labs", intro: "Projects I built to practice what I am studying. The code is on my GitHub.", code: "Code on GitHub", forStudy: "Lab for this study" },
     sections: {
       studies: "Studying now",
       projects: "Projects",

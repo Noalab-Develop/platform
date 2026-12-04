@@ -30,8 +30,8 @@ export const labs: Lab[] = [
     url: "https://github.com/Heinric/review-insights-agent",
     title: { pt: "Agente de insights de avaliações", en: "Review insights agent" },
     summary: {
-      pt: "Transforma avaliações de clientes em insights e rascunhos de resposta: sumarização map-reduce, RAG híbrido no pgvector com isolamento por cliente, agente em LangGraph, servidor MCP e evals no CI.",
-      en: "Turns customer reviews into insights and reply drafts: map-reduce summarization, hybrid RAG on pgvector with tenant isolation, a LangGraph agent, an MCP server and evals in CI.",
+      pt: "Lê as avaliações de cada cliente, mostra as principais reclamações e sugere respostas com base em avaliações parecidas. Usei para estudar RAG com busca híbrida no pgvector, agentes com LangGraph, MCP e evals no CI.",
+      en: "Reads the reviews of each business, shows the main complaints and drafts replies based on similar reviews. I used it to study RAG with hybrid search on pgvector, agents with LangGraph, MCP and evals in CI.",
     },
     stack: ["Python", "LangGraph", "FastAPI", "pgvector", "MCP", "OpenTelemetry"],
   },
@@ -40,8 +40,8 @@ export const labs: Lab[] = [
     url: "https://github.com/Heinric/llm-guardrails",
     title: { pt: "Guardrails para LLMs", en: "LLM guardrails" },
     summary: {
-      pt: "Controles de entrada, saída e chamadas de ferramentas para aplicações com LLM, testados com uma suíte de ataques mapeada ao OWASP Top 10 para LLMs.",
-      en: "Input, output and tool-call controls for LLM applications, tested against an attack suite mapped to the OWASP Top 10 for LLMs.",
+      pt: "Validações do que entra no modelo, do que sai e de quais ferramentas ele pode chamar. Os testes rodam um conjunto de ataques baseado no OWASP Top 10 para LLMs.",
+      en: "Checks on what goes into the model, what comes out and which tools it can call. The tests run a set of attacks based on the OWASP Top 10 for LLMs.",
     },
     stack: ["Python", "FastAPI", "OWASP LLM Top 10"],
   },
@@ -50,8 +50,8 @@ export const labs: Lab[] = [
     url: "https://github.com/Heinric/kafka-llm-pipeline",
     title: { pt: "Pipeline de eventos com Kafka e LLM", en: "Kafka and LLM event pipeline" },
     summary: {
-      pt: "Produtor em Go e consumidor em Python que classifica avaliações com LLM em micro-lotes, com escrita idempotente, retentativas e fila de mensagens mortas (DLQ).",
-      en: "A Go producer and a Python consumer that classify reviews with an LLM in micro-batches, with idempotent writes, retries and a dead-letter queue.",
+      pt: "Um produtor em Go publica avaliações no Kafka e um consumidor em Python classifica com LLM em pequenos lotes. A maior parte do código trata o que dá errado: duplicidade, timeout do provedor e DLQ.",
+      en: "A Go producer publishes reviews to Kafka and a Python consumer classifies them with an LLM in small batches. Most of the code handles what goes wrong: duplicates, provider timeouts and the DLQ.",
     },
     stack: ["Go", "Python", "Kafka", "PostgreSQL"],
   },
@@ -60,8 +60,8 @@ export const labs: Lab[] = [
     url: "https://github.com/Heinric/finops-rightsizing",
     title: { pt: "FinOps: rightsizing multi-cloud", en: "FinOps: multi-cloud rightsizing" },
     summary: {
-      pt: "Encontra recursos ociosos e superdimensionados em dados de custo no formato FOCUS (AWS, Azure e GCP), estima a economia mensal e anual e explica cada recomendação ao time dono.",
-      en: "Finds idle and oversized resources in FOCUS-style cost data (AWS, Azure and GCP), estimates monthly and annual savings and explains each recommendation to its owner.",
+      pt: "Lê os dados de custo e uso da AWS, Azure e GCP, encontra recursos ociosos ou grandes demais e estima a economia. O LLM só explica a recomendação para o time responsável, quem decide são as regras.",
+      en: "Reads cost and usage data from AWS, Azure and GCP, finds idle or oversized resources and estimates the savings. The LLM only explains the recommendation to the owning team; the rules decide.",
     },
     stack: ["Python", "FinOps", "FOCUS", "LLM"],
   },
@@ -90,20 +90,20 @@ export const studies: Study[] = [
     "labs": ["kafka-llm-pipeline"],
     "title": { "pt": "Pipelines de eventos com Kafka e LLMs", "en": "Event pipelines with Kafka and LLMs" },
     "summary": {
-      "pt": "Como tirar a chamada ao modelo do caminho da requisição: Kafka, entrega at-least-once, escrita idempotente, micro-lotes e fila de mensagens mortas.",
-      "en": "Taking the model call out of the request path: Kafka, at-least-once delivery, idempotent writes, micro-batches and a dead-letter queue."
+      "pt": "Como tirar a chamada ao LLM da requisição usando Kafka, e o que fazer com mensagens duplicadas, falhas do provedor e respostas incompletas do modelo.",
+      "en": "How to take the LLM call out of the request using Kafka, and what to do with duplicate messages, provider failures and incomplete model answers."
     },
     "tags": { "pt": ["kafka", "ia", "sistemas-distribuidos"], "en": ["kafka", "ai", "distributed-systems"] },
     "body": {
       "pt": [
-        "Já trabalhei com filas como SQS e Kinesis; agora estou estudando Kafka para pipelines que chamam LLMs. A ideia é tirar a chamada ao modelo do caminho da requisição: o evento entra em um tópico e um consumidor processa no seu ritmo, absorvendo picos e limites de taxa do provedor.",
-        "Os pontos que mais importam: chave por cliente para manter a ordem dentro da partição, commit de offset só depois do processamento (at-least-once) e escrita idempotente pelo id do evento, o que dá um resultado efetivamente único sem transações distribuídas.",
-        "Para o LLM, micro-lotes reduzem chamadas e tokens repetidos de instrução; erros do provedor têm retentativa com backoff e, se persistirem, os eventos vão para uma DLQ com o motivo, sem travar a partição. Montei um lab com produtor em Go e consumidor em Python para praticar."
+        "Já usei filas como SQS e Kinesis no trabalho, agora estou estudando Kafka para pipelines que chamam LLM. A ideia é tirar a chamada ao modelo da requisição: o evento vai para um tópico e o consumidor processa no ritmo dele, o que ajuda com picos e com o limite de requisições do provedor.",
+        "Alguns pontos que anotei: usar o cliente como chave para manter a ordem dentro da partição, fazer o commit do offset só depois de processar (at-least-once) e gravar usando o id do evento como chave primária. Assim, se a mensagem chegar duas vezes, a segunda é ignorada, sem precisar de transação distribuída.",
+        "Com LLM, processar em pequenos lotes reduz o número de chamadas. Quando o provedor falha, tento de novo com backoff e, se continuar falhando, o evento vai para a DLQ com o motivo. Também valido a resposta do modelo, porque ele pode pular um item ou inventar um id. Montei um lab com produtor em Go e consumidor em Python para praticar."
       ],
       "en": [
-        "I have worked with queues like SQS and Kinesis; now I am studying Kafka for pipelines that call LLMs. The idea is to take the model call out of the request path: the event lands on a topic and a consumer processes it at its own pace, absorbing spikes and provider rate limits.",
-        "What matters most: keying by tenant to keep order within a partition, committing offsets only after processing (at-least-once) and idempotent writes keyed by the event id, which gives effectively-once results without distributed transactions.",
-        "For the LLM, micro-batches cut calls and repeated instruction tokens; provider errors are retried with backoff and, if they persist, the events go to a DLQ with the reason, without blocking the partition. I built a lab with a Go producer and a Python consumer to practice."
+        "I have used queues like SQS and Kinesis at work, and now I am studying Kafka for pipelines that call LLMs. The idea is to take the model call out of the request: the event goes to a topic and the consumer processes it at its own pace, which helps with traffic spikes and the provider's rate limits.",
+        "Some notes: use the customer as the key to keep order within a partition, commit the offset only after processing (at-least-once) and write using the event id as the primary key. If a message arrives twice, the second one is ignored, without distributed transactions.",
+        "With an LLM, small batches reduce the number of calls. When the provider fails I retry with backoff and, if it keeps failing, the event goes to the DLQ with the reason. I also validate the model's answer, because it can skip an item or invent an id. I built a lab with a Go producer and a Python consumer to practice."
       ]
     }
   },
@@ -113,20 +113,20 @@ export const studies: Study[] = [
     "labs": ["finops-rightsizing"],
     "title": { "pt": "FinOps: otimização de custos cloud com IA", "en": "FinOps: cloud cost optimization with AI" },
     "summary": {
-      "pt": "O ciclo informar, otimizar e operar, o padrão FOCUS para dados de custo e onde a IA ajuda (e onde não deve decidir) no rightsizing.",
-      "en": "The inform, optimize and operate cycle, the FOCUS standard for cost data and where AI helps (and where it should not decide) in rightsizing."
+      "pt": "Anotações sobre o ciclo do FinOps, o padrão FOCUS e como usar IA no rightsizing sem deixar ela decidir sozinha.",
+      "en": "Notes on the FinOps cycle, the FOCUS standard and how to use AI in rightsizing without letting it decide on its own."
     },
     "tags": { "pt": ["finops", "cloud", "ia"], "en": ["finops", "cloud", "ai"] },
     "body": {
       "pt": [
-        "Organizo o estudo pelo ciclo do FinOps: informar (quem gasta o quê, com alocação por tags), otimizar (rightsizing, recursos ociosos, compromissos) e operar (donos, revisão recorrente, políticas). O padrão FOCUS ajuda a colocar AWS, Azure e GCP no mesmo formato.",
-        "No rightsizing, as decisões precisam ser reproduzíveis: regras sobre p95 de CPU e memória em pelo menos duas semanas, um tamanho abaixo por vez, parar antes de apagar e exceções por tag. Gasto sem dono é um indicador em si, porque economia sem responsável raramente acontece.",
-        "A IA entra para explicar cada recomendação ao time dono, com o risco e como verificar, mas não decide a ação nem faz a conta; os números da explicação são conferidos contra os da recomendação. Montei um lab com dados sintéticos para praticar."
+        "Organizei o estudo pelo ciclo do FinOps: informar (quem gasta o quê, usando tags), otimizar (rightsizing, recursos parados, contratos de uso) e operar (donos, revisões periódicas, políticas). O padrão FOCUS ajuda a deixar os dados da AWS, Azure e GCP no mesmo formato.",
+        "No rightsizing, a decisão precisa ser reproduzível. Uso o p95 de CPU e memória de pelo menos duas semanas, reduzo um tamanho por vez e só se a carga continuar com folga na máquina menor. Primeiro paro o recurso e só depois apago, e recursos marcados com tag ficam de fora. Gasto sem dono também entra no relatório, porque sem um time responsável ninguém aplica a mudança.",
+        "A IA entra para explicar a recomendação para o time, com o risco e como validar. Ela não decide a ação nem faz a conta, e confiro se os números do texto batem com os da recomendação. Montei um lab com dados sintéticos para praticar."
       ],
       "en": [
-        "I organize this study around the FinOps cycle: inform (who spends what, with allocation by tags), optimize (rightsizing, idle resources, commitments) and operate (owners, recurring reviews, policies). The FOCUS standard puts AWS, Azure and GCP in the same format.",
-        "In rightsizing, decisions must be reproducible: rules on CPU and memory p95 over at least two weeks, one size down at a time, stop before delete and exclusions by tag. Spend without an owner is a metric in itself, because savings without an owner rarely happen.",
-        "AI explains each recommendation to the owning team, with the risk and how to verify it, but it does not decide the action or do the math; the numbers in the explanation are checked against the recommendation. I built a lab with synthetic data to practice."
+        "I organized this study around the FinOps cycle: inform (who spends what, using tags), optimize (rightsizing, idle resources, commitments) and operate (owners, regular reviews, policies). The FOCUS standard helps to put AWS, Azure and GCP data in the same format.",
+        "In rightsizing the decision needs to be reproducible. I use the CPU and memory p95 over at least two weeks, go down one size at a time and only if the load still has room on the smaller machine. Resources are stopped before they are deleted, and tagged resources are skipped. Spend without an owner also goes into the report, because without a responsible team nobody applies the change.",
+        "AI explains the recommendation to the team, with the risk and how to check it. It doesn't decide the action or do the math, and I check that the numbers in the text match the recommendation. I built a lab with synthetic data to practice."
       ]
     }
   },
