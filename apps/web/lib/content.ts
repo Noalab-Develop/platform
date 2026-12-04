@@ -26,6 +26,16 @@ export interface Lab {
 /** Noalab Labs: projetos abertos em que pratico o que estou estudando. */
 export const labs: Lab[] = [
   {
+    slug: "owasp-top10-api",
+    url: "https://github.com/Heinric/owasp-top10-api",
+    title: { pt: "API com os controles do OWASP Top 10", en: "API with the OWASP Top 10 controls" },
+    summary: {
+      pt: "Uma API pequena de loja (login, pedidos, reembolso, webhook) com um controle para cada categoria do OWASP Top 10:2025 e um teste que tenta o ataque. Também tem modelo de ameaças, lock com hash, pip-audit e SBOM no CI.",
+      en: "A small store API (login, orders, refunds, webhook) with a control for each OWASP Top 10:2025 category and a test that tries the attack. It also has a threat model, a lock file with hashes, pip-audit and an SBOM in CI.",
+    },
+    stack: ["Python", "FastAPI", "OWASP Top 10", "AppSec"],
+  },
+  {
     slug: "review-insights-agent",
     url: "https://github.com/Heinric/review-insights-agent",
     title: { pt: "Agente de insights de avaliações", en: "Review insights agent" },
@@ -84,6 +94,63 @@ export function getLab(slug: string) {
  * },
  */
 export const studies: Study[] = [
+  {
+    "slug": "owasp-top-10-2025-na-pratica",
+    "date": "2026-12-04",
+    "labs": [
+      "owasp-top10-api"
+    ],
+    "title": {
+      "pt": "OWASP Top 10 (2025) na prática",
+      "en": "OWASP Top 10 (2025) in practice"
+    },
+    "summary": {
+      "pt": "O que significa cada categoria da versão 2025 e qual controle apliquei para cada uma em uma API, com um teste para cada ataque.",
+      "en": "What each category of the 2025 edition means and which control I applied for each one in an API, with a test for each attack."
+    },
+    "tags": {
+      "pt": [
+        "seguranca",
+        "owasp",
+        "appsec"
+      ],
+      "en": [
+        "security",
+        "owasp",
+        "appsec"
+      ]
+    },
+    "body": {
+      "pt": [
+        "Estudei a versão 2025 do OWASP Top 10 olhando para o lado de quem constrói o sistema: o que o código precisa ter para o ataque não funcionar e como garantir que isso continua lá depois da próxima mudança. Para praticar, montei uma API pequena de loja com um controle e um teste para cada categoria. Abaixo, o que cada uma significa e o que apliquei.",
+        "A01 Controle de acesso quebrado. É o usuário conseguir ver ou alterar o que não é dele, por exemplo trocando o id do pedido na URL. O controle mais simples é colocar o dono na própria consulta (WHERE id = ? AND owner_id = ?), em vez de carregar o registro e checar depois. Também respondo 404 tanto para 'não é seu' quanto para 'não existe', leio o papel do usuário do banco e não do token, e recuso campos extras no corpo da requisição, para ninguém mandar owner_id ou role. Em 2025 o SSRF entrou nessa categoria: se o servidor baixa uma URL que o usuário manda, ele pode ser usado para acessar o que o usuário não acessa, como o endereço de metadados da cloud (169.254.169.254). Por isso só aceito https, hosts de uma lista, resolvo o DNS uma vez, recuso IPs privados e conecto no IP que foi checado, sem seguir redirecionamento.",
+        "A02 Configuração insegura. Subiu para o segundo lugar porque cada vez mais coisa é configuração. Na prática: a aplicação não sobe em produção sem os segredos ou com CORS aberto para qualquer origem, a documentação interativa fica desligada em produção, toda resposta tem os headers de segurança (HSTS, nosniff, CSP, frame-ancestors) e o container roda com usuário sem privilégio. A ideia é falhar na subida, e não descobrir o problema em produção.",
+        "A03 Falhas na cadeia de suprimentos de software. Antes era só 'componentes vulneráveis', agora inclui o processo de build e distribuição. Apliquei lock de dependências com versão exata e hash (o pip recusa um pacote alterado), pip-audit para vulnerabilidades conhecidas, SBOM em CycloneDX gerado no CI, Dependabot, actions do GitHub fixadas pelo SHA do commit e não pela tag, e o token do workflow só com leitura.",
+        "A04 Falhas de criptografia. É dado sensível sem proteção ou protegido com algoritmo errado. Senha vai com Argon2id, nunca com um hash rápido como SHA-256. O endereço de entrega é criptografado com AES-256-GCM, e uso o id do pedido como dado associado: se alguém copiar o texto cifrado para outro registro, ele não descriptografa. Os segredos vêm do ambiente e nunca do código.",
+        "A05 Injeção. Caiu de posição, mas continua comum. A regra é que entrada do usuário é dado e nunca parte do comando. Uso parâmetros em todas as consultas, escapo os curingas do LIKE (senão um % retorna tudo) e, no ORDER BY, que não aceita parâmetro, só aceito colunas de uma lista. Os testes mandam payloads como ' OR 1=1 -- e checam que nada vaza e a tabela continua lá.",
+        "A06 Design inseguro. São falhas que código limpo não resolve, porque o abuso não foi pensado no design. Escrevi um modelo de ameaças antes do código, usando STRIDE como checklist. No reembolso, as regras ficam no servidor: valor positivo, nunca acima do que falta reembolsar, chave de idempotência para quando o cliente repete a requisição, e checagem e atualização na mesma transação. Tem um teste que manda quatro reembolsos ao mesmo tempo e só um passa.",
+        "A07 Falhas de autenticação. A política de senha segue a NIST 800-63B: tamanho mínimo e uma lista de senhas comuns, em vez de exigir símbolo e número. Login com usuário inexistente e com senha errada dá o mesmo erro e leva o mesmo tempo, para não revelar quais contas existem. Depois de 5 erros a conta fica bloqueada por um tempo, também há limite por IP, e o token JWT dura 15 minutos, com algoritmo, emissor, audiência e expiração validados (um token com alg none é recusado).",
+        "A08 Falhas de integridade de software ou dados. É confiar em algo sem verificar se foi alterado. No webhook de pagamento, qualquer um pode fazer um POST na URL, então só aceito com assinatura HMAC válida, timestamp de no máximo 5 minutos e um id de evento que ainda não foi processado. O corpo é validado em um schema e nunca desserializado com pickle ou algo parecido.",
+        "A09 Falhas de log e alerta de segurança. O nome mudou para destacar o alerta: log que ninguém olha não ajuda. Cada evento de segurança (login com falha, acesso negado, URL bloqueada, webhook recusado, reembolso) vira uma linha JSON com o id da requisição, quem fez e o IP, e os campos sensíveis são mascarados. Uma regra simples gera alerta quando o mesmo IP erra o login muitas vezes em poucos minutos.",
+        "A10 Tratamento incorreto de condições excepcionais. É a categoria nova de 2025: erro tratado de qualquer jeito, que vaza detalhe interno ou deixa o sistema em estado errado. O cliente recebe uma mensagem genérica com o id da requisição e o detalhe fica no log. O erro de validação não devolve o valor enviado, então uma senha não aparece na resposta. Se der erro ao checar quem é o usuário, o acesso é negado (falhar fechado). E se o provedor de pagamento cair no meio do reembolso, a transação volta e nada fica registrado pela metade.",
+        "O que ficou para a próxima etapa: MFA, revogação de token, checagem de senha vazada pela API do Have I Been Pwned e um teste dinâmico com o OWASP ZAP no CI."
+      ],
+      "en": [
+        "I studied the 2025 edition of the OWASP Top 10 from the point of view of who builds the system: what the code needs to have so the attack doesn't work, and how to make sure it is still there after the next change. To practice, I built a small store API with a control and a test for each category. Below is what each one means and what I applied.",
+        "A01 Broken Access Control. It is a user being able to see or change what isn't theirs, for example by changing the order id in the URL. The simplest control is to put the owner in the query itself (WHERE id = ? AND owner_id = ?), instead of loading the record and checking afterwards. I also answer 404 for both 'not yours' and 'does not exist', read the user's role from the database and not from the token, and reject extra fields in the request body, so nobody can send owner_id or role. In 2025 SSRF moved into this category: if the server downloads a URL the user sends, it can be used to reach what the user can't, like the cloud metadata address (169.254.169.254). So I only accept https and hosts from a list, resolve DNS once, reject private IPs and connect to the IP that was checked, without following redirects.",
+        "A02 Security Misconfiguration. It moved up to second place because more and more of a system is configuration. In practice: the app doesn't start in production without its secrets or with CORS open to any origin, the interactive docs are off in production, every response has the security headers (HSTS, nosniff, CSP, frame-ancestors) and the container runs as a user without privileges. The idea is to fail at startup instead of finding the problem in production.",
+        "A03 Software Supply Chain Failures. It used to be only 'vulnerable components', now it includes the build and distribution process. I applied a dependency lock with exact versions and hashes (pip refuses a changed package), pip-audit for known vulnerabilities, a CycloneDX SBOM generated in CI, Dependabot, GitHub Actions pinned to the commit SHA instead of the tag, and a read-only workflow token.",
+        "A04 Cryptographic Failures. It is sensitive data without protection or protected with the wrong algorithm. Passwords use Argon2id, never a fast hash like SHA-256. The shipping address is encrypted with AES-256-GCM, with the order id as associated data: if someone copies the ciphertext to another record, it doesn't decrypt. Secrets come from the environment and never from the code.",
+        "A05 Injection. It went down the list but is still common. The rule is that user input is data and never part of the command. I use parameters in every query, escape LIKE wildcards (otherwise a % returns everything) and, in ORDER BY, which doesn't accept parameters, I only accept columns from a list. The tests send payloads like ' OR 1=1 -- and check that nothing leaks and the table is still there.",
+        "A06 Insecure Design. These are flaws that clean code doesn't fix, because the abuse wasn't considered in the design. I wrote a threat model before the code, using STRIDE as a checklist. For refunds, the rules live on the server: positive amount, never above what is left to refund, an idempotency key for when the client repeats the request, and check and update in the same transaction. One test sends four refunds at the same time and only one goes through.",
+        "A07 Authentication Failures. The password policy follows NIST 800-63B: a minimum length and a list of common passwords, instead of requiring symbols and numbers. Login with an unknown user and with a wrong password gives the same error and takes the same time, so it doesn't reveal which accounts exist. After 5 failures the account is blocked for a while, there is also a limit per IP, and the JWT lasts 15 minutes, with algorithm, issuer, audience and expiry validated (a token with alg none is rejected).",
+        "A08 Software or Data Integrity Failures. It is trusting something without checking whether it was changed. Anyone can POST to the payment webhook URL, so I only accept it with a valid HMAC signature, a timestamp of at most 5 minutes and an event id that wasn't processed yet. The body is validated against a schema and never deserialized with pickle or anything similar.",
+        "A09 Security Logging & Alerting Failures. The name changed to highlight alerting: a log nobody looks at doesn't help. Each security event (failed login, access denied, blocked URL, rejected webhook, refund) becomes a JSON line with the request id, who did it and the IP, and sensitive fields are masked. A simple rule raises an alert when the same IP fails to log in many times in a few minutes.",
+        "A10 Mishandling of Exceptional Conditions. This is the new category in 2025: errors handled carelessly, leaking internal details or leaving the system in a wrong state. The client gets a generic message with the request id and the details stay in the log. Validation errors don't return the value that was sent, so a password doesn't show up in the response. If checking who the user is fails, access is denied (fail closed). And if the payment provider goes down in the middle of a refund, the transaction rolls back and nothing is left half done.",
+        "Next steps: MFA, token revocation, a breached-password check with the Have I Been Pwned API and a dynamic test with OWASP ZAP in CI."
+      ]
+    }
+  },
   {
     "slug": "pipelines-de-eventos-com-llm",
     "date": "2026-12-04",
