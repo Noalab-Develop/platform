@@ -3,7 +3,7 @@ import { ProjectList } from "@/components/ProjectList";
 import { PersonJsonLd } from "@/components/PersonJsonLd";
 import { Sidebar } from "@/components/Sidebar";
 import { Tags } from "@/components/Tags";
-import { formatDate, getProjects, sortedStudies } from "@/lib/content";
+import { formatDate, getProjects, labs, sortedStudies } from "@/lib/content";
 import { alternates } from "@/lib/seo";
 import { getDictionary, type Locale } from "@/locales";
 
@@ -49,6 +49,26 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 ))}
               </ul>
             )}
+          </section>
+
+          <section>
+            <h2 className="border-b border-stone-200 pb-2 font-serif text-2xl font-semibold text-[#0A2540]">
+              {t.labs.title}
+            </h2>
+            <p className="mt-3 text-[15px] text-stone-600">{t.labs.intro}</p>
+            <ul className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+              {labs.map((lab) => (
+                <li key={lab.slug} className="flex flex-col rounded-md border border-stone-200 bg-white p-5">
+                  <h3 className="font-serif text-lg text-[#0A2540]">{lab.title[l]}</h3>
+                  <p className="mt-2 flex-1 text-[14px] text-stone-700">{lab.summary[l]}</p>
+                  <p className="mt-3 font-mono text-xs text-stone-500">{lab.stack.join(" · ")}</p>
+                  <a href={lab.url} target="_blank" rel="noopener noreferrer"
+                     className="mt-3 font-mono text-xs text-[#1e4fa3] hover:underline">
+                    {t.labs.code} → github.com/Heinric/{lab.slug}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </section>
 
           <section>

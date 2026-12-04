@@ -11,6 +11,64 @@ export interface Study {
   tags: Record<Locale, string[]>;
   /** Parágrafos do texto */
   body: Record<Locale, string[]>;
+  /** Labs (repositórios) que colocam o estudo em prática */
+  labs?: string[];
+}
+
+export interface Lab {
+  slug: string;
+  url: string;
+  title: Text;
+  summary: Text;
+  stack: string[];
+}
+
+/** Noalab Labs: projetos abertos em que pratico o que estou estudando. */
+export const labs: Lab[] = [
+  {
+    slug: "review-insights-agent",
+    url: "https://github.com/Heinric/review-insights-agent",
+    title: { pt: "Agente de insights de avaliações", en: "Review insights agent" },
+    summary: {
+      pt: "Transforma avaliações de clientes em insights e rascunhos de resposta: sumarização map-reduce, RAG híbrido no pgvector com isolamento por cliente, agente em LangGraph, servidor MCP e evals no CI.",
+      en: "Turns customer reviews into insights and reply drafts: map-reduce summarization, hybrid RAG on pgvector with tenant isolation, a LangGraph agent, an MCP server and evals in CI.",
+    },
+    stack: ["Python", "LangGraph", "FastAPI", "pgvector", "MCP", "OpenTelemetry"],
+  },
+  {
+    slug: "llm-guardrails",
+    url: "https://github.com/Heinric/llm-guardrails",
+    title: { pt: "Guardrails para LLMs", en: "LLM guardrails" },
+    summary: {
+      pt: "Controles de entrada, saída e chamadas de ferramentas para aplicações com LLM, testados com uma suíte de ataques mapeada ao OWASP Top 10 para LLMs.",
+      en: "Input, output and tool-call controls for LLM applications, tested against an attack suite mapped to the OWASP Top 10 for LLMs.",
+    },
+    stack: ["Python", "FastAPI", "OWASP LLM Top 10"],
+  },
+  {
+    slug: "kafka-llm-pipeline",
+    url: "https://github.com/Heinric/kafka-llm-pipeline",
+    title: { pt: "Pipeline de eventos com Kafka e LLM", en: "Kafka and LLM event pipeline" },
+    summary: {
+      pt: "Produtor em Go e consumidor em Python que classifica avaliações com LLM em micro-lotes, com escrita idempotente, retentativas e fila de mensagens mortas (DLQ).",
+      en: "A Go producer and a Python consumer that classify reviews with an LLM in micro-batches, with idempotent writes, retries and a dead-letter queue.",
+    },
+    stack: ["Go", "Python", "Kafka", "PostgreSQL"],
+  },
+  {
+    slug: "finops-rightsizing",
+    url: "https://github.com/Heinric/finops-rightsizing",
+    title: { pt: "FinOps: rightsizing multi-cloud", en: "FinOps: multi-cloud rightsizing" },
+    summary: {
+      pt: "Encontra recursos ociosos e superdimensionados em dados de custo no formato FOCUS (AWS, Azure e GCP), estima a economia mensal e anual e explica cada recomendação ao time dono.",
+      en: "Finds idle and oversized resources in FOCUS-style cost data (AWS, Azure and GCP), estimates monthly and annual savings and explains each recommendation to its owner.",
+    },
+    stack: ["Python", "FinOps", "FOCUS", "LLM"],
+  },
+];
+
+export function getLab(slug: string) {
+  return labs.find((l) => l.slug === slug);
 }
 
 /**
@@ -26,6 +84,52 @@ export interface Study {
  * },
  */
 export const studies: Study[] = [
+  {
+    "slug": "pipelines-de-eventos-com-llm",
+    "date": "2026-12-04",
+    "labs": ["kafka-llm-pipeline"],
+    "title": { "pt": "Pipelines de eventos com Kafka e LLMs", "en": "Event pipelines with Kafka and LLMs" },
+    "summary": {
+      "pt": "Como tirar a chamada ao modelo do caminho da requisição: Kafka, entrega at-least-once, escrita idempotente, micro-lotes e fila de mensagens mortas.",
+      "en": "Taking the model call out of the request path: Kafka, at-least-once delivery, idempotent writes, micro-batches and a dead-letter queue."
+    },
+    "tags": { "pt": ["kafka", "ia", "sistemas-distribuidos"], "en": ["kafka", "ai", "distributed-systems"] },
+    "body": {
+      "pt": [
+        "Já trabalhei com filas como SQS e Kinesis; agora estou estudando Kafka para pipelines que chamam LLMs. A ideia é tirar a chamada ao modelo do caminho da requisição: o evento entra em um tópico e um consumidor processa no seu ritmo, absorvendo picos e limites de taxa do provedor.",
+        "Os pontos que mais importam: chave por cliente para manter a ordem dentro da partição, commit de offset só depois do processamento (at-least-once) e escrita idempotente pelo id do evento, o que dá um resultado efetivamente único sem transações distribuídas.",
+        "Para o LLM, micro-lotes reduzem chamadas e tokens repetidos de instrução; erros do provedor têm retentativa com backoff e, se persistirem, os eventos vão para uma DLQ com o motivo, sem travar a partição. Montei um lab com produtor em Go e consumidor em Python para praticar."
+      ],
+      "en": [
+        "I have worked with queues like SQS and Kinesis; now I am studying Kafka for pipelines that call LLMs. The idea is to take the model call out of the request path: the event lands on a topic and a consumer processes it at its own pace, absorbing spikes and provider rate limits.",
+        "What matters most: keying by tenant to keep order within a partition, committing offsets only after processing (at-least-once) and idempotent writes keyed by the event id, which gives effectively-once results without distributed transactions.",
+        "For the LLM, micro-batches cut calls and repeated instruction tokens; provider errors are retried with backoff and, if they persist, the events go to a DLQ with the reason, without blocking the partition. I built a lab with a Go producer and a Python consumer to practice."
+      ]
+    }
+  },
+  {
+    "slug": "finops-otimizacao-com-ia",
+    "date": "2026-12-04",
+    "labs": ["finops-rightsizing"],
+    "title": { "pt": "FinOps: otimização de custos cloud com IA", "en": "FinOps: cloud cost optimization with AI" },
+    "summary": {
+      "pt": "O ciclo informar, otimizar e operar, o padrão FOCUS para dados de custo e onde a IA ajuda (e onde não deve decidir) no rightsizing.",
+      "en": "The inform, optimize and operate cycle, the FOCUS standard for cost data and where AI helps (and where it should not decide) in rightsizing."
+    },
+    "tags": { "pt": ["finops", "cloud", "ia"], "en": ["finops", "cloud", "ai"] },
+    "body": {
+      "pt": [
+        "Organizo o estudo pelo ciclo do FinOps: informar (quem gasta o quê, com alocação por tags), otimizar (rightsizing, recursos ociosos, compromissos) e operar (donos, revisão recorrente, políticas). O padrão FOCUS ajuda a colocar AWS, Azure e GCP no mesmo formato.",
+        "No rightsizing, as decisões precisam ser reproduzíveis: regras sobre p95 de CPU e memória em pelo menos duas semanas, um tamanho abaixo por vez, parar antes de apagar e exceções por tag. Gasto sem dono é um indicador em si, porque economia sem responsável raramente acontece.",
+        "A IA entra para explicar cada recomendação ao time dono, com o risco e como verificar, mas não decide a ação nem faz a conta; os números da explicação são conferidos contra os da recomendação. Montei um lab com dados sintéticos para praticar."
+      ],
+      "en": [
+        "I organize this study around the FinOps cycle: inform (who spends what, with allocation by tags), optimize (rightsizing, idle resources, commitments) and operate (owners, recurring reviews, policies). The FOCUS standard puts AWS, Azure and GCP in the same format.",
+        "In rightsizing, decisions must be reproducible: rules on CPU and memory p95 over at least two weeks, one size down at a time, stop before delete and exclusions by tag. Spend without an owner is a metric in itself, because savings without an owner rarely happen.",
+        "AI explains each recommendation to the owning team, with the risk and how to verify it, but it does not decide the action or do the math; the numbers in the explanation are checked against the recommendation. I built a lab with synthetic data to practice."
+      ]
+    }
+  },
 {
   "slug": "agentes-de-codigo-em-paralelo",
   "date": "2026-12-03",
@@ -142,6 +246,7 @@ export const studies: Study[] = [
 },
 {
   "slug": "seguranca-de-aplicacoes-de-ia",
+  "labs": ["llm-guardrails"],
   "date": "2026-12-02",
   "title": {
     "pt": "Segurança de aplicações de IA",
@@ -180,6 +285,7 @@ export const studies: Study[] = [
 },
   {
     "slug": "rag-chunking-busca-hibrida-reranking",
+    "labs": ["review-insights-agent"],
     "date": "2026-11-16",
     "title": {
       "pt": "RAG na prática: chunking, busca híbrida e reranking",
@@ -218,6 +324,7 @@ export const studies: Study[] = [
   },
   {
     "slug": "agentes-multiagentes-langgraph",
+    "labs": ["review-insights-agent"],
     "date": "2026-11-16",
     "title": {
       "pt": "Agentes e multiagentes com LangGraph",
@@ -256,6 +363,7 @@ export const studies: Study[] = [
   },
   {
     "slug": "observabilidade-evals-llm",
+    "labs": ["review-insights-agent", "llm-guardrails"],
     "date": "2026-11-16",
     "title": {
       "pt": "Observabilidade e avaliação de LLMs: LangFuse e evals",
@@ -330,6 +438,7 @@ export const studies: Study[] = [
   },
   {
     "slug": "mcp-harness-guardrails",
+    "labs": ["review-insights-agent", "llm-guardrails"],
     "date": "2026-11-16",
     "title": {
       "pt": "MCP, harness e guardrails: o vocabulário da IA agêntica",

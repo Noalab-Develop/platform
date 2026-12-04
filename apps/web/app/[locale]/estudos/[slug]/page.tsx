@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Tags } from "@/components/Tags";
-import { formatDate, studies } from "@/lib/content";
+import { formatDate, getLab, studies } from "@/lib/content";
 import { alternates } from "@/lib/seo";
 import { getDictionary, locales, type Locale } from "@/locales";
 
@@ -39,6 +39,21 @@ export default async function StudyPage({ params }: { params: Params }) {
       <div className="mt-8 space-y-5 text-[17px] leading-relaxed text-stone-800">
         {study.body[l].map((para) => <p key={para}>{para}</p>)}
       </div>
+      {study.labs?.length ? (
+        <aside className="mt-10 rounded-md border border-stone-200 bg-white p-5">
+          <p className="font-mono text-xs uppercase tracking-wide text-[#9a3412]">{t.site.labs.forStudy}</p>
+          <ul className="mt-3 space-y-3">
+            {study.labs.map((slug) => getLab(slug)).filter((lab) => lab !== undefined).map((lab) => (
+              <li key={lab.slug}>
+                <a href={lab.url} target="_blank" rel="noopener noreferrer" className="font-serif text-lg text-[#1e4fa3] hover:underline">
+                  {lab.title[l]}
+                </a>
+                <p className="text-[14px] text-stone-600">{lab.summary[l]}</p>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      ) : null}
     </article>
   );
 }

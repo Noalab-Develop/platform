@@ -11,6 +11,7 @@ export const pt = {
     intro:
       "Diário dos projetos que construí e do que estou estudando: o problema, como resolvi, as tecnologias e o que aprendi.",
     nav: { projects: "Projetos", studies: "Estudos", about: "Sobre" },
+    labs: { title: "Labs da Noalab", intro: "Projetos abertos em que coloco em prática o que estou estudando.", code: "Código no GitHub", forStudy: "Laboratório deste estudo" },
     sections: {
       studies: "Estudando agora",
       projects: "Projetos",
