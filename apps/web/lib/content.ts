@@ -30,8 +30,8 @@ export const labs: Lab[] = [
     url: "https://github.com/Heinric/owasp-top10-api",
     title: { pt: "API com os controles do OWASP Top 10", en: "API with the OWASP Top 10 controls" },
     summary: {
-      pt: "Uma API pequena de loja (login, pedidos, reembolso, webhook) com um controle para cada categoria do OWASP Top 10:2025 e um teste que tenta o ataque. Também tem modelo de ameaças, lock com hash, pip-audit e SBOM no CI.",
-      en: "A small store API (login, orders, refunds, webhook) with a control for each OWASP Top 10:2025 category and a test that tries the attack. It also has a threat model, a lock file with hashes, pip-audit and an SBOM in CI.",
+      pt: "Uma API pequena de loja (login, pedidos, reembolso, webhook) com um controle para cada categoria do OWASP Top 10:2025 e um teste que tenta o ataque. Também tem modelo de ameaças, lock com hash, pip-audit e SBOM no CI, e o bloqueio de login é por conta e IP, para um atacante não conseguir travar a conta de outra pessoa.",
+      en: "A small store API (login, orders, refunds, webhook) with a control for each OWASP Top 10:2025 category and a test that tries the attack. It also has a threat model, a lock file with hashes, pip-audit and an SBOM in CI, and the login lockout is per account and IP, so an attacker cannot lock someone else out.",
     },
     stack: ["Python", "FastAPI", "OWASP Top 10", "AppSec"],
   },
@@ -40,8 +40,8 @@ export const labs: Lab[] = [
     url: "https://github.com/Heinric/review-insights-agent",
     title: { pt: "Agente de insights de avaliações", en: "Review insights agent" },
     summary: {
-      pt: "Lê as avaliações de cada cliente, mostra as principais reclamações e sugere respostas com base em avaliações parecidas. Usei para estudar RAG com busca híbrida no pgvector, agentes com LangGraph, MCP e evals no CI.",
-      en: "Reads the reviews of each business, shows the main complaints and drafts replies based on similar reviews. I used it to study RAG with hybrid search on pgvector, agents with LangGraph, MCP and evals in CI.",
+      pt: "Lê as avaliações de cada cliente, mostra as principais reclamações e sugere respostas com base em avaliações parecidas. Usei para estudar RAG com busca híbrida no pgvector, agentes com LangGraph, MCP e evals no CI. Cada cliente acessa a API só com a própria chave.",
+      en: "Reads the reviews of each business, shows the main complaints and drafts replies based on similar reviews. I used it to study RAG with hybrid search on pgvector, agents with LangGraph, MCP and evals in CI. Each business can only call the API with its own key.",
     },
     stack: ["Python", "LangGraph", "FastAPI", "pgvector", "MCP", "OpenTelemetry"],
   },
@@ -50,8 +50,8 @@ export const labs: Lab[] = [
     url: "https://github.com/Heinric/llm-guardrails",
     title: { pt: "Guardrails para LLMs", en: "LLM guardrails" },
     summary: {
-      pt: "Validações do que entra no modelo, do que sai e de quais ferramentas ele pode chamar. Os testes rodam um conjunto de ataques baseado no OWASP Top 10 para LLMs.",
-      en: "Checks on what goes into the model, what comes out and which tools it can call. The tests run a set of attacks based on the OWASP Top 10 for LLMs.",
+      pt: "Validações do que entra no modelo, do que sai e de quais ferramentas ele pode chamar. Os testes rodam um conjunto de ataques baseado no OWASP Top 10 para LLMs, incluindo texto disfarçado com letras parecidas e caracteres invisíveis.",
+      en: "Checks on what goes into the model, what comes out and which tools it can call. The tests run a set of attacks based on the OWASP Top 10 for LLMs, including text disguised with look-alike letters and invisible characters.",
     },
     stack: ["Python", "FastAPI", "OWASP LLM Top 10"],
   },
@@ -60,8 +60,8 @@ export const labs: Lab[] = [
     url: "https://github.com/Heinric/kafka-llm-pipeline",
     title: { pt: "Pipeline de eventos com Kafka e LLM", en: "Kafka and LLM event pipeline" },
     summary: {
-      pt: "Um produtor em Go publica avaliações no Kafka e um consumidor em Python classifica com LLM em pequenos lotes. A maior parte do código trata o que dá errado: duplicidade, timeout do provedor e DLQ.",
-      en: "A Go producer publishes reviews to Kafka and a Python consumer classifies them with an LLM in small batches. Most of the code handles what goes wrong: duplicates, provider timeouts and the DLQ.",
+      pt: "Um produtor em Go publica avaliações no Kafka e um consumidor em Python classifica com LLM em pequenos lotes. A maior parte do código trata o que dá errado: duplicidade, timeout do provedor e DLQ com a origem de cada mensagem para reprocessar.",
+      en: "A Go producer publishes reviews to Kafka and a Python consumer classifies them with an LLM in small batches. Most of the code handles what goes wrong: duplicates, provider timeouts and a DLQ that keeps the origin of each message for replay.",
     },
     stack: ["Go", "Python", "Kafka", "PostgreSQL"],
   },
@@ -70,8 +70,8 @@ export const labs: Lab[] = [
     url: "https://github.com/Heinric/finops-rightsizing",
     title: { pt: "FinOps: rightsizing multi-cloud", en: "FinOps: multi-cloud rightsizing" },
     summary: {
-      pt: "Lê os dados de custo e uso da AWS, Azure e GCP, encontra recursos ociosos ou grandes demais e estima a economia. O LLM só explica a recomendação para o time responsável, quem decide são as regras.",
-      en: "Reads cost and usage data from AWS, Azure and GCP, finds idle or oversized resources and estimates the savings. The LLM only explains the recommendation to the owning team; the rules decide.",
+      pt: "Lê os dados de custo e uso da AWS, Azure e GCP, encontra recursos ociosos ou grandes demais e estima a economia. O LLM só explica a recomendação para o time responsável, quem decide são as regras. O relatório mostra também o que ficou sem dado de uso.",
+      en: "Reads cost and usage data from AWS, Azure and GCP, finds idle or oversized resources and estimates the savings. The LLM only explains the recommendation to the owning team; the rules decide. The report also shows what had no usage data.",
     },
     stack: ["Python", "FinOps", "FOCUS", "LLM"],
   },
@@ -94,6 +94,59 @@ export function getLab(slug: string) {
  * },
  */
 export const studies: Study[] = [
+  {
+    "slug": "pipeline-de-seguranca-devsecops",
+    "date": "2026-12-07",
+    "labs": [
+      "owasp-top10-api",
+      "review-insights-agent",
+      "llm-guardrails",
+      "kafka-llm-pipeline",
+      "finops-rightsizing"
+    ],
+    "title": {
+      "pt": "Pipeline de segurança com ferramentas abertas (DevSecOps)",
+      "en": "A security pipeline with open source tools (DevSecOps)"
+    },
+    "summary": {
+      "pt": "Como montei o pipeline dos labs: fluxo dev, homolog e main, SAST, segredos, dependências, containers e a cadeia de suprimentos do próprio CI.",
+      "en": "How I built the pipeline for the labs: dev, homolog and main flow, SAST, secrets, dependencies, containers and the supply chain of the CI itself."
+    },
+    "tags": {
+      "pt": [
+        "seguranca",
+        "devsecops",
+        "ci-cd"
+      ],
+      "en": [
+        "security",
+        "devsecops",
+        "ci-cd"
+      ]
+    },
+    "body": {
+      "pt": [
+        "Para os projetos dos labs, montei um pipeline de segurança e qualidade usando só recursos do próprio GitHub e ferramentas abertas. A ideia é a mesma de um ambiente de empresa: nenhuma mudança chega em produção sem passar pelas mesmas checagens, e o resultado fica visível para quem revisa.",
+        "Fluxo de branches. O trabalho do dia a dia vai para dev, a promoção para homolog e depois para main acontece só por pull request, e um check falha se alguém tentar pular etapa. As regras das branches (rulesets) bloqueiam force push e exigem os checks verdes. A promoção é feita com merge commit, para manter o histórico de cada mudança.",
+        "Padrões de código. ruff para lint e formatação, testes com cobertura mínima de 85% e, no projeto em Go, gofmt, go vet e testes com o detector de race condition. O pre-commit roda as mesmas checagens antes do commit, então o erro aparece na máquina e não no CI.",
+        "Segredos. O gitleaks varre o histórico inteiro do git, não só o último commit, e o secret scanning do GitHub com push protection bloqueia o push se uma chave real aparecer. Os falsos positivos (chaves de teste, a lista de senhas fracas que a API recusa) ficam numa allowlist curta e revisada, e não desligando a regra.",
+        "Análise estática (SAST). CodeQL com as queries security-extended e Semgrep com as regras fixadas em um commit. Achados de severidade alta falham o build; o resto vai para a aba de segurança. Quando uma regra acusou um falso positivo, preferi ajustar o código para ficar mais claro (por exemplo, montar SQL de DDL com psycopg.sql) e só suprimi o que não fazia sentido, com o motivo escrito ao lado.",
+        "Dependências (SCA). É a parte que ferramentas comerciais como o Black Duck cobrem. Com ferramentas abertas: pip-audit e govulncheck para vulnerabilidades conhecidas, Dependabot para alertas e atualizações (sempre entrando por dev) e o dependency review do GitHub, que barra no pull request uma dependência nova vulnerável ou com licença GPL/AGPL.",
+        "Containers. Hadolint no Dockerfile, SBOM de cada imagem com Syft (formato SPDX) e scan da imagem com Grype, que falha quando há vulnerabilidade alta ou crítica com correção disponível. As imagens rodam com usuário sem privilégio.",
+        "Cadeia de suprimentos do próprio pipeline. Toda action do GitHub fica fixada pelo SHA do commit, e não pela tag, que pode ser movida. O token do workflow é só leitura por padrão, e cada job pede só a permissão que precisa. O OpenSSF Scorecard roda toda semana e mede essas práticas."
+      ],
+      "en": [
+        "For the lab projects I built a security and quality pipeline using only GitHub's own features and open source tools. The idea is the same as in a company: no change reaches production without the same checks, and the result is visible to whoever reviews it.",
+        "Branch flow. Day-to-day work goes to dev, and promotion to homolog and then main happens only through pull requests; a check fails if someone tries to skip a step. Branch rulesets block force pushes and require green checks. Promotion uses a merge commit, so the history of each change is kept.",
+        "Code standards. ruff for lint and formatting, tests with at least 85% coverage and, in the Go project, gofmt, go vet and tests with the race detector. pre-commit runs the same checks before the commit, so the error shows up on the laptop and not in CI.",
+        "Secrets. gitleaks scans the whole git history, not only the last commit, and GitHub secret scanning with push protection blocks the push if a real key appears. False positives (test keys, the list of weak passwords the API refuses) go into a short, reviewed allowlist instead of turning the rule off.",
+        "Static analysis (SAST). CodeQL with the security-extended queries and Semgrep with rules pinned to a commit. High severity findings fail the build; the rest goes to the Security tab. When a rule raised a false positive, I preferred changing the code to make it clearer (for example, building DDL SQL with psycopg.sql) and only suppressed what made no sense, with the reason written next to it.",
+        "Dependencies (SCA). This is the part commercial tools like Black Duck cover. With open source tools: pip-audit and govulncheck for known vulnerabilities, Dependabot for alerts and updates (always entering through dev) and GitHub's dependency review, which blocks a new vulnerable or GPL/AGPL-licensed dependency in the pull request.",
+        "Containers. Hadolint on the Dockerfile, an SBOM per image with Syft (SPDX format) and an image scan with Grype, which fails on high or critical vulnerabilities that have a fix. The images run as an unprivileged user.",
+        "Supply chain of the pipeline itself. Every GitHub Action is pinned to a commit SHA, not to a tag that can be moved. The workflow token is read-only by default, and each job asks only for the permission it needs. OpenSSF Scorecard runs every week and measures these practices."
+      ]
+    }
+  },
   {
     "slug": "owasp-top-10-2025-na-pratica",
     "date": "2026-12-04",
