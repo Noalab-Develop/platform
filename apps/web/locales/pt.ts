@@ -25,7 +25,7 @@ export const pt = {
     aboutShort:
       "Sou José Henrique, engenheiro de software com mais de 13 anos de experiência em sistemas distribuídos, IA aplicada e segurança da informação. A Noalab é a minha consultoria.",
     about: [
-      "Sou José Henrique de Sousa Albano, Senior Software Engineer com mais de 13 anos de experiência. Comecei com sistemas industriais de missão crítica na T-Systems, passei por consultoria na Deloitte, Grant Thornton e EY, e na Harmo evoluí de Back End Developer para Principal Engineer, liderando a arquitetura de uma plataforma SaaS com IA generativa. Hoje sou Python Developer na Zallpy Digital.",
+      "Sou José Henrique de Sousa Albano, Senior Software Engineer com mais de 13 anos de experiência. Comecei com sistemas industriais de missão crítica na T-Systems, passei por consultoria na Deloitte, Grant Thornton e EY, e na Harmo evoluí de Back End Developer para Principal Engineer, liderando a arquitetura de uma plataforma SaaS com IA generativa. De junho a dezembro de 2026 fui Python Developer na Zallpy Digital, atuando como Platform Engineer com otimização de custos multi-cloud. Hoje estou disponível para novas oportunidades.",
       "Trabalho principalmente com backend e sistemas distribuídos em Python, Go e Node.js, IA aplicada com LLMs, RAG e agentes, e segurança desde o design. Sou tecnólogo em Segurança da Informação.",
       "A Noalab é a minha consultoria. Por ela atuo em arquitetura, integrações, segurança e IA para empresas que precisam de liderança técnica sem contratar um CTO em tempo integral.",
       "Este site é o meu diário de engenharia: os projetos em que atuei, como foram feitos e o que estou estudando agora.",
@@ -38,7 +38,7 @@ export const pt = {
     ],
     timelineTitle: "Trajetória",
     timeline: [
-      { period: "jun/2026 – atual", place: "Zallpy Digital", role: "Python Developer", detail: "Serviços em Python que integram APIs da AWS, Azure e GCP para coletar dados de recursos e custos, sinalizar recursos ociosos e orientar decisões de rightsizing. Alocado em uma empresa global de software, em squads distribuídos que trabalham em inglês." },
+      { period: "jun/2026 – dez/2026", place: "Zallpy Digital", role: "Python Developer", detail: "Serviços em Python que integram APIs da AWS, Azure e GCP para coletar dados de recursos e custos, sinalizar recursos ociosos e orientar decisões de rightsizing. Alocado em uma empresa global de software, em squads distribuídos que trabalham em inglês." },
       { period: "jan/2023 – atual", place: "Noalab", role: "Founder", detail: "Minha consultoria de engenharia, pela qual presto serviços de software e cloud como PJ." },
       { period: "jan/2023 – jun/2026", place: "Harmo", role: "Back End Developer (2023–2024) → Principal Engineer (2025–2026)", detail: "Arquitetura e engenharia de uma plataforma SaaS de Feedback Intelligence com IA generativa: pipelines no Airflow, microsserviços em Go no Kubernetes, integrações em Node.js/TypeScript, agentes no Amazon Bedrock (Claude), RAG com pgvector e liderança de um time de 6 desenvolvedores." },
       { period: "dez/2021 – out/2022", place: "EY", role: "Senior Consultant, FAAS Technology → TI Manager", detail: "Tecnologia em serviços financeiros: conciliação para bancos e plataformas reguladas." },

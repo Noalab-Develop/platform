@@ -27,7 +27,7 @@ export const en: Dictionary = {
     aboutShort:
       "I'm José Henrique, a software engineer with 13+ years of experience in distributed systems, applied AI and information security. Noalab is my consultancy.",
     about: [
-      "I'm José Henrique de Sousa Albano, a Senior Software Engineer with 13+ years of experience. I started with mission-critical industrial systems at T-Systems, worked in consulting at Deloitte, Grant Thornton and EY, and at Harmo grew from Back End Developer to Principal Engineer, leading the architecture of a generative-AI SaaS platform. I'm currently a Python Developer at Zallpy Digital.",
+      "I'm José Henrique de Sousa Albano, a Senior Software Engineer with 13+ years of experience. I started with mission-critical industrial systems at T-Systems, worked in consulting at Deloitte, Grant Thornton and EY, and at Harmo grew from Back End Developer to Principal Engineer, leading the architecture of a generative-AI SaaS platform. From June to December 2026 I was a Python Developer at Zallpy Digital, working as a Platform Engineer on multi-cloud cost optimization. I'm now available for new opportunities.",
       "I work mostly on backend and distributed systems in Python, Go and Node.js, applied AI with LLMs, RAG and agents, and security by design. I hold a technologist degree in Information Security.",
       "Noalab is my consultancy. Through it I work on architecture, integrations, security and AI for companies that need technical leadership without hiring a full-time CTO.",
       "This site is my engineering journal: the projects I've worked on, how they were built and what I'm studying now.",
@@ -40,7 +40,7 @@ export const en: Dictionary = {
     ],
     timelineTitle: "Career",
     timeline: [
-      { period: "Jun 2026 – present", place: "Zallpy Digital", role: "Python Developer", detail: "Python services that integrate with AWS, Azure and GCP APIs to collect resource and cost data, flag idle resources and guide rightsizing decisions. Allocated to a global software company, in distributed squads working in English." },
+      { period: "Jun 2026 – Dec 2026", place: "Zallpy Digital", role: "Python Developer", detail: "Python services that integrate with AWS, Azure and GCP APIs to collect resource and cost data, flag idle resources and guide rightsizing decisions. Allocated to a global software company, in distributed squads working in English." },
       { period: "Jan 2023 – present", place: "Noalab", role: "Founder", detail: "My engineering consultancy, through which I deliver software and cloud engineering services as a contractor." },
       { period: "Jan 2023 – Jun 2026", place: "Harmo", role: "Back End Developer (2023–2024) → Principal Engineer (2025–2026)", detail: "Architecture and engineering of a generative-AI Feedback Intelligence SaaS platform: Airflow pipelines, Go microservices on Kubernetes, Node.js/TypeScript integrations, agents on Amazon Bedrock (Claude), RAG with pgvector, and leading a team of 6 developers." },
       { period: "Dec 2021 – Oct 2022", place: "EY", role: "Senior Consultant, FAAS Technology → TI Manager", detail: "Technology in financial services: reconciliation for banks and regulated platforms." },
