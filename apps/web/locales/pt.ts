@@ -38,8 +38,8 @@ export const pt = {
     ],
     timelineTitle: "Trajetória",
     timeline: [
+      { period: "jan/2023 – atual", place: "Noalab", role: "Founder", detail: "Minha consultoria de engenharia de software. Por ela atuo como PJ em arquitetura, backend e integrações, cloud, segurança da informação e IA aplicada (LLMs, RAG e agentes), do desenho da solução até a produção. É também onde publico os Labs: projetos abertos em que pratico o que estou estudando, com testes, evals e o mesmo pipeline de segurança de um ambiente de produção." },
       { period: "jun/2026 – dez/2026", place: "Zallpy Digital", role: "Python Developer", detail: "Serviços em Python que integram APIs da AWS, Azure e GCP para coletar dados de recursos e custos, sinalizar recursos ociosos e orientar decisões de rightsizing. Alocado em uma empresa global de software, em squads distribuídos que trabalham em inglês." },
-      { period: "jan/2023 – atual", place: "Noalab", role: "Founder", detail: "Minha consultoria de engenharia, pela qual presto serviços de software e cloud como PJ." },
       { period: "jan/2023 – jun/2026", place: "Harmo", role: "Back End Developer (2023–2024) → Principal Engineer (2025–2026)", detail: "Arquitetura e engenharia de uma plataforma SaaS de Feedback Intelligence com IA generativa: pipelines no Airflow, microsserviços em Go no Kubernetes, integrações em Node.js/TypeScript, agentes no Amazon Bedrock (Claude), RAG com pgvector e liderança de um time de 6 desenvolvedores." },
       { period: "dez/2021 – out/2022", place: "EY", role: "Senior Consultant, FAAS Technology → TI Manager", detail: "Tecnologia em serviços financeiros: conciliação para bancos e plataformas reguladas." },
       { period: "fev/2020 – nov/2021", place: "Grant Thornton", role: "Senior Technology Consultant", detail: "Mapeamento de processos, definição de arquitetura, portais e soluções de negócio, extração de dados e gestão de time de desenvolvimento web e APIs." },

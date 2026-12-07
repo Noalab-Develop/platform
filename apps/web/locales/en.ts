@@ -40,8 +40,8 @@ export const en: Dictionary = {
     ],
     timelineTitle: "Career",
     timeline: [
+      { period: "Jan 2023 – present", place: "Noalab", role: "Founder", detail: "My software engineering consultancy. Through it I work as a contractor on architecture, backend and integrations, cloud, information security and applied AI (LLMs, RAG and agents), from solution design to production. It is also where I publish the Labs: open projects where I practice what I am studying, with tests, evals and the same security pipeline as a production environment." },
       { period: "Jun 2026 – Dec 2026", place: "Zallpy Digital", role: "Python Developer", detail: "Python services that integrate with AWS, Azure and GCP APIs to collect resource and cost data, flag idle resources and guide rightsizing decisions. Allocated to a global software company, in distributed squads working in English." },
-      { period: "Jan 2023 – present", place: "Noalab", role: "Founder", detail: "My engineering consultancy, through which I deliver software and cloud engineering services as a contractor." },
       { period: "Jan 2023 – Jun 2026", place: "Harmo", role: "Back End Developer (2023–2024) → Principal Engineer (2025–2026)", detail: "Architecture and engineering of a generative-AI Feedback Intelligence SaaS platform: Airflow pipelines, Go microservices on Kubernetes, Node.js/TypeScript integrations, agents on Amazon Bedrock (Claude), RAG with pgvector, and leading a team of 6 developers." },
       { period: "Dec 2021 – Oct 2022", place: "EY", role: "Senior Consultant, FAAS Technology → TI Manager", detail: "Technology in financial services: reconciliation for banks and regulated platforms." },
       { period: "Feb 2020 – Nov 2021", place: "Grant Thornton", role: "Senior Technology Consultant", detail: "Process mapping, architecture definition, portals and business solutions, data extraction, and managing a web and API development team." },
