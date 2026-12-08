@@ -105,18 +105,18 @@ export function getLab(slug: string) {
  */
 export const studies: Study[] = [
   {
-    "slug": "agentes-em-producao-desafios-2026",
+    "slug": "agentes-em-producao",
     "date": "2026-12-07",
     "labs": [
       "payment-dispute-agent"
     ],
     "title": {
-      "pt": "Agentes de IA em produção: o que as vagas pedem e onde os times travam",
-      "en": "AI agents in production: what jobs ask for and where teams get stuck"
+      "pt": "Agentes de IA em produção: os desafios que estou estudando",
+      "en": "AI agents in production: the challenges I am studying"
     },
     "summary": {
-      "pt": "Pesquisa sobre vagas, desafios reais e o que Anthropic, OpenAI e Meta estão atacando, e como usei isso num agente com LangGraph.",
-      "en": "Research on job postings, real challenges and what Anthropic, OpenAI and Meta are working on, and how I used it in a LangGraph agent."
+      "pt": "O que times e laboratórios de IA relatam sobre agentes em produção, e como pratiquei esses problemas num agente com LangGraph.",
+      "en": "What teams and AI labs report about agents in production, and how I practiced these problems in a LangGraph agent."
     },
     "tags": {
       "pt": [
@@ -132,19 +132,17 @@ export const studies: Study[] = [
     },
     "body": {
       "pt": [
-        "Antes de montar um novo projeto com LangGraph e LangChain, pesquisei o que as vagas estão pedindo e quais problemas os times estão tendo para colocar agentes em produção. A ideia era usar o projeto para resolver esses problemas, e não só chamar um modelo em loop.",
-        "O que as vagas pedem. Em 59 vagas de AI Engineer no Brasil e na América Latina, agentes e Python aparecem em 81%, RAG em 73%, evals em 47%, observabilidade em 46% e guardrails em 39%. Uma análise de 9.760 vagas no mundo mostra o mesmo: RAG e agentes viraram o básico, e saber medir se o sistema funciona é o que diferencia. MCP passou de 10% para 20% das vagas ao longo de 2026.",
+        "Estou estudando como colocar agentes de IA em produção com LangGraph e LangChain. Em vez de começar pela ferramenta, comecei pelos problemas que times e laboratórios de IA relatam, e montei um projeto para praticar cada um deles, e não só chamar um modelo em loop.",
         "Os desafios em produção. Na pesquisa da LangChain com 1.300 times, qualidade é a principal barreira (32%), à frente de latência. O relatório do MIT de 2025 diz que 95% das empresas não viram retorno, e a causa principal é que as ferramentas não aprendem com o feedback. A Gartner prevê que mais de 40% dos projetos de agentes serão cancelados até 2027, por custo imprevisível, valor pouco claro e falta de governança.",
         "O que as big techs estão atacando. A Anthropic fala em context engineering (o contexto é finito e degrada) e em harness para agentes longos, com um avaliador separado porque o agente elogia o próprio trabalho. A OpenAI mostrou que modelos alucinam porque os benchmarks premiam chutar, e propõe avaliar penalizando o erro confiante; sobre prompt injection, diz que provavelmente nunca será totalmente resolvido. A Meta propôs a Rule of Two: um agente deve ter no máximo duas de três coisas, entre entrada não confiável, dados sensíveis e ações externas.",
-        "O que fiz no projeto. Um agente de contestação de Pix e cartão em que o modelo só propõe: a disputa só é aberta depois que um analista aprova (interrupt do LangGraph), e o código valida cada proposta antes. As evals dão +1 para acerto, 0 para quando o agente prefere perguntar ou escalar e -1 para erro confiante. A correção do analista fica salva e é usada no próximo caso parecido, e um teste confirma que o segundo caso sai certo sem mudar código.",
+        "O que pratiquei no projeto. Um agente de contestação de Pix e cartão em que o modelo só propõe: a disputa só é aberta depois que um analista aprova (interrupt do LangGraph), e o código valida cada proposta antes. As evals dão +1 para acerto, 0 para quando o agente prefere perguntar ou escalar e -1 para erro confiante. A correção do analista fica salva e é usada no próximo caso parecido, e um teste confirma que o segundo caso sai certo sem mudar código.",
         "Segurança de IA. Os guardrails seguem o OWASP Top 10 para LLMs: detecção de prompt injection com normalização de caracteres, limite de tamanho e de casos por cliente, orçamento de tokens por caso, mascaramento de dados pessoais nos traces e na API, e checagem da resposta (sem links, sem dados sensíveis, sem valores ou protocolos que não foram decididos, e um canary para vazamento de prompt). Os testes tentam cada um desses ataques."
       ],
       "en": [
-        "Before building a new project with LangGraph and LangChain, I researched what job postings ask for and what problems teams have when they put agents in production. The idea was to use the project to solve those problems, not just to call a model in a loop.",
-        "What the jobs ask for. In 59 AI Engineer postings in Brazil and Latin America, agents and Python appear in 81%, RAG in 73%, evals in 47%, observability in 46% and guardrails in 39%. An analysis of 9,760 postings worldwide shows the same: RAG and agents are now the baseline, and knowing how to measure whether the system works is what sets candidates apart. MCP went from 10% to 20% of postings during 2026.",
+        "I am studying how to put AI agents in production with LangGraph and LangChain. Instead of starting from the tool, I started from the problems that teams and AI labs report, and built a project to practice each of them, not just to call a model in a loop.",
         "The challenges in production. In LangChain's survey of 1,300 teams, quality is the main blocker (32%), ahead of latency. MIT's 2025 report says 95% of companies saw no return, and the main reason is that the tools do not learn from feedback. Gartner expects more than 40% of agent projects to be canceled by 2027, because of unpredictable cost, unclear value and weak governance.",
         "What the big techs are working on. Anthropic writes about context engineering (context is finite and degrades) and harnesses for long-running agents, with a separate evaluator because agents praise their own work. OpenAI showed that models hallucinate because benchmarks reward guessing, and proposes evals that penalize confident errors; about prompt injection, it says it will probably never be fully solved. Meta proposed the Rule of Two: an agent should have at most two of three things, among untrusted input, sensitive data and external actions.",
-        "What I built. A Pix and card dispute agent where the model only proposes: a dispute is only opened after an analyst approves (LangGraph interrupt), and code validates each proposal first. The evals give +1 for a right answer, 0 when the agent prefers to ask or escalate and -1 for a confident error. The analyst's correction is saved and used for the next similar case, and a test checks that the second case comes out right with no code change.",
+        "What I practiced in the project. A Pix and card dispute agent where the model only proposes: a dispute is only opened after an analyst approves (LangGraph interrupt), and code validates each proposal first. The evals give +1 for a right answer, 0 when the agent prefers to ask or escalate and -1 for a confident error. The analyst's correction is saved and used for the next similar case, and a test checks that the second case comes out right with no code change.",
         "AI security. The guardrails follow the OWASP Top 10 for LLMs: prompt injection detection with character normalization, size and per-customer limits, a token budget per case, personal data masked in traces and in the API, and checks on the reply (no links, no sensitive data, no amounts or protocols that were not decided, and a canary for prompt leakage). The tests try each of these attacks."
       ]
     }
