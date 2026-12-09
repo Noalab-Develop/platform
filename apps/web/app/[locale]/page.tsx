@@ -38,8 +38,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <VulnFeed locale={l} limit={3} />
       </div>
 
-      <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-[1fr_260px]">
-        <div className="space-y-12">
+      {/* Computador: sobre e links à esquerda, conteúdo no meio, feed de vulnerabilidades à direita.
+          Celular: o feed fica acima (bloco anterior) e o sobre e os links vão para o fim. */}
+      <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-[200px_minmax(0,1fr)_260px] lg:gap-10">
+        <div className="min-w-0 space-y-12">
           <section>
             <h2 className="border-b border-stone-200 pb-2 font-serif text-2xl font-semibold text-[#0A2540]">
               {t.sections.studies}
@@ -92,14 +94,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </section>
         </div>
 
-        <Sidebar
-          locale={l}
-          top={
-            <div className="hidden lg:block">
-              <VulnFeed locale={l} limit={6} />
-            </div>
-          }
-        />
+        <div className="lg:order-first">
+          <Sidebar locale={l} />
+        </div>
+
+        <aside className="hidden lg:sticky lg:top-6 lg:block lg:self-start">
+          <VulnFeed locale={l} limit={6} />
+        </aside>
       </div>
     </>
   );

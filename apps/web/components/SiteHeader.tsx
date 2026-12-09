@@ -22,7 +22,7 @@ export function SiteHeader({ locale, brand, nav }: Props) {
 
   return (
     <header className="border-b border-stone-200">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-5 py-5">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-5">
         <Link href={`/${locale}`} className="font-serif text-2xl font-semibold text-[#0A2540]">
           {brand}
         </Link>

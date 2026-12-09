@@ -52,9 +52,9 @@ export default async function LocaleLayout({
       <body className={`${inter.variable} antialiased bg-[#faf8f3]`}>
         <div className="min-h-screen bg-[#faf8f3] text-stone-800">
           <SiteHeader locale={l} brand={t.brand} nav={t.nav} />
-          <main className="mx-auto max-w-5xl px-5 py-10">{children}</main>
+          <main className="mx-auto max-w-6xl px-5 py-10">{children}</main>
           <footer className="border-t border-stone-200">
-            <div className="mx-auto flex max-w-5xl flex-wrap justify-between gap-2 px-5 py-6 text-sm text-stone-500">
+            <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 px-5 py-6 text-sm text-stone-500">
               <span>© {new Date().getFullYear()} {t.brand} · {t.author}</span>
               <a href="mailto:noalabconsulting@protonmail.com" className="hover:text-stone-800">
                 noalabconsulting@protonmail.com
