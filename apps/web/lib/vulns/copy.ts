@@ -19,6 +19,10 @@ export const vulnCopy: Record<
     notice: string;
     rssTitle: string;
     rssDescription: string;
+    previous: string;
+    next: string;
+    pageOf: string;
+    pagination: string;
     widgetTitle: string;
     widgetSubtitle: string;
     widgetMore: string;
@@ -42,6 +46,10 @@ export const vulnCopy: Record<
     notice: "Este produto usa dados da API do NVD, mas não é endossado nem certificado pelo NVD.",
     rssTitle: "Noalab · Vulnerabilidades recentes (NVD)",
     rssDescription: "CVEs críticas e exploradas ativamente, com descrição e mitigação.",
+    previous: "Anterior",
+    next: "Próxima",
+    pageOf: "Página {n} de {total}",
+    pagination: "Paginação das vulnerabilidades",
     widgetTitle: "Vulnerabilidades",
     widgetSubtitle: "CVEs críticas e exploradas ativamente, direto do NVD.",
     widgetMore: "Ver todas e como mitigar",
@@ -64,6 +72,10 @@ export const vulnCopy: Record<
     notice: "This product uses data from the NVD API but is not endorsed or certified by the NVD.",
     rssTitle: "Noalab · Recent vulnerabilities (NVD)",
     rssDescription: "Critical and actively exploited CVEs, with a description and mitigation.",
+    previous: "Previous",
+    next: "Next",
+    pageOf: "Page {n} of {total}",
+    pagination: "Vulnerability pages",
     widgetTitle: "Vulnerabilities",
     widgetSubtitle: "Critical and actively exploited CVEs, straight from the NVD.",
     widgetMore: "See all and how to mitigate",
