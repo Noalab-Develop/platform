@@ -9,8 +9,9 @@
  * invalida a tag quando o agendamento do GitHub Actions chama, e a página é regenerada.
  */
 
-// NVD_API_URL só serve para apontar para um mock em teste local.
-export const NVD_API = process.env.NVD_API_URL ?? "https://services.nvd.nist.gov/rest/json/cves/2.0";
+const NVD_PROD = "https://services.nvd.nist.gov/rest/json/cves/2.0";
+// NVD_API_URL só aponta para um mock em teste local; em produção o host real é sempre usado.
+export const NVD_API = process.env.NODE_ENV === "production" ? NVD_PROD : (process.env.NVD_API_URL ?? NVD_PROD);
 export const NVD_TAG = "nvd";
 export const REVALIDATE_SECONDS = 3600;
 const CRITICAL_WINDOW_DAYS = 7;

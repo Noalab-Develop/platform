@@ -14,6 +14,7 @@ The repo holds the web app and the infrastructure that deploys it.
   all copy lives in typed locale files (`apps/web/locales`), and each page sets its own `lang`.
 - **Projects in STAR format:** problem, solution, technologies, implementation and results, with dates.
 - **Study notes:** what is being studied now, kept apart from professional experience.
+- **Security headers:** site-wide Content-Security-Policy, HSTS, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` and `Permissions-Policy`, with `X-Powered-By` disabled.
 - **Installable (PWA):** web app manifest, icons and a service worker (network first for pages, an
   offline page when there is no connection), so the site can be installed as an app.
 - **Vulnerability feed:** critical and actively exploited CVEs from the NIST NVD API, with a description
