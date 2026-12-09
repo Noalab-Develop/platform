@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/sobre",
     "/projetos",
     "/estudos",
+    "/vulnerabilidades",
     ...getDictionary("pt").projects.map((p) => `/projetos/${p.slug}`),
     ...studies.map((s) => `/estudos/${s.slug}`),
   ];

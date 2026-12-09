@@ -14,6 +14,8 @@ The repo holds the web app and the infrastructure that deploys it.
   all copy lives in typed locale files (`apps/web/locales`), and each page sets its own `lang`.
 - **Projects in STAR format:** problem, solution, technologies, implementation and results, with dates.
 - **Study notes:** what is being studied now, kept apart from professional experience.
+- **Vulnerability feed:** critical and actively exploited CVEs from the NIST NVD API, with a description
+  and mitigation steps built from each CVE's own data, as a page and an RSS feed, refreshed every hour.
 - **Readable by search engines, ATS and AI tools:** schema.org `Person` JSON-LD, hreflang, Open Graph,
   `sitemap.xml`, `robots.txt` and a plain-text `/llms.txt` profile.
 - **Infrastructure as code:** Vercel projects for `dev` and `prod` managed with Terraform.
@@ -31,12 +33,13 @@ The repo holds the web app and the infrastructure that deploys it.
 
 ```
 apps/web/
-  app/[locale]/      # root layout, home, projetos, estudos, sobre, tags
+  app/[locale]/      # root layout, home, projetos, estudos, vulnerabilidades, sobre, tags
+  app/api/vulnerabilidades/refresh/  # trigger for the vulnerability feed
   app/sitemap.ts     # sitemap with pt/en alternates
   app/robots.ts
   app/llms.txt/      # plain-text profile for LLMs
   components/        # SiteHeader, ProjectList, Sidebar, Tags, PersonJsonLd
-  lib/               # study notes (content.ts) and SEO helpers (seo.ts)
+  lib/               # study notes (content.ts), SEO helpers (seo.ts) and the NVD feed (vulns/)
   locales/           # pt.ts, en.ts (profile, timeline and projects)
   proxy.ts           # language detection and redirect
 infra/terraform/
@@ -55,6 +58,33 @@ npm run dev
 ```
 
 Open http://localhost:3000. You'll be redirected to `/pt` or `/en` based on your browser language.
+
+## Vulnerability feed (NVD)
+
+`/pt/vulnerabilidades` and `/en/vulnerabilidades` list CVEs with a critical CVSS 3.x score published in
+the last 7 days and CVEs added to the CISA KEV catalog in the last 30 days, using the
+[NVD CVE API 2.0](https://nvd.nist.gov/developers/vulnerabilities). The RSS feed is at
+`/{pt,en}/vulnerabilidades/rss.xml`.
+
+- `lib/vulns/nvd.ts` queries the API (two calls per refresh, cached for an hour with the `nvd` tag).
+- `lib/vulns/explain.ts` writes the description and the mitigation steps from the CVE itself: CWE,
+  CVSS vector, affected products and fixed versions (CPE), references tagged as patch, vendor
+  advisory or mitigation, and the CISA required action. If the NVD has no fix yet, it says so.
+- `.github/workflows/nvd-feed.yml` runs every hour: it calls `/api/vulnerabilidades/refresh`, which
+  fetches the NVD and refreshes the page and the RSS, then compares the list with the previous run and
+  announces the new CVEs in the run summary and, optionally, in a Slack or Discord webhook.
+- If the NVD is down, the previous version of the page stays online.
+
+Configuration:
+
+| Where | Name | Value |
+|---|---|---|
+| Vercel (Production) | `CRON_SECRET` | a long random string |
+| Vercel (optional) | `NVD_API_KEY` | free key from nvd.nist.gov, raises the rate limit |
+| GitHub secret | `NVD_REFRESH_SECRET` | the same value as `CRON_SECRET` |
+| GitHub secret (optional) | `NVD_WEBHOOK_URL` | Slack or Discord incoming webhook |
+
+This product uses data from the NVD API but is not endorsed or certified by the NVD.
 
 ## Checks
 

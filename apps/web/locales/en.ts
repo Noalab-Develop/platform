@@ -12,7 +12,7 @@ export const en: Dictionary = {
     tagline: "Senior Software Engineer | Building Secure AI Systems: LLMs, RAG, AI Agents & Guardrails | Python, Go | AWS | Information Security",
     intro:
       "A journal of the projects I've built and what I'm studying: the problem, how I solved it, the technologies and what I learned.",
-    nav: { projects: "Projects", studies: "Studies", about: "About" },
+    nav: { projects: "Projects", studies: "Studies", vulns: "Vulnerabilities", about: "About" },
     labs: { title: "Noalab Labs", intro: "Projects I built to practice what I am studying. The code is on my GitHub, and all of them go through the same security pipeline and the dev → homolog → main flow.", code: "Code on GitHub", forStudy: "Lab for this study" },
     sections: {
       studies: "Studying now",

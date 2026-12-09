@@ -1,0 +1,89 @@
+name: NVD feed
+
+# Gatilho do feed de vulnerabilidades: de hora em hora chama o endpoint do site, que busca o NVD,
+# atualiza a página e o RSS e devolve a lista atual. As CVEs que não estavam na lista anterior
+# aparecem no resumo da execução e, se o segredo NVD_WEBHOOK_URL existir, são enviadas para o
+# webhook (Slack ou Discord). A lista das CVEs já vistas fica no cache do Actions.
+#
+# Segredos do repositório:
+#   NVD_REFRESH_SECRET  o mesmo valor da variável CRON_SECRET na Vercel (obrigatório)
+#   NVD_WEBHOOK_URL     webhook do Slack ou do Discord (opcional)
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nvd-feed
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: Refresh feed and detect new CVEs
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SITE_URL: https://noalab.vercel.app
+    steps:
+      - name: Restore the list of CVEs already seen
+        uses: actions/cache/restore@v4
+        with:
+          path: seen.txt
+          key: nvd-seen-${{ github.run_id }}
+          restore-keys: nvd-seen-
+
+      - name: Refresh the feed
+        env:
+          REFRESH_SECRET: ${{ secrets.NVD_REFRESH_SECRET }}
+        run: |
+          if [ -z "$REFRESH_SECRET" ]; then
+            echo "::error::Configure o segredo NVD_REFRESH_SECRET (mesmo valor de CRON_SECRET na Vercel)."
+            exit 1
+          fi
+          curl -fsS --retry 2 --retry-delay 20 --max-time 60 \
+            -H "Authorization: Bearer $REFRESH_SECRET" \
+            "$SITE_URL/api/vulnerabilidades/refresh" -o feed.json
+          jq -e '.items | type == "array"' feed.json > /dev/null
+
+      - name: Detect and announce new CVEs
+        env:
+          WEBHOOK_URL: ${{ secrets.NVD_WEBHOOK_URL }}
+        run: |
+          touch seen.txt
+          first_run=false
+          [ -s seen.txt ] || first_run=true
+          jq -c '.items[]' feed.json > items.jsonl
+          : > new.jsonl
+          while IFS= read -r item; do
+            id=$(jq -r .id <<<"$item")
+            key="$id$(jq -r 'if .kev then "#kev" else "" end' <<<"$item")"
+            grep -qxF "$key" seen.txt || { echo "$item" >> new.jsonl; echo "$key" >> seen.txt; }
+          done < items.jsonl
+          count=$(wc -l < new.jsonl | tr -d ' ')
+          {
+            echo "### NVD feed"
+            echo "Itens no feed: $(wc -l < items.jsonl | tr -d ' '). Novos nesta execução: $count."
+            jq -r '"- [\(.title)](\(.url)) \(if .score then "CVSS \(.score)" else "" end) \(if .kev then "· KEV" else "" end)"' new.jsonl
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$first_run" = true ]; then
+            echo "Primeira execução: a lista foi registrada sem enviar avisos."
+          elif [ -n "$WEBHOOK_URL" ] && [ "$count" -gt 0 ]; then
+            while IFS= read -r item; do
+              text=$(jq -r '"Nova vulnerabilidade: \(.title) \(if .score then "(CVSS \(.score) \(.severity))" else "" end)\(if .kev then " · explorada ativamente (CISA KEV)" else "" end)\n\(.url)"' <<<"$item")
+              jq -n --arg t "$text" '{text: $t, content: $t}' \
+                | curl -fsS --max-time 20 -H "Content-Type: application/json" -d @- "$WEBHOOK_URL" > /dev/null
+              sleep 1
+            done < new.jsonl
+          fi
+          tail -n 3000 seen.txt > seen.next && mv seen.next seen.txt
+
+      - name: Save the list of CVEs already seen
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: seen.txt
+          key: nvd-seen-${{ github.run_id }}

@@ -10,7 +10,7 @@ export const pt = {
     tagline: "Senior Software Engineer | Sistemas de IA seguros: LLMs, RAG, agentes de IA e guardrails | Python, Go | AWS | Segurança da Informação",
     intro:
       "Diário dos projetos que construí e do que estou estudando: o problema, como resolvi, as tecnologias e o que aprendi.",
-    nav: { projects: "Projetos", studies: "Estudos", about: "Sobre" },
+    nav: { projects: "Projetos", studies: "Estudos", vulns: "Vulnerabilidades", about: "Sobre" },
     labs: { title: "Labs da Noalab", intro: "Projetos que montei para praticar o que estou estudando. O código está no meu GitHub, e todos passam pelo mesmo pipeline de segurança e pelo fluxo dev → homolog → main.", code: "Código no GitHub", forStudy: "Laboratório deste estudo" },
     sections: {
       studies: "Estudando agora",

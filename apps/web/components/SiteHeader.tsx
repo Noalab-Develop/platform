@@ -7,7 +7,7 @@ import type { Locale } from "@/locales";
 interface Props {
   locale: Locale;
   brand: string;
-  nav: { projects: string; studies: string; about: string };
+  nav: { projects: string; studies: string; vulns: string; about: string };
 }
 
 export function SiteHeader({ locale, brand, nav }: Props) {
@@ -16,6 +16,7 @@ export function SiteHeader({ locale, brand, nav }: Props) {
   const links = [
     { href: `/${locale}/projetos`, label: nav.projects },
     { href: `/${locale}/estudos`, label: nav.studies },
+    { href: `/${locale}/vulnerabilidades`, label: nav.vulns },
     { href: `/${locale}/sobre`, label: nav.about },
   ];
 
