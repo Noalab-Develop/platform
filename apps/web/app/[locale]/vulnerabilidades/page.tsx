@@ -1,11 +1,16 @@
+import { OpenTarget } from "@/components/OpenTarget";
 import { explain } from "@/lib/vulns/explain";
-import { getFeed } from "@/lib/vulns/nvd";
+import { getFeedOrKeepPrevious } from "@/lib/vulns/nvd";
 import { formatDateTime, nvdUrl, vulnCopy } from "@/lib/vulns/copy";
 import { alternates } from "@/lib/seo";
-import { getDictionary, type Locale } from "@/locales";
+import { getDictionary, locales, type Locale } from "@/locales";
 
 // Regenerada no máximo a cada hora (ISR); o agendamento força a atualização quando roda.
 export const revalidate = 3600;
+
+export function generateStaticParams() {
+  return locales.map((locale) => ({ locale }));
+}
 
 const SEVERITY_STYLE: Record<string, string> = {
   CRITICAL: "bg-[#9a3412] text-white",
@@ -31,14 +36,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function VulnerabilitiesPage({ params }: { params: Promise<{ locale: string }> }) {
   const l = (await params).locale as Locale;
   const c = vulnCopy[l];
-  const feed = await getFeed();
+  const feed = await getFeedOrKeepPrevious();
 
   return (
     <div className="max-w-3xl">
+      <OpenTarget />
       <div className="mb-2 flex flex-wrap items-baseline justify-between gap-3">
         <h1 className="font-serif text-3xl font-semibold text-[#0A2540]">{c.title}</h1>
         <a href={`/${l}/vulnerabilidades/rss.xml`} className="font-mono text-xs text-[#9a3412] hover:underline">
-          RSS · {c.rss}
+          {c.rss}
         </a>
       </div>
       <p className="text-[15px] text-stone-700">{c.intro}</p>
@@ -55,7 +61,7 @@ export default async function VulnerabilitiesPage({ params }: { params: Promise<
           {feed.items.map((a) => {
             const e = explain(a, l);
             return (
-              <li key={a.id} id={a.id} className="scroll-mt-6 rounded-md border border-stone-200 bg-white p-5">
+              <li key={a.id} id={a.id} className="scroll-mt-6 rounded-md border border-stone-200 bg-white p-5 target:border-[#1e4fa3] target:ring-2 target:ring-[#1e4fa3]/20">
                 <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
                   {a.score !== undefined && (
                     <span className={`rounded px-1.5 py-0.5 ${SEVERITY_STYLE[a.severity ?? ""] ?? "bg-stone-200"}`}>

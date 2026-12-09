@@ -9,7 +9,8 @@
  * invalida a tag quando o agendamento do GitHub Actions chama, e a página é regenerada.
  */
 
-export const NVD_API = "https://services.nvd.nist.gov/rest/json/cves/2.0";
+// NVD_API_URL só serve para apontar para um mock em teste local.
+export const NVD_API = process.env.NVD_API_URL ?? "https://services.nvd.nist.gov/rest/json/cves/2.0";
 export const NVD_TAG = "nvd";
 export const REVALIDATE_SECONDS = 3600;
 const CRITICAL_WINDOW_DAYS = 7;
@@ -196,7 +197,18 @@ async function query(params: Record<string, string>, fresh: boolean): Promise<Nv
   return body.vulnerabilities.map((v) => v.cve);
 }
 
-export async function getFeed({ fresh = false, now = new Date() } = {}): Promise<Feed> {
+/**
+ * O horário é arredondado para baixo em 15 minutos: as renderizações do mesmo intervalo (pt, en,
+ * página e RSS) geram a mesma URL e reaproveitam o cache, o que respeita o limite de requisições
+ * do NVD (5 a cada 30 segundos sem chave de API).
+ */
+function window15(d: Date): Date {
+  const step = 15 * 60 * 1000;
+  return new Date(Math.floor(d.getTime() / step) * step);
+}
+
+export async function getFeed({ fresh = false, at = new Date() } = {}): Promise<Feed> {
+  const now = window15(at);
   const critical = query(
     { cvssV3Severity: "CRITICAL", pubStartDate: nvdDate(daysAgo(CRITICAL_WINDOW_DAYS, now)), pubEndDate: nvdDate(now) },
     fresh,
@@ -219,5 +231,17 @@ export async function getFeed({ fresh = false, now = new Date() } = {}): Promise
   const items = [...byId.values()]
     .sort((a, b) => (b.kev?.added ?? b.published).localeCompare(a.kev?.added ?? a.published))
     .slice(0, MAX_ITEMS);
-  return { items, generatedAt: now.toISOString(), partial: results.some((r) => r.status === "rejected") };
+  return { items, generatedAt: at.toISOString(), partial: results.some((r) => r.status === "rejected") };
+}
+
+/**
+ * Para a página e o RSS: se o NVD falhou por completo durante uma regeneração, lança erro para o
+ * Next manter a versão anterior em vez de publicar um feed vazio. No build, segue com o feed vazio.
+ */
+export async function getFeedOrKeepPrevious(): Promise<Feed> {
+  const feed = await getFeed();
+  if (feed.items.length === 0 && feed.partial && process.env.NEXT_PHASE !== "phase-production-build") {
+    throw new Error("NVD indisponível; mantendo a versão anterior do feed");
+  }
+  return feed;
 }

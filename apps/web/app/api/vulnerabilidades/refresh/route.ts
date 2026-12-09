@@ -1,5 +1,5 @@
 import { timingSafeEqual } from "node:crypto";
-import { revalidatePath, revalidateTag } from "next/cache";
+import { revalidateTag } from "next/cache";
 import { explain } from "@/lib/vulns/explain";
 import { NVD_TAG, getFeed } from "@/lib/vulns/nvd";
 import { nvdUrl } from "@/lib/vulns/copy";
@@ -27,9 +27,9 @@ export async function GET(req: Request) {
   if (feed.items.length === 0 && feed.partial) {
     return Response.json({ error: "NVD indisponível" }, { status: 502 });
   }
-  revalidateTag(NVD_TAG, { expire: 0 });
-  revalidatePath("/[locale]/vulnerabilidades", "page");
-  revalidatePath("/[locale]/vulnerabilidades/rss.xml");
+  // "max" = stale-while-revalidate: a próxima visita recebe a versão atual e dispara a regeneração.
+  // Expirar na hora (expire: 0) apaga a entrada, e uma rota com dynamicParams = false responde 404.
+  revalidateTag(NVD_TAG, "max");
 
   return Response.json({
     generatedAt: feed.generatedAt,

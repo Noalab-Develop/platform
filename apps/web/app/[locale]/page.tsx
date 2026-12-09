@@ -3,9 +3,17 @@ import { ProjectList } from "@/components/ProjectList";
 import { PersonJsonLd } from "@/components/PersonJsonLd";
 import { Sidebar } from "@/components/Sidebar";
 import { Tags } from "@/components/Tags";
+import { VulnFeed } from "@/components/VulnFeed";
 import { formatDate, getProjects, labs, sortedStudies } from "@/lib/content";
 import { alternates } from "@/lib/seo";
-import { getDictionary, type Locale } from "@/locales";
+import { getDictionary, locales, type Locale } from "@/locales";
+
+// O feed de vulnerabilidades na lateral é atualizado de hora em hora (ISR).
+export const revalidate = 3600;
+
+export function generateStaticParams() {
+  return locales.map((locale) => ({ locale }));
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -24,6 +32,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <h1 className="font-serif text-3xl font-semibold text-[#0A2540]">{t.author}</h1>
       <p className="mt-1 max-w-3xl text-[15px] text-stone-600">{t.tagline}</p>
       <p className="mt-6 max-w-3xl font-serif text-xl leading-relaxed text-stone-700">{t.intro}</p>
+
+      {/* No celular a lateral fica no fim da página, então o feed aparece aqui, mais curto. */}
+      <div className="mt-8 lg:hidden">
+        <VulnFeed locale={l} limit={3} />
+      </div>
 
       <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-[1fr_260px]">
         <div className="space-y-12">
@@ -79,7 +92,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </section>
         </div>
 
-        <Sidebar locale={l} />
+        <Sidebar
+          locale={l}
+          top={
+            <div className="hidden lg:block">
+              <VulnFeed locale={l} limit={6} />
+            </div>
+          }
+        />
       </div>
     </>
   );

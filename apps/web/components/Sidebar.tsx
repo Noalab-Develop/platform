@@ -1,11 +1,13 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { getTags } from "@/lib/content";
 import { getDictionary, type Locale } from "@/locales";
 
-export function Sidebar({ locale }: { locale: Locale }) {
+export function Sidebar({ locale, top }: { locale: Locale; top?: ReactNode }) {
   const t = getDictionary(locale).site;
   return (
     <aside className="space-y-8 text-sm lg:sticky lg:top-6 lg:self-start">
+      {top}
       <div>
         <h3 className="font-serif text-lg font-semibold text-[#0A2540]">{t.sections.about}</h3>
         <p className="mt-2 leading-relaxed text-stone-700">{t.aboutShort}</p>

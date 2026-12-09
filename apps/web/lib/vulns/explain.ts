@@ -217,6 +217,8 @@ export const CWE: Record<string, Weakness> = {
 
 export interface Explanation {
   title: string;
+  /** Título sem o identificador da CVE, para listas curtas. */
+  headline: string;
   summary: string;
   mitigation: { text: string; links?: string[] }[];
 }
@@ -332,7 +334,9 @@ export function explain(a: Advisory, l: Locale): Explanation {
     });
   }
   for (const w of known) steps.push({ text: `${w.name[l]}: ${w.fix[l]}` });
-  if (!a.refs.patch.length && !a.refs.advisory.length && !a.affected.some((p) => p.fixedIn.length)) {
+  const hasGuidance =
+    a.refs.patch.length || a.refs.advisory.length || a.refs.mitigation.length || a.kev?.action || a.affected.some((p) => p.fixedIn.length);
+  if (!hasGuidance) {
     steps.push({
       text:
         l === "pt"
@@ -351,5 +355,7 @@ export function explain(a: Advisory, l: Locale): Explanation {
   }
   const headline =
     a.kev?.name ?? (known.length || a.cwes.length || a.affected.length ? `${weakness}${where}` : firstSentence(a.description));
-  return { title: `${a.id}: ${headline}`, summary: parts.join(" "), mitigation: steps };
+  // Quando o título já é "falha em produto", o resumo não repete essa frase.
+  if (headline === `${weakness}${where}` && parts[0] === `${weakness}${where}.`) parts.shift();
+  return { title: `${a.id}: ${headline}`, headline, summary: parts.join(" "), mitigation: steps };
 }

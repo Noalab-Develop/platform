@@ -26,7 +26,7 @@ export function SiteHeader({ locale, brand, nav }: Props) {
         <Link href={`/${locale}`} className="font-serif text-2xl font-semibold text-[#0A2540]">
           {brand}
         </Link>
-        <nav className="flex items-center gap-5 text-sm text-stone-600">
+        <nav className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-stone-600">
           {links.map((l) => (
             <Link key={l.href} href={l.href} className={pathname.startsWith(l.href) ? "text-[#0A2540] underline underline-offset-4" : "hover:text-[#0A2540]"}>
               {l.label}

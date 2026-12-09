@@ -1,5 +1,5 @@
 import { explain } from "@/lib/vulns/explain";
-import { getFeed } from "@/lib/vulns/nvd";
+import { getFeedOrKeepPrevious } from "@/lib/vulns/nvd";
 import { nvdUrl, vulnCopy } from "@/lib/vulns/copy";
 import { SITE_URL, htmlLang } from "@/lib/seo";
 import { locales, type Locale } from "@/locales";
@@ -29,7 +29,7 @@ function utc(iso: string): string {
 export async function GET(_req: Request, { params }: { params: Promise<{ locale: string }> }) {
   const l = (await params).locale as Locale;
   const c = vulnCopy[l];
-  const feed = await getFeed();
+  const feed = await getFeedOrKeepPrevious();
   const page = `${SITE_URL}/${l}/vulnerabilidades`;
 
   const items = feed.items.map((a) => {
