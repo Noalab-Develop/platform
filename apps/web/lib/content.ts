@@ -105,6 +105,60 @@ export function getLab(slug: string) {
  */
 export const studies: Study[] = [
   {
+    "slug": "ferramentas-para-validar-a-seguranca-de-um-site",
+    "date": "2026-12-09",
+    "title": {
+      "pt": "10 ferramentas para validar a segurança de um site",
+      "en": "10 tools to check the security of a website"
+    },
+    "summary": {
+      "pt": "Ferramentas gratuitas para conferir cabeçalhos, CSP, TLS, HSTS, privacidade e configuração de uma página, e o que cada uma ajuda a encontrar.",
+      "en": "Free tools to check a page's headers, CSP, TLS, HSTS, privacy and configuration, and what each one helps you find."
+    },
+    "tags": {
+      "pt": [
+        "seguranca",
+        "appsec",
+        "ferramentas"
+      ],
+      "en": [
+        "security",
+        "appsec",
+        "tools"
+      ]
+    },
+    "body": {
+      "pt": [
+        "Depois de revisar os cabeçalhos de segurança deste site, juntei as ferramentas que uso para conferir se uma página está bem configurada. Quase todas são gratuitas, rodam pelo navegador e só fazem requisições normais ao site, então dá para usar no seu próprio domínio sem risco de derrubar nada. Elas não substituem revisão de código nem pentest, mas pegam rápido os erros de configuração mais comuns.",
+        "1. Security Headers (securityheaders.com). Lê os cabeçalhos HTTP da resposta e dá uma nota de A+ a F. Mostra quais faltam (Content-Security-Policy, Strict-Transport-Security, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy) e explica o que cada um protege. É o ponto de partida mais rápido.",
+        "2. MDN HTTP Observatory (developer.mozilla.org/observatory). A ferramenta da Mozilla vai além dos cabeçalhos: avalia a CSP em detalhe, os atributos dos cookies (Secure, HttpOnly, SameSite), os redirecionamentos de HTTP para HTTPS e o uso de Subresource Integrity em scripts de terceiros. Cada item tem a explicação e a correção na documentação do MDN.",
+        "3. Qualys SSL Labs (ssllabs.com/ssltest). Testa a configuração de TLS do servidor: versões de protocolo aceitas, cifras fracas, cadeia do certificado, suporte a forward secrecy e vulnerabilidades conhecidas de TLS. Em sites hospedados em plataformas como a Vercel a nota costuma ser boa, mas vale para domínios próprios e servidores que você mesmo configura.",
+        "4. CSP Evaluator do Google (csp-evaluator.withgoogle.com). Cola-se a política e ele aponta onde ela pode ser contornada: 'unsafe-inline', curingas, domínios que hospedam JavaScript arbitrário, falta de object-src ou base-uri. Neste site ele aponta o 'unsafe-inline' em script-src, que é uma limitação conhecida do Next.js em páginas estáticas e está documentada na configuração.",
+        "5. HSTS Preload (hstspreload.org). Verifica se o domínio pode entrar na lista de HSTS embutida nos navegadores, que força HTTPS desde a primeira visita. Mostra o que falta (max-age mínimo, includeSubDomains, preload, redirecionamento correto). Atenção: entrar na lista é fácil e sair demora meses, e só faz sentido para domínio próprio, não para subdomínios de plataformas como vercel.app.",
+        "6. Internet.nl (internet.nl). Teste mantido por uma iniciativa holandesa de padrões da internet. Confere HTTPS, HSTS, cabeçalhos de segurança, IPv6, DNSSEC, RPKI e o arquivo security.txt (RFC 9116), que diz a pesquisadores como reportar uma falha. É bom para quem tem domínio e DNS próprios.",
+        "7. Webbkoll (webbkoll.5july.net). Olha a página do ponto de vista de privacidade: quais requisições vão para terceiros, quais cookies são gravados, se há rastreadores, a Referrer-Policy e a CSP. Ajuda a perceber quando uma biblioteca ou um widget está vazando dados do visitante para outro domínio.",
+        "8. ZAP (zaproxy.org). Scanner dinâmico (DAST) de código aberto, mantido hoje pela Checkmarx. O modo baseline só observa as respostas, sem atacar, e encontra cabeçalhos faltando, cookies inseguros e vazamento de informação; roda bem no CI com a action oficial do GitHub. O scan ativo envia payloads de ataque e deve ser usado só contra ambientes seus de teste, nunca contra a infraestrutura de terceiros sem autorização.",
+        "9. Lighthouse (aba Lighthouse do Chrome DevTools). Além de desempenho e acessibilidade, a categoria Best Practices confere se a página usa HTTPS, se a CSP é eficaz contra XSS, se há erros no console e se as permissões pedidas fazem sentido. Roda localmente e também no CI com o Lighthouse CI.",
+        "10. urlscan.io (urlscan.io). Abre a página em um navegador isolado e registra tudo o que ela carrega: domínios contatados, IPs, certificados, scripts e redirecionamentos, além de dizer se o endereço aparece em listas de phishing. Útil para enxergar a página como um visitante externo. Use o modo privado ou não listado, porque o scan público fica visível para qualquer pessoa.",
+        "Como uso. Security Headers e o Observatory a cada mudança de configuração, o CSP Evaluator quando mexo na política, o SSL Labs e o Internet.nl quando há domínio próprio, e o ZAP baseline e o Lighthouse no CI para a regressão aparecer no pull request. O que essas ferramentas não veem: lógica de autorização, injeção em endpoints que exigem login, segredos no código e dependências vulneráveis. Para isso continuam valendo revisão de código, SAST (CodeQL, Semgrep) e SCA (pip-audit, npm audit, Dependabot), que descrevi no estudo do pipeline de segurança."
+      ],
+      "en": [
+        "After reviewing the security headers of this site, I put together the tools I use to check whether a page is well configured. Almost all are free, run in the browser and only make normal requests to the site, so you can use them on your own domain without risk of taking anything down. They do not replace code review or a pentest, but they quickly catch the most common configuration mistakes.",
+        "1. Security Headers (securityheaders.com). Reads the HTTP response headers and grades them from A+ to F. It shows which are missing (Content-Security-Policy, Strict-Transport-Security, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy) and explains what each one protects. It is the quickest starting point.",
+        "2. MDN HTTP Observatory (developer.mozilla.org/observatory). Mozilla's tool goes beyond headers: it evaluates the CSP in detail, cookie attributes (Secure, HttpOnly, SameSite), HTTP to HTTPS redirects and the use of Subresource Integrity on third-party scripts. Each item links to the explanation and the fix in the MDN docs.",
+        "3. Qualys SSL Labs (ssllabs.com/ssltest). Tests the server's TLS configuration: accepted protocol versions, weak ciphers, the certificate chain, forward secrecy support and known TLS vulnerabilities. Sites hosted on platforms like Vercel usually score well, but it matters for your own domains and servers you configure yourself.",
+        "4. Google CSP Evaluator (csp-evaluator.withgoogle.com). Paste the policy and it shows where it can be bypassed: 'unsafe-inline', wildcards, domains that host arbitrary JavaScript, missing object-src or base-uri. On this site it flags 'unsafe-inline' in script-src, a known limitation of Next.js on static pages that is documented in the configuration.",
+        "5. HSTS Preload (hstspreload.org). Checks whether the domain can join the HSTS list built into browsers, which forces HTTPS from the very first visit. It shows what is missing (minimum max-age, includeSubDomains, preload, correct redirect). Note: getting on the list is easy and getting off takes months, and it only makes sense for your own domain, not for subdomains of platforms like vercel.app.",
+        "6. Internet.nl (internet.nl). A test run by a Dutch internet standards initiative. It checks HTTPS, HSTS, security headers, IPv6, DNSSEC, RPKI and the security.txt file (RFC 9116), which tells researchers how to report a flaw. Useful when you have your own domain and DNS.",
+        "7. Webbkoll (webbkoll.5july.net). Looks at the page from a privacy angle: which requests go to third parties, which cookies are set, whether there are trackers, the Referrer-Policy and the CSP. It helps spot when a library or widget leaks visitor data to another domain.",
+        "8. ZAP (zaproxy.org). An open source dynamic scanner (DAST), now maintained by Checkmarx. Baseline mode only observes responses, without attacking, and finds missing headers, insecure cookies and information leaks; it runs well in CI with the official GitHub action. The active scan sends attack payloads and should only be used against your own test environments, never against third-party infrastructure without authorization.",
+        "9. Lighthouse (Lighthouse tab in Chrome DevTools). Besides performance and accessibility, the Best Practices category checks whether the page uses HTTPS, whether the CSP is effective against XSS, whether there are console errors and whether the requested permissions make sense. It runs locally and in CI with Lighthouse CI.",
+        "10. urlscan.io (urlscan.io). Opens the page in an isolated browser and records everything it loads: contacted domains, IPs, certificates, scripts and redirects, and whether the address appears on phishing lists. Useful to see the page as an outside visitor would. Use the private or unlisted mode, because a public scan is visible to anyone.",
+        "How I use them. Security Headers and the Observatory after every configuration change, the CSP Evaluator when I touch the policy, SSL Labs and Internet.nl when there is a custom domain, and ZAP baseline and Lighthouse in CI so a regression shows up in the pull request. What these tools do not see: authorization logic, injection in endpoints behind a login, secrets in the code and vulnerable dependencies. For those, code review, SAST (CodeQL, Semgrep) and SCA (pip-audit, npm audit, Dependabot) still apply, as described in the security pipeline study."
+      ]
+    }
+  },
+  {
     "slug": "owasp-agentic-skills-top-10-na-pratica",
     "date": "2026-12-09",
     "labs": [
