@@ -10,6 +10,8 @@ import { getDictionary, locales, type Locale } from "@/locales";
 
 // O feed de vulnerabilidades na lateral é atualizado de hora em hora (ISR).
 export const revalidate = 3600;
+// As consultas ao NVD podem levar dezenas de segundos.
+export const maxDuration = 60;
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));

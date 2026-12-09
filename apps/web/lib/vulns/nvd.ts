@@ -180,7 +180,28 @@ function daysAgo(days: number, now: Date): Date {
   return new Date(now.getTime() - days * 24 * 60 * 60 * 1000);
 }
 
+/**
+ * O NVD é lento (de 1 a 25 segundos por consulta, medido em dez/2026) e às vezes recusa por limite
+ * de requisições. Cada tentativa espera até 25 s e há uma segunda tentativa, o que cabe nos 60 s
+ * de duração máxima das funções.
+ */
+const TIMEOUT_MS = 25_000;
+const RETRY_DELAY_MS = 5_000;
+
 async function query(params: Record<string, string>, fresh: boolean): Promise<NvdCve[]> {
+  try {
+    return await queryOnce(params, fresh);
+  } catch (first) {
+    console.error(`[nvd] primeira tentativa falhou: ${String(first)}`);
+    await new Promise((r) => setTimeout(r, RETRY_DELAY_MS));
+    return queryOnce(params, fresh).catch((second) => {
+      console.error(`[nvd] segunda tentativa falhou: ${String(second)}`);
+      throw second;
+    });
+  }
+}
+
+async function queryOnce(params: Record<string, string>, fresh: boolean): Promise<NvdCve[]> {
   // Parâmetros sem valor (hasKev, noRejected) vão só com o nome, como a documentação do NVD pede.
   const qs = Object.entries({ ...params, noRejected: "", resultsPerPage: "200" })
     .map(([k, v]) => (v === "" ? k : `${k}=${encodeURIComponent(v)}`))
@@ -190,7 +211,7 @@ async function query(params: Record<string, string>, fresh: boolean): Promise<Nv
   if (process.env.NVD_API_KEY) headers.apiKey = process.env.NVD_API_KEY;
   const res = await fetch(url, {
     headers,
-    signal: AbortSignal.timeout(20_000),
+    signal: AbortSignal.timeout(TIMEOUT_MS),
     ...(fresh ? { cache: "no-store" } : { next: { revalidate: REVALIDATE_SECONDS, tags: [NVD_TAG] } }),
   });
   if (!res.ok) throw new Error(`NVD respondeu ${res.status}`);
@@ -214,9 +235,10 @@ export async function getFeed({ fresh = false, at = new Date() } = {}): Promise<
     { cvssV3Severity: "CRITICAL", pubStartDate: nvdDate(daysAgo(CRITICAL_WINDOW_DAYS, now)), pubEndDate: nvdDate(now) },
     fresh,
   );
-  // Entrar no KEV altera a CVE, então a janela de modificação traz as adições recentes ao catálogo.
+  // kevStartDate/kevEndDate filtram pela data de entrada no catálogo KEV: resposta pequena e rápida
+  // (cerca de 1 s), ao contrário de hasKev com janela de modificação (quase 1 MB e até 25 s).
   const kev = query(
-    { hasKev: "", lastModStartDate: nvdDate(daysAgo(KEV_WINDOW_DAYS, now)), lastModEndDate: nvdDate(now) },
+    { kevStartDate: nvdDate(daysAgo(KEV_WINDOW_DAYS, now)), kevEndDate: nvdDate(now) },
     fresh,
   );
   const results = await Promise.allSettled([critical, kev]);

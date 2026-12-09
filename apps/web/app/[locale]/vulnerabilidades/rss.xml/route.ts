@@ -5,6 +5,8 @@ import { SITE_URL, htmlLang } from "@/lib/seo";
 import { locales, type Locale } from "@/locales";
 
 export const revalidate = 3600;
+// As consultas ao NVD podem levar dezenas de segundos.
+export const maxDuration = 60;
 export const dynamicParams = false;
 
 export function generateStaticParams() {

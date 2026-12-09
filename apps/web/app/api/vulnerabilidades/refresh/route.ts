@@ -6,6 +6,8 @@ import { nvdUrl } from "@/lib/vulns/copy";
 import { SITE_URL } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+// As consultas ao NVD podem levar dezenas de segundos.
+export const maxDuration = 60;
 
 function authorized(req: Request): boolean {
   const secret = process.env.CRON_SECRET;

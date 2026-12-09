@@ -7,6 +7,8 @@ import { getDictionary, locales, type Locale } from "@/locales";
 
 // Regenerada no máximo a cada hora (ISR); o agendamento força a atualização quando roda.
 export const revalidate = 3600;
+// As consultas ao NVD podem levar dezenas de segundos.
+export const maxDuration = 60;
 
 const PAGE_SIZE = 10;
 
