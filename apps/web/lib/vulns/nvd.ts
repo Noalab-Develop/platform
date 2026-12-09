@@ -188,12 +188,43 @@ function daysAgo(days: number, now: Date): Date {
 const TIMEOUT_MS = 25_000;
 const RETRY_DELAY_MS = 5_000;
 
-async function query(params: Record<string, string>, fresh: boolean): Promise<NvdCve[]> {
+class NvdError extends Error {
+  constructor(
+    readonly status: number,
+    readonly retryAfterMs: number,
+  ) {
+    super(`NVD respondeu ${status}`);
+  }
+}
+
+/*
+ * Uma consulta em andamento ou recente é compartilhada por todas as páginas do mesmo processo.
+ * No build, a home, a página de vulnerabilidades e o RSS (em pt e en) eram gerados ao mesmo tempo
+ * e cada um consultava o NVD, que respondia 503 e 429 (limite de requisições). Agora são só duas
+ * consultas por processo a cada 15 minutos.
+ */
+const MEMO_MS = 15 * 60 * 1000;
+const memo = new Map<string, { at: number; promise: Promise<NvdCve[]> }>();
+
+function query(params: Record<string, string>, fresh: boolean): Promise<NvdCve[]> {
+  if (fresh) return queryWithRetry(params, true);
+  const key = JSON.stringify(params);
+  const hit = memo.get(key);
+  if (hit && Date.now() - hit.at < MEMO_MS) return hit.promise;
+  const promise = queryWithRetry(params, false);
+  memo.set(key, { at: Date.now(), promise });
+  promise.catch(() => memo.delete(key)); // falha não fica guardada
+  return promise;
+}
+
+async function queryWithRetry(params: Record<string, string>, fresh: boolean): Promise<NvdCve[]> {
   try {
     return await queryOnce(params, fresh);
   } catch (first) {
     console.error(`[nvd] primeira tentativa falhou: ${String(first)}`);
-    await new Promise((r) => setTimeout(r, RETRY_DELAY_MS));
+    // Em 429/503 respeita o Retry-After do NVD (limitado para caber no maxDuration).
+    const wait = first instanceof NvdError && first.retryAfterMs ? Math.min(first.retryAfterMs, 10_000) : RETRY_DELAY_MS;
+    await new Promise((r) => setTimeout(r, wait));
     return queryOnce(params, fresh).catch((second) => {
       console.error(`[nvd] segunda tentativa falhou: ${String(second)}`);
       throw second;
@@ -214,7 +245,10 @@ async function queryOnce(params: Record<string, string>, fresh: boolean): Promis
     signal: AbortSignal.timeout(TIMEOUT_MS),
     ...(fresh ? { cache: "no-store" } : { next: { revalidate: REVALIDATE_SECONDS, tags: [NVD_TAG] } }),
   });
-  if (!res.ok) throw new Error(`NVD respondeu ${res.status}`);
+  if (!res.ok) {
+    const retryAfter = Number(res.headers.get("retry-after"));
+    throw new NvdError(res.status, Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : 8_000);
+  }
   const body = (await res.json()) as NvdResponse;
   return body.vulnerabilities.map((v) => v.cve);
 }
