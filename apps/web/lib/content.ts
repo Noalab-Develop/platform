@@ -36,6 +36,16 @@ export const labs: Lab[] = [
     stack: ["Python", "FastAPI", "OWASP Top 10", "AppSec"],
   },
   {
+    slug: "agentic-skills-lab",
+    url: "https://github.com/Heinric/agentic-skills-lab",
+    title: { pt: "Lab do OWASP Agentic Skills Top 10", en: "OWASP Agentic Skills Top 10 lab" },
+    summary: {
+      pt: "Um cenário de ataque para cada risco do OWASP Agentic Skills Top 10, rodando contra um agente e uma máquina simulados: primeiro sem o controle, para ver o estrago, depois com o controle e o motivo do bloqueio. Cobre assinatura de skills, typosquatting, broker de permissões, YAML inseguro, instruções externas que mudam depois da revisão, sandbox, lockfile, scanner em camadas, governança e portabilidade entre plataformas.",
+      en: "One attack scenario for each OWASP Agentic Skills Top 10 risk, run against a simulated agent and machine: first without the control, to see the damage, then with it and the reason it was blocked. It covers skill signing, typosquatting, a permission broker, unsafe YAML, external instructions that change after review, sandboxing, lockfiles, layered scanning, governance and cross-platform porting.",
+    },
+    stack: ["Python", "AI Agents", "OWASP", "AppSec", "Supply Chain"],
+  },
+  {
     slug: "review-insights-agent",
     url: "https://github.com/Heinric/review-insights-agent",
     title: { pt: "Agente de insights de avaliações", en: "Review insights agent" },
