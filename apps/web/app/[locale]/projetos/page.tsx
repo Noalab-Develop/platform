@@ -6,7 +6,7 @@ import { getDictionary, type Locale } from "@/locales";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const l = (await params).locale as Locale;
   const t = getDictionary(l);
-  return { title: `${t.site.nav.projects} | ${t.site.author}`, alternates: alternates(l, "/projetos") };
+  return { title: `${t.site.nav.projects} | ${t.meta.siteName}`, alternates: alternates(l, "/projetos") };
 }
 
 export default async function ProjectsPage({ params }: { params: Promise<{ locale: string }> }) {

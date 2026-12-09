@@ -1,6 +1,7 @@
 export const pt = {
   meta: {
-    title: "José Henrique de Sousa Albano — Senior Software Engineer | IA e Segurança",
+    title: "Noalab Journal",
+    siteName: "Noalab Journal",
     description:
       "José Henrique de Sousa Albano, Senior Software Engineer em Florianópolis: sistemas de IA seguros (LLMs, RAG, agentes e guardrails), Python, Go, AWS e segurança da informação. Projetos detalhados e estudos atuais.",
   },

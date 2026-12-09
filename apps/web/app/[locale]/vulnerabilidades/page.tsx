@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = getDictionary(l);
   const c = vulnCopy[l];
   return {
-    title: `${c.title} | ${t.site.author}`,
+    title: `${c.title} | ${t.meta.siteName}`,
     description: c.intro,
     alternates: {
       ...alternates(l, "/vulnerabilidades"),

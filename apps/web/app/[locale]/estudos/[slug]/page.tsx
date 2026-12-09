@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Params }) {
   const s = studies.find((x) => x.slug === slug);
   const t = getDictionary(l);
   return s
-    ? { title: `${s.title[l]} | ${t.site.author}`, description: s.summary[l], alternates: alternates(l, `/estudos/${slug}`) }
+    ? { title: `${s.title[l]} | ${t.meta.siteName}`, description: s.summary[l], alternates: alternates(l, `/estudos/${slug}`) }
     : {};
 }
 

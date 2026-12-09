@@ -2,7 +2,8 @@ import type { Dictionary } from "./index";
 
 export const en: Dictionary = {
   meta: {
-    title: "José Henrique de Sousa Albano — Senior Software Engineer | AI and Security",
+    title: "Noalab Journal",
+    siteName: "Noalab Journal",
     description:
       "José Henrique de Sousa Albano, Senior Software Engineer based in Florianópolis, Brazil: secure AI systems (LLMs, RAG, AI agents and guardrails), Python, Go, AWS and information security. Detailed projects and current studies.",
   },

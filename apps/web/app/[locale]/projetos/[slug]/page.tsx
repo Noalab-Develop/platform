@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Params }) {
   const t = getDictionary(locale);
   const p = t.projects.find((x) => x.slug === slug);
   return p
-    ? { title: `${p.title} | ${t.site.author}`, description: p.description, alternates: alternates(locale as Locale, `/projetos/${slug}`) }
+    ? { title: `${p.title} | ${t.meta.siteName}`, description: p.description, alternates: alternates(locale as Locale, `/projetos/${slug}`) }
     : {};
 }
 

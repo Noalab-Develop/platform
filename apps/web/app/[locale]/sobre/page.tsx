@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const l = (await params).locale as Locale;
   const t = getDictionary(l);
   return {
-    title: `${t.site.nav.about} | ${t.site.author}`,
+    title: `${t.site.nav.about} | ${t.meta.siteName}`,
     description: `${t.site.author} · ${t.site.tagline}`,
     alternates: alternates(l, "/sobre"),
   };
