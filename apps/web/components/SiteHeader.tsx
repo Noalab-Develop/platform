@@ -2,15 +2,17 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { InstallButton } from "@/components/Pwa";
 import type { Locale } from "@/locales";
 
 interface Props {
   locale: Locale;
   brand: string;
   nav: { projects: string; studies: string; vulns: string; about: string };
+  installLabel: string;
 }
 
-export function SiteHeader({ locale, brand, nav }: Props) {
+export function SiteHeader({ locale, brand, nav, installLabel }: Props) {
   const pathname = usePathname() ?? `/${locale}`;
   const rest = pathname.replace(/^\/(pt|en)/, "");
   const links = [
@@ -42,6 +44,7 @@ export function SiteHeader({ locale, brand, nav }: Props) {
               </span>
             ))}
           </span>
+          <InstallButton label={installLabel} />
         </nav>
       </div>
     </header>

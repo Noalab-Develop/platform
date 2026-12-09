@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import { RegisterServiceWorker } from "@/components/Pwa";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SITE_URL, alternates, htmlLang } from "@/lib/seo";
 import { getDictionary, locales, type Locale } from "@/locales";
@@ -12,6 +13,10 @@ const inter = Inter({
 });
 
 export const dynamicParams = false;
+
+export const viewport: Viewport = {
+  themeColor: "#0A2540",
+};
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -26,6 +31,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description: t.meta.description,
     authors: [{ name: t.site.author, url: `${SITE_URL}/${l}/sobre` }],
     alternates: alternates(l),
+    applicationName: "Noalab",
+    appleWebApp: { capable: true, title: "Noalab", statusBarStyle: "default" },
+    icons: { apple: "/icons/apple-touch-icon.png" },
     openGraph: {
       type: "profile",
       siteName: t.site.brand,
@@ -51,7 +59,8 @@ export default async function LocaleLayout({
     <html lang={htmlLang[l]}>
       <body className={`${inter.variable} antialiased bg-[#faf8f3]`}>
         <div className="min-h-screen bg-[#faf8f3] text-stone-800">
-          <SiteHeader locale={l} brand={t.brand} nav={t.nav} />
+          <SiteHeader locale={l} brand={t.brand} nav={t.nav} installLabel={t.installApp} />
+          <RegisterServiceWorker />
           <main className="mx-auto max-w-6xl px-5 py-10">{children}</main>
           <footer className="border-t border-stone-200">
             <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 px-5 py-6 text-sm text-stone-500">
