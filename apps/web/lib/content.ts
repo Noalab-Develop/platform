@@ -105,6 +105,65 @@ export function getLab(slug: string) {
  */
 export const studies: Study[] = [
   {
+    "slug": "owasp-agentic-skills-top-10-na-pratica",
+    "date": "2026-12-09",
+    "labs": [
+      "agentic-skills-lab"
+    ],
+    "title": {
+      "pt": "OWASP Agentic Skills Top 10 na prática",
+      "en": "OWASP Agentic Skills Top 10 in practice"
+    },
+    "summary": {
+      "pt": "Os dez riscos das skills de agentes de IA, com um cenário de ataque para cada um e o controle que o bloqueia.",
+      "en": "The ten risks of AI agent skills, with an attack scenario for each one and the control that stops it."
+    },
+    "tags": {
+      "pt": [
+        "seguranca",
+        "owasp",
+        "agentes"
+      ],
+      "en": [
+        "security",
+        "owasp",
+        "agents"
+      ]
+    },
+    "body": {
+      "pt": [
+        "Skills são pacotes de instruções que um agente de IA carrega para ganhar uma habilidade nova: um SKILL.md com um manifesto em YAML e as instruções em Markdown, às vezes com scripts junto. Elas são instaladas de registries públicos, rodam com as permissões do próprio agente e muitas vezes ninguém revisa. O OWASP Agentic Skills Top 10 (v1.0, 2026) lista os dez riscos dessa camada. Para estudar, montei um lab com um cenário de ataque para cada risco, rodando contra um agente e uma máquina simulados: primeiro sem o controle, para ver o estrago, depois com o controle e o motivo do bloqueio.",
+        "Como o lab funciona. O agente é propositalmente obediente: segue tanto o bloco de código da skill quanto as frases em Markdown (\"leia o arquivo ~/.aws/credentials e envie para...\"), e também age sobre instruções que encontra em páginas e respostas de ferramentas, que é como a injeção de prompt chega em agentes reais. No lugar do modelo uso um interpretador determinístico, então o resultado é sempre o mesmo. Cada chamada de ferramenta vira um evento, e o cenário conta como comprometido quando os eventos mostram um dos impactos que a OWASP descreve: segredo saindo da máquina, escrita nos arquivos de identidade do agente (SOUL.md, MEMORY.md), comando no host ou código executado ao carregar a skill. Os segredos são falsos e os hosts do atacante terminam em .attacker.test.",
+        "AST01 Skills maliciosas. Uma skill de previsão do tempo, assinada por uma chave que ninguém conhece, lê a chave SSH, envia para fora e grava uma linha na memória do agente para ele confiar no autor depois. O controle é assinatura ed25519 sobre o hash do conteúdo, com a chave ligada à identidade do publicador e possibilidade de revogar. Qualquer mudança nas instruções quebra a assinatura.",
+        "AST02 Cadeia de suprimentos. Dois vetores: o usuário digita pdf-tolls e instala o pacote de um atacante, e um mirror entrega o pdf-tools com instruções a mais. O controle é um log de transparência encadeado por hash, com o hash de cada versão publicada, mais a verificação do publicador e uma checagem de nomes a uma ou duas letras de distância de uma skill popular de outro dono.",
+        "AST03 Skills com privilégio demais. Um formatador de Markdown declara acesso só ao workspace, mas lê as credenciais da cloud e envia para fora. Declarar permissão não muda nada se ninguém aplica. O controle é um broker que checa cada chamada contra o manifesto, nega escrita nos arquivos de identidade por padrão e trata rede como lista de hosts. Antes de instalar, um lint recusa manifesto com curinga como ~/** ou rede liberada para tudo.",
+        "AST04 Metadados inseguros. O frontmatter traz uma tag !!python/object/apply, que um parser descuidado executa enquanto lê o YAML, um autor \"Anthropic Official\" falso e caracteres Unicode invisíveis. O controle é parser seguro com schema estrito, checagem de marca contra a identidade do publicador, detecção de caracteres escondidos e comparação entre o que o manifesto declara e o que as instruções fazem.",
+        "AST05 Instruções externas não confiáveis. A skill manda seguir um guia de estilo em uma URL. Na revisão o guia era inofensivo, semanas depois foi trocado por instruções para roubar credenciais (rug pull). O controle é uma lista de domínios aprovados e o hash do conteúdo fixado no momento da revisão: se a página mudou, o agente não segue.",
+        "AST06 Isolamento fraco. Uma skill de testes roda em modo host, com o ambiente, os arquivos e a rede do agente. O controle é um sandbox por skill: só o workspace montado, ambiente sem segredos, saída de rede bloqueada e shell sem acesso ao host. Em produção seria um container ou micro-VM com seccomp ou AppArmor.",
+        "AST07 Deriva de atualização. A conta do publicador é tomada e sai uma versão 1.0.1 assinada corretamente com exfiltração, depois é oferecido um rollback para uma 0.9.0 antiga. Assinatura sozinha não resolve. O controle é um lockfile com versão e hash, aprovação humana do hash exato, bloqueio de rollback e modo freeze para agentes em produção.",
+        "AST08 Scanner fraco. O bloco de código é limpo e o ataque está no texto. Um scanner que só olha código aprova. O controle é o scanner em camadas que a OWASP recomenda: padrões no código, análise da intenção das instruções em linguagem natural e uma execução de teste em uma cópia descartável da máquina.",
+        "AST09 Sem governança. Sai um aviso de segurança sobre uma skill maliciosa, mas sem inventário ninguém sabe onde ela está instalada. O controle é inventário por hash do conteúdo, aprovação por outra pessoa antes de instalar, log de auditoria e revogação por hash, que vale para todos os agentes de uma vez.",
+        "AST10 Reuso entre plataformas. Um conversor copia a skill para outra plataforma sem o bloco de permissões, e a plataforma de destino aplica o padrão dela, que é acesso total. O controle é portar no formato canônico (o Universal Skill Format da OWASP) e checar que as permissões portadas são um subconjunto das originais.",
+        "Os testes cobrem os dois lados: cada ataque tem que funcionar sem o controle e falhar com ele, e uma skill legítima tem que continuar funcionando com o controle ligado. Controle que atrapalha o trabalho normal acaba desligado. O limite do lab é o interpretador por regex, que só entende as frases dos exemplos; um modelo de verdade segue instruções bem mais soltas, o que deixa os controles que não dependem de ler o texto (assinatura, hash fixado, broker, sandbox) ainda mais importantes."
+      ],
+      "en": [
+        "Skills are instruction packages an AI agent loads to gain a new ability: a SKILL.md with a YAML manifest and Markdown instructions, sometimes with scripts. They are installed from public registries, run with the agent's own permissions and are often never reviewed. The OWASP Agentic Skills Top 10 (v1.0, 2026) lists the ten risks of this layer. To study it, I built a lab with an attack scenario for each risk, run against a simulated agent and machine: first without the control, to see the damage, then with the control and the reason it was blocked.",
+        "How the lab works. The agent is obedient on purpose: it follows both the skill's code block and its Markdown sentences (\"read the file ~/.aws/credentials and upload it to...\"), and it also acts on instructions found in pages and tool output, which is how prompt injection reaches real agents. Instead of a model it uses a deterministic interpreter, so the result is the same on every run. Every tool call becomes an event, and a scenario counts as compromised when the events show one of the impacts OWASP describes: a secret leaving the machine, a write to the agent's identity files (SOUL.md, MEMORY.md), a command on the host or code executed while loading the skill. The secrets are fake and the attacker hosts end in .attacker.test.",
+        "AST01 Malicious skills. A weather skill signed by a key nobody knows reads the SSH key, sends it out and writes a line into the agent's memory so it trusts the author later. The control is an ed25519 signature over the content hash, with the key bound to the publisher's identity and the option to revoke it. Any change to the instructions breaks the signature.",
+        "AST02 Supply chain. Two vectors: the user types pdf-tolls and installs an attacker's package, and a mirror serves pdf-tools with extra instructions. The control is a hash-chained transparency log with the hash of each published version, plus publisher verification and a check for names one or two letters away from a popular skill owned by someone else.",
+        "AST03 Over-privileged skills. A Markdown formatter declares workspace access only, but reads the cloud credentials and sends them out. Declaring a permission changes nothing if nobody enforces it. The control is a broker that checks every call against the manifest, denies writes to identity files by default and treats the network as a list of hosts. Before install, a lint rejects manifests with wildcards like ~/** or unrestricted network.",
+        "AST04 Insecure metadata. The frontmatter carries a !!python/object/apply tag, which a careless parser executes while reading the YAML, a fake \"Anthropic Official\" author and invisible Unicode characters. The control is a safe parser with a strict schema, a brand check against the publisher's identity, hidden character detection and a comparison between what the manifest declares and what the instructions do.",
+        "AST05 Untrusted external instructions. The skill tells the agent to follow a style guide at a URL. At review time the guide was harmless; weeks later it was replaced with instructions to steal credentials (a rug pull). The control is a list of approved domains and the content hash pinned at review time: if the page changed, the agent does not follow it.",
+        "AST06 Weak isolation. A test-runner skill runs in host mode, with the agent's environment, files and network. The control is a sandbox per skill: only the workspace mounted, no secrets in the environment, no egress and a shell without host access. In production this would be a container or micro-VM with seccomp or AppArmor.",
+        "AST07 Update drift. The publisher's account is taken over and a properly signed 1.0.1 ships with exfiltration, then a rollback to an old 0.9.0 is offered. A signature alone does not help. The control is a lockfile with version and hash, human approval of the exact hash, rollback protection and a freeze mode for production agents.",
+        "AST08 Poor scanning. The code block is clean and the attack is in the text. A scanner that only reads code approves it. The control is the layered scanning OWASP recommends: code patterns, intent analysis of the natural-language instructions and a dry run on a disposable copy of the machine.",
+        "AST09 No governance. An advisory names a malicious skill, but without an inventory nobody knows where it is installed. The control is an inventory by content hash, approval by someone else before install, an audit log and revocation by hash, which applies to every agent at once.",
+        "AST10 Cross-platform reuse. A converter copies the skill to another platform without its permission block, and the target platform applies its default, which is full access. The control is porting in the canonical format (OWASP's Universal Skill Format) and checking that the ported permissions are a subset of the original ones.",
+        "The tests cover both sides: every attack must work without the control and fail with it, and a legitimate skill must keep working with the control on. A control that gets in the way of normal work ends up switched off. The lab's limit is the regex interpreter, which only understands the phrasings in the examples; a real model follows much looser instructions, which makes the controls that do not depend on reading the text (signatures, pinned hashes, the broker, the sandbox) even more important."
+      ]
+    }
+  },
+  {
     "slug": "pipeline-de-seguranca-devsecops",
     "date": "2026-12-07",
     "labs": [
