@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import { PageViews } from "@/components/PageViews";
 import { RegisterServiceWorker } from "@/components/Pwa";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SITE_URL, alternates, htmlLang } from "@/lib/seo";
@@ -61,6 +62,7 @@ export default async function LocaleLayout({
         <div className="min-h-screen bg-[#faf8f3] text-stone-800">
           <SiteHeader locale={l} brand={t.brand} nav={t.nav} installLabel={t.installApp} />
           <RegisterServiceWorker />
+          <PageViews />
           <main className="mx-auto max-w-6xl px-5 py-10">{children}</main>
           <footer className="border-t border-stone-200">
             <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 px-5 py-6 text-sm text-stone-500">
