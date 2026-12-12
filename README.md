@@ -19,6 +19,8 @@ The repo holds the web app and the infrastructure that deploys it.
   offline page when there is no connection), so the site can be installed as an app.
 - **Vulnerability feed:** critical and actively exploited CVEs from the NIST NVD API, with a description
   and mitigation steps built from each CVE's own data, as a page and an RSS feed, refreshed every hour.
+- **Own analytics:** views per page and per day in a password-protected dashboard, with no third-party
+  script, no cookies for visitors and no personal data stored.
 - **Readable by search engines, ATS and AI tools:** schema.org `Person` JSON-LD, hreflang, Open Graph,
   `sitemap.xml`, `robots.txt` and a plain-text `/llms.txt` profile.
 - **Infrastructure as code:** Vercel projects for `dev` and `prod` managed with Terraform.
@@ -38,6 +40,7 @@ The repo holds the web app and the infrastructure that deploys it.
 apps/web/
   app/[locale]/      # root layout, home, projetos, estudos, vulnerabilidades, sobre, tags
   app/api/vulnerabilidades/refresh/  # trigger for the vulnerability feed
+  app/api/analytics/view/            # records a page view
   app/sitemap.ts     # sitemap with pt/en alternates
   app/robots.ts
   app/llms.txt/      # plain-text profile for LLMs
@@ -88,6 +91,26 @@ Configuration:
 | GitHub secret (optional) | `NVD_WEBHOOK_URL` | Slack or Discord incoming webhook |
 
 This product uses data from the NVD API but is not endorsed or certified by the NVD.
+
+## Analytics
+
+`/pt/analytics` and `/en/analytics` show the most viewed pages, the views per day and the top page of
+each day, for the last 7, 30 or 90 days. The pages are not linked from the menu nor indexed.
+
+- `components/PageViews.tsx` sends the path of each page opened to `/api/analytics/view`, which adds one to
+  that page's counter for the day (Brasília time) in Redis. No IP or visitor identifier is stored with the views.
+- Known bots, preview deployments, paths that don't exist and the owner's visits while signed in are not counted.
+- These are page views, not unique visitors, and counting starts when the feature is deployed.
+- Days are never deleted: the dashboard goes back 90 days, older ones stay in Redis under `views:YYYY-MM-DD`.
+
+Configuration, in Vercel (Production), followed by a new deploy:
+
+| Name | Value |
+|---|---|
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | created when an Upstash Redis database (Vercel Marketplace) is connected to the project |
+| `ANALYTICS_PASSWORD` | the dashboard password: a long random string |
+
+Without them the site works normally and nothing is recorded.
 
 ## Checks
 

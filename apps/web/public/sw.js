@@ -3,7 +3,7 @@
  * - Páginas: rede primeiro (o conteúdo muda, como o feed de vulnerabilidades); sem conexão, usa a
  *   última versão salva da página e, se não houver, a página offline.
  * - Arquivos estáticos do Next (/_next/static, com hash no nome) e ícones: cache primeiro.
- * - API, RSS e outros domínios passam direto, sem cache.
+ * - API, RSS, o painel de analytics (privado) e outros domínios passam direto, sem cache.
  */
 const VERSION = "v1";
 const STATIC_CACHE = `noalab-static-${VERSION}`;
@@ -64,6 +64,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/api/") || url.pathname.endsWith(".xml")) return;
+  if (/^\/(pt|en)\/analytics\/?$/.test(url.pathname)) return;
 
   if (request.mode === "navigate") {
     event.respondWith(networkFirst(request));
