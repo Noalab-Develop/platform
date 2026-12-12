@@ -30,8 +30,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     metadataBase: new URL(SITE_URL),
     ...pageMetadata({ locale: l, title: t.meta.title, description: t.meta.description }),
     authors: [{ name: t.site.author, url: `${SITE_URL}/${l}/sobre` }],
-    applicationName: "Noalab",
-    appleWebApp: { capable: true, title: "Noalab", statusBarStyle: "default" },
+    applicationName: "NoaLab",
+    appleWebApp: { capable: true, title: "NoaLab", statusBarStyle: "default" },
     icons: { apple: "/icons/apple-touch-icon.png" },
   };
 }

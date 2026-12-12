@@ -1,19 +1,19 @@
 export const pt = {
   meta: {
-    title: "Noalab Journal",
-    siteName: "Noalab Journal",
+    title: "NoaLab Journal",
+    siteName: "NoaLab Journal",
     description:
       "José Henrique de Sousa Albano, Senior Software Engineer em Florianópolis: sistemas de IA seguros (LLMs, RAG, agentes e guardrails), Python, Go, AWS e segurança da informação. Projetos detalhados e estudos atuais.",
   },
   site: {
-    brand: "Noalab",
+    brand: "NoaLab",
     author: "José Henrique de Sousa Albano",
     tagline: "Senior Software Engineer | Sistemas de IA seguros: LLMs, RAG, agentes de IA e guardrails | Python, Go | AWS | Segurança da Informação",
     intro:
       "Um espaço de engenharia, experimentação e aprendizado contínuo.\n\nO NoaLab Journal reúne projetos de software, laboratórios práticos e estudos técnicos desenvolvidos a partir de desafios reais de engenharia. Aqui documento problemas, exploro soluções, registro decisões arquiteturais e compartilho aprendizados em backend, sistemas distribuídos, cloud computing, segurança e inteligência artificial.",
     nav: { projects: "Projetos", studies: "Estudos", vulns: "Vulnerabilidades", about: "Sobre" },
     installApp: "Instalar app",
-    labs: { title: "Labs da Noalab", intro: "Projetos que montei para praticar o que estou estudando. O código está no meu GitHub, e todos passam pelo mesmo pipeline de segurança e pelo fluxo dev → homolog → main.", code: "Código no GitHub", forStudy: "Laboratório deste estudo" },
+    labs: { title: "Labs da NoaLab", intro: "Projetos que montei para praticar o que estou estudando. O código está no meu GitHub, e todos passam pelo mesmo pipeline de segurança e pelo fluxo dev → homolog → main.", code: "Código no GitHub", forStudy: "Laboratório deste estudo" },
     sections: {
       studies: "Estudando agora",
       projects: "Projetos",
@@ -25,11 +25,11 @@ export const pt = {
     count: { one: "projeto", many: "projetos" },
     studiesEmpty: "Em breve: anotações sobre o que estou estudando.",
     aboutShort:
-      "Sou José Henrique, engenheiro de software com mais de 13 anos de experiência em sistemas distribuídos, IA aplicada e segurança da informação. A Noalab é a minha consultoria.",
+      "Sou José Henrique, engenheiro de software com mais de 13 anos de experiência em sistemas distribuídos, IA aplicada e segurança da informação. A NoaLab Consulting é a minha consultoria.",
     about: [
       "Sou José Henrique de Sousa Albano, Senior Software Engineer com mais de 13 anos de experiência. Comecei com sistemas industriais de missão crítica na T-Systems, passei por consultoria na Deloitte, Grant Thornton e EY, e na Harmo evoluí de Back End Developer para Principal Engineer, liderando a arquitetura de uma plataforma SaaS com IA generativa. De junho a dezembro de 2026 fui Python Developer na Zallpy Digital, atuando como Platform Engineer com otimização de custos multi-cloud. Hoje estou disponível para novas oportunidades.",
       "Trabalho principalmente com backend e sistemas distribuídos em Python, Go e Node.js, IA aplicada com LLMs, RAG e agentes, e segurança desde o design. Sou tecnólogo em Segurança da Informação.",
-      "A Noalab é a minha consultoria. Por ela atuo em arquitetura, integrações, segurança e IA para empresas que precisam de liderança técnica sem contratar um CTO em tempo integral.",
+      "A NoaLab Consulting é a minha consultoria. Por ela atuo em arquitetura, integrações, segurança e IA para empresas que precisam de liderança técnica sem contratar um CTO em tempo integral.",
       "Este site é o meu diário de engenharia: os projetos em que atuei, como foram feitos e o que estou estudando agora.",
     ],
     facts: [
@@ -40,7 +40,7 @@ export const pt = {
     ],
     timelineTitle: "Trajetória",
     timeline: [
-      { period: "jan/2023 – atual", place: "Noalab", role: "Founder", detail: "Minha consultoria de engenharia de software, pela qual atuo como PJ, do entendimento do problema de negócio até a solução em produção. Reúno experiência em sistemas industriais de missão crítica, consultoria em processos e transformação digital, automação de processos de negócio, serviços financeiros e plataformas reguladas, auditoria e tratamento de dados, produtos SaaS com IA generativa, engenharia de plataforma e otimização de custos em cloud, segurança da informação e compliance, e liderança técnica de times, em setores como indústria, telecom, finanças e agronegócio. É também onde publico os Labs: projetos abertos em que pratico o que estou estudando, com testes, evals e o mesmo pipeline de segurança de um ambiente de produção." },
+      { period: "jan/2023 – atual", place: "NoaLab Consulting", role: "Founder", detail: "Minha consultoria de engenharia de software, pela qual atuo como PJ, do entendimento do problema de negócio até a solução em produção. Reúno experiência em sistemas industriais de missão crítica, consultoria em processos e transformação digital, automação de processos de negócio, serviços financeiros e plataformas reguladas, auditoria e tratamento de dados, produtos SaaS com IA generativa, engenharia de plataforma e otimização de custos em cloud, segurança da informação e compliance, e liderança técnica de times, em setores como indústria, telecom, finanças e agronegócio. É também onde publico os Labs: projetos abertos em que pratico o que estou estudando, com testes, evals e o mesmo pipeline de segurança de um ambiente de produção." },
       { period: "jun/2026 – dez/2026", place: "Zallpy Digital", role: "Python Developer", detail: "Serviços em Python que integram APIs da AWS, Azure e GCP para coletar dados de recursos e custos, sinalizar recursos ociosos e orientar decisões de rightsizing. Alocado em uma empresa global de software, em squads distribuídos que trabalham em inglês." },
       { period: "jan/2023 – jun/2026", place: "Harmo", role: "Back End Developer (2023–2024) → Principal Engineer (2025–2026)", detail: "Arquitetura e engenharia de uma plataforma SaaS de Feedback Intelligence com IA generativa: pipelines no Airflow, microsserviços em Go no Kubernetes, integrações em Node.js/TypeScript, agentes no Amazon Bedrock (Claude), RAG com pgvector e liderança de um time de 6 desenvolvedores." },
       { period: "dez/2021 – out/2022", place: "EY", role: "Senior Consultant, FAAS Technology → TI Manager", detail: "Tecnologia em serviços financeiros: conciliação para bancos e plataformas reguladas." },

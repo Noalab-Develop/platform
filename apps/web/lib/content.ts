@@ -23,7 +23,7 @@ export interface Lab {
   stack: string[];
 }
 
-/** Noalab Labs: projetos abertos em que pratico o que estou estudando. */
+/** NoaLab Labs: projetos abertos em que pratico o que estou estudando. */
 export const labs: Lab[] = [
   {
     slug: "owasp-top10-api",

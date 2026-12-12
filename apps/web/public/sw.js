@@ -1,5 +1,5 @@
 /*
- * Service worker da Noalab.
+ * Service worker da NoaLab.
  * - Páginas: rede primeiro (o conteúdo muda, como o feed de vulnerabilidades); sem conexão, usa a
  *   última versão salva da página e, se não houver, a página offline.
  * - Arquivos estáticos do Next (/_next/static, com hash no nome) e ícones: cache primeiro.

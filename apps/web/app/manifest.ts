@@ -4,8 +4,8 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "Noalab Journal",
-    short_name: "Noalab",
+    name: "NoaLab Journal",
+    short_name: "NoaLab",
     description:
       "Diário de engenharia de José Henrique: projetos, estudos e um feed de vulnerabilidades críticas do NVD.",
     start_url: "/",
