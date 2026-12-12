@@ -5,7 +5,7 @@ import { Sidebar } from "@/components/Sidebar";
 import { Tags } from "@/components/Tags";
 import { VulnFeed } from "@/components/VulnFeed";
 import { formatDate, getProjects, labs, sortedStudies } from "@/lib/content";
-import { alternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 import { getDictionary, locales, type Locale } from "@/locales";
 
 // O feed de vulnerabilidades na lateral é atualizado de hora em hora (ISR).
@@ -20,7 +20,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = getDictionary(locale);
-  return { title: t.meta.title, description: t.meta.description, alternates: alternates(locale as Locale) };
+  return pageMetadata({ locale: locale as Locale, title: t.meta.title, description: t.meta.description });
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -33,7 +33,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <PersonJsonLd locale={l} />
       <h1 className="font-serif text-3xl font-semibold text-[#0A2540]">{t.author}</h1>
       <p className="mt-1 max-w-3xl text-[15px] text-stone-600">{t.tagline}</p>
-      <p className="mt-6 max-w-3xl font-serif text-xl leading-relaxed text-stone-700">{t.intro}</p>
+      <p className="mt-6 max-w-3xl font-serif text-xl leading-relaxed whitespace-pre-line text-stone-700">{t.intro}</p>
 
       {/* No celular a lateral fica no fim da página, então o feed aparece aqui, mais curto. */}
       <div className="mt-8 lg:hidden">

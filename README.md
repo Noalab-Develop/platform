@@ -1,8 +1,8 @@
-# NoAlab Platform
+# NoaLab Platform
 
 [![CI](https://github.com/Noalab-Develop/platform/actions/workflows/ci.yml/badge.svg)](https://github.com/Noalab-Develop/platform/actions/workflows/ci.yml)
 
-Source for the [NoAlab](https://noalab.vercel.app/) website: the engineering journal of
+Source for the [NoaLab](https://noalab.vercel.app/) website: the engineering journal of
 José Henrique de Sousa Albano, with detailed projects, current study notes and a profile page.
 The repo holds the web app and the infrastructure that deploys it.
 

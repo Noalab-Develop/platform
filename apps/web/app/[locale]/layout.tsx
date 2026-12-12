@@ -3,7 +3,7 @@ import { Inter } from "next/font/google";
 import { PageViews } from "@/components/PageViews";
 import { RegisterServiceWorker } from "@/components/Pwa";
 import { SiteHeader } from "@/components/SiteHeader";
-import { SITE_URL, alternates, htmlLang } from "@/lib/seo";
+import { SITE_URL, htmlLang, pageMetadata } from "@/lib/seo";
 import { getDictionary, locales, type Locale } from "@/locales";
 import "../globals.css";
 
@@ -28,21 +28,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = getDictionary(l);
   return {
     metadataBase: new URL(SITE_URL),
-    title: t.meta.title,
-    description: t.meta.description,
+    ...pageMetadata({ locale: l, title: t.meta.title, description: t.meta.description }),
     authors: [{ name: t.site.author, url: `${SITE_URL}/${l}/sobre` }],
-    alternates: alternates(l),
-    applicationName: "Noalab",
-    appleWebApp: { capable: true, title: "Noalab", statusBarStyle: "default" },
+    applicationName: "NoaLab",
+    appleWebApp: { capable: true, title: "NoaLab", statusBarStyle: "default" },
     icons: { apple: "/icons/apple-touch-icon.png" },
-    openGraph: {
-      type: "profile",
-      siteName: t.site.brand,
-      locale: l === "pt" ? "pt_BR" : "en_US",
-      title: t.meta.title,
-      description: t.meta.description,
-      images: ["/foto-perfil.jpg"],
-    },
   };
 }
 
@@ -57,8 +47,9 @@ export default async function LocaleLayout({
   const t = getDictionary(l).site;
 
   return (
-    <html lang={htmlLang[l]}>
-      <body className={`${inter.variable} antialiased bg-[#faf8f3]`}>
+    // A variável da Inter fica no <html> porque o globals.css a usa em :root.
+    <html lang={htmlLang[l]} className={inter.variable}>
+      <body className="antialiased bg-[#faf8f3]">
         <div className="min-h-screen bg-[#faf8f3] text-stone-800">
           <SiteHeader locale={l} brand={t.brand} nav={t.nav} installLabel={t.installApp} />
           <RegisterServiceWorker />

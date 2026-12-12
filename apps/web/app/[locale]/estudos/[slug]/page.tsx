@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Tags } from "@/components/Tags";
 import { formatDate, getLab, studies } from "@/lib/content";
-import { alternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 import { getDictionary, locales, type Locale } from "@/locales";
 
 type Params = Promise<{ locale: string; slug: string }>;
@@ -17,9 +17,8 @@ export async function generateMetadata({ params }: { params: Params }) {
   const { locale, slug } = await params;
   const l = locale as Locale;
   const s = studies.find((x) => x.slug === slug);
-  const t = getDictionary(l);
   return s
-    ? { title: `${s.title[l]} | ${t.meta.siteName}`, description: s.summary[l], alternates: alternates(l, `/estudos/${slug}`) }
+    ? pageMetadata({ locale: l, path: `/estudos/${slug}`, title: s.title[l], description: s.summary[l], type: "article", publishedTime: s.date })
     : {};
 }
 

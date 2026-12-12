@@ -20,7 +20,7 @@ export function PersonJsonLd({ locale }: { locale: Locale }) {
       image: `${SITE_URL}/foto-perfil.jpg`,
       email: "mailto:noalabconsulting@protonmail.com",
       address: { "@type": "PostalAddress", addressLocality: "Florianópolis", addressRegion: "SC", addressCountry: "BR" },
-      worksFor: [{ "@type": "Organization", name: "Noalab", url: SITE_URL }],
+      worksFor: [{ "@type": "Organization", name: "NoaLab Consulting", url: SITE_URL }],
       alumniOf: [{ "@type": "CollegeOrUniversity", name: "FATEC" }],
       knowsLanguage: ["pt-BR", "en", "fr", "es"],
       knowsAbout: [

@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { Tags } from "@/components/Tags";
 import { formatDate, sortedStudies } from "@/lib/content";
-import { alternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 import { getDictionary, type Locale } from "@/locales";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const l = (await params).locale as Locale;
   const t = getDictionary(l);
-  return { title: `${t.site.nav.studies} | ${t.meta.siteName}`, alternates: alternates(l, "/estudos") };
+  return pageMetadata({ locale: l, path: "/estudos", title: t.site.nav.studies, description: t.meta.description });
 }
 
 export default async function StudiesPage({ params }: { params: Promise<{ locale: string }> }) {

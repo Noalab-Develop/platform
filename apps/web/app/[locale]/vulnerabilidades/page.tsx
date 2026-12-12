@@ -2,8 +2,8 @@ import { PaginatedList } from "@/components/PaginatedList";
 import { explain } from "@/lib/vulns/explain";
 import { getFeedOrKeepPrevious } from "@/lib/vulns/nvd";
 import { formatDateTime, nvdUrl, vulnCopy } from "@/lib/vulns/copy";
-import { alternates } from "@/lib/seo";
-import { getDictionary, locales, type Locale } from "@/locales";
+import { pageMetadata } from "@/lib/seo";
+import { locales, type Locale } from "@/locales";
 
 // Regenerada no máximo a cada hora (ISR); o agendamento força a atualização quando roda.
 export const revalidate = 3600;
@@ -25,13 +25,12 @@ const SEVERITY_STYLE: Record<string, string> = {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const l = (await params).locale as Locale;
-  const t = getDictionary(l);
   const c = vulnCopy[l];
+  const meta = pageMetadata({ locale: l, path: "/vulnerabilidades", title: c.title, description: c.intro });
   return {
-    title: `${c.title} | ${t.meta.siteName}`,
-    description: c.intro,
+    ...meta,
     alternates: {
-      ...alternates(l, "/vulnerabilidades"),
+      ...meta.alternates,
       types: { "application/rss+xml": [{ url: `/${l}/vulnerabilidades/rss.xml`, title: c.rssTitle }] },
     },
   };
