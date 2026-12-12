@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { InstallButton } from "@/components/Pwa";
+import { localizedPath } from "@/lib/tags";
 import type { Locale } from "@/locales";
 
 interface Props {
@@ -14,7 +15,6 @@ interface Props {
 
 export function SiteHeader({ locale, brand, nav, installLabel }: Props) {
   const pathname = usePathname() ?? `/${locale}`;
-  const rest = pathname.replace(/^\/(pt|en)/, "");
   const links = [
     { href: `/${locale}/projetos`, label: nav.projects },
     { href: `/${locale}/estudos`, label: nav.studies },
@@ -38,7 +38,7 @@ export function SiteHeader({ locale, brand, nav, installLabel }: Props) {
             {(["pt", "en"] as const).map((lng, i) => (
               <span key={lng} className="flex items-center gap-2">
                 {i > 0 && <span className="text-stone-300">|</span>}
-                <Link href={`/${lng}${rest}`} className={lng === locale ? "font-semibold text-[#0A2540]" : "text-stone-500 hover:text-[#0A2540]"}>
+                <Link href={localizedPath(pathname, locale, lng)} className={lng === locale ? "font-semibold text-[#0A2540]" : "text-stone-500 hover:text-[#0A2540]"}>
                   {lng.toUpperCase()}
                 </Link>
               </span>

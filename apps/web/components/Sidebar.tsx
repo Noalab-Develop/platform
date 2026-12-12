@@ -15,7 +15,12 @@ export function Sidebar({ locale }: { locale: Locale }) {
         <ul className="mt-2 space-y-1 text-[#1e4fa3]">
           <li><a href="https://github.com/Heinric" target="_blank" rel="noopener noreferrer" className="hover:underline">GitHub ↗</a></li>
           <li><a href="https://www.linkedin.com/in/henrialbano" target="_blank" rel="noopener noreferrer" className="hover:underline">LinkedIn ↗</a></li>
-          <li><a href="mailto:noalabconsulting@protonmail.com" className="break-all hover:underline">noalabconsulting@protonmail.com</a></li>
+          <li>
+            {/* A coluna é mais estreita que o e-mail: o <wbr> faz a quebra cair depois do @, sem mudar o texto copiado. */}
+            <a href="mailto:noalabconsulting@protonmail.com" className="break-words hover:underline">
+              noalabconsulting@<wbr />protonmail.com
+            </a>
+          </li>
         </ul>
       </div>
       <div>

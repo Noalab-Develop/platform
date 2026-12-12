@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { ProjectList } from "@/components/ProjectList";
 import { Tags } from "@/components/Tags";
 import { formatDate, getProjects, getTags, sortedStudies } from "@/lib/content";
-import { pageMetadata } from "@/lib/seo";
+import { htmlLang, pageMetadata } from "@/lib/seo";
+import { translateTag } from "@/lib/tags";
 import { getDictionary, locales, type Locale } from "@/locales";
 
 type Params = Promise<{ locale: string; tag: string }>;
@@ -11,7 +12,15 @@ type Params = Promise<{ locale: string; tag: string }>;
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return locales.flatMap((locale) => getTags(locale).map(([tag]) => ({ locale, tag })));
+  const params = locales.flatMap((locale) => getTags(locale).map(([tag]) => ({ locale, tag })));
+  const pages = new Set(params.map((p) => `${p.locale}/${p.tag}`));
+  for (const { locale, tag } of params) {
+    for (const to of locales) {
+      const other = `${to}/${translateTag(tag, locale, to)}`;
+      if (!pages.has(other)) throw new Error(`A tag "${locale}/${tag}" não tem equivalente "${other}". Atualize lib/tags.ts.`);
+    }
+  }
+  return params;
 }
 
 export async function generateMetadata({ params }: { params: Params }) {
@@ -20,8 +29,14 @@ export async function generateMetadata({ params }: { params: Params }) {
   const path = `/tags/${tag}`;
   return {
     ...pageMetadata({ locale: l, path, title: `#${tag}`, description: getDictionary(l).meta.description }),
-    // As tags têm nomes diferentes em cada idioma, então não há página equivalente para o hreflang.
-    alternates: { canonical: `/${l}${path}` },
+    // A tag pode ter outro nome em cada idioma, então o hreflang não é o mesmo caminho com o idioma trocado.
+    alternates: {
+      canonical: `/${l}${path}`,
+      languages: {
+        ...Object.fromEntries(locales.map((to) => [htmlLang[to], `/${to}/tags/${translateTag(tag, l, to)}`])),
+        "x-default": `/pt/tags/${translateTag(tag, l, "pt")}`,
+      },
+    },
   };
 }
 

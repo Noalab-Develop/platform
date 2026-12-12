@@ -47,8 +47,9 @@ export default async function LocaleLayout({
   const t = getDictionary(l).site;
 
   return (
-    <html lang={htmlLang[l]}>
-      <body className={`${inter.variable} antialiased bg-[#faf8f3]`}>
+    // A variável da Inter fica no <html> porque o globals.css a usa em :root.
+    <html lang={htmlLang[l]} className={inter.variable}>
+      <body className="antialiased bg-[#faf8f3]">
         <div className="min-h-screen bg-[#faf8f3] text-stone-800">
           <SiteHeader locale={l} brand={t.brand} nav={t.nav} installLabel={t.installApp} />
           <RegisterServiceWorker />
