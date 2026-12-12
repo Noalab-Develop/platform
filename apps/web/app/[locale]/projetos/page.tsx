@@ -1,12 +1,12 @@
 import { ProjectList } from "@/components/ProjectList";
 import { getProjects } from "@/lib/content";
-import { alternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 import { getDictionary, type Locale } from "@/locales";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const l = (await params).locale as Locale;
   const t = getDictionary(l);
-  return { title: `${t.site.nav.projects} | ${t.meta.siteName}`, alternates: alternates(l, "/projetos") };
+  return pageMetadata({ locale: l, path: "/projetos", title: t.site.nav.projects, description: t.meta.description });
 }
 
 export default async function ProjectsPage({ params }: { params: Promise<{ locale: string }> }) {

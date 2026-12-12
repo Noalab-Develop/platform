@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Tags } from "@/components/Tags";
-import { alternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 import { getDictionary, locales, type Locale } from "@/locales";
 
 type Params = Promise<{ locale: string; slug: string }>;
@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Params }) {
   const t = getDictionary(locale);
   const p = t.projects.find((x) => x.slug === slug);
   return p
-    ? { title: `${p.title} | ${t.meta.siteName}`, description: p.description, alternates: alternates(locale as Locale, `/projetos/${slug}`) }
+    ? pageMetadata({ locale: locale as Locale, path: `/projetos/${slug}`, title: p.title, description: p.metaDescription, type: "article" })
     : {};
 }
 
@@ -51,6 +51,13 @@ export default async function ProjectPage({ params }: { params: Params }) {
       </p>
       <div className="mt-4"><Tags locale={l} tags={p.tags} /></div>
       <p className="mt-8 font-serif text-xl leading-relaxed text-stone-700">{p.description}</p>
+
+      <aside className="mt-8 rounded-md border border-stone-200 bg-white p-5">
+        <p className="font-mono text-xs uppercase tracking-wide text-[#9a3412]">{s.highlights}</p>
+        <ul className="mt-3 grid list-disc grid-cols-1 gap-x-8 gap-y-2 pl-5 text-[15px] text-stone-800 marker:text-[#9a3412] md:grid-cols-2">
+          {p.highlights.map((x) => <li key={x}>{x}</li>)}
+        </ul>
+      </aside>
 
       <Section label="S" title={s.problem}><p>{p.problem}</p></Section>
       <Section label="T" title={s.solution}><p>{p.solution}</p></Section>

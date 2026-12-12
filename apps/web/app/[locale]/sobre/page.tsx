@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import Image from "next/image";
 import { PersonJsonLd } from "@/components/PersonJsonLd";
-import { alternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 import { getDictionary, type Locale } from "@/locales";
 
 const PHOTO = "/foto-perfil.jpg";
@@ -10,11 +10,13 @@ const PHOTO = "/foto-perfil.jpg";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const l = (await params).locale as Locale;
   const t = getDictionary(l);
-  return {
-    title: `${t.site.nav.about} | ${t.meta.siteName}`,
+  return pageMetadata({
+    locale: l,
+    path: "/sobre",
+    title: t.site.nav.about,
     description: `${t.site.author} · ${t.site.tagline}`,
-    alternates: alternates(l, "/sobre"),
-  };
+    type: "profile",
+  });
 }
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {

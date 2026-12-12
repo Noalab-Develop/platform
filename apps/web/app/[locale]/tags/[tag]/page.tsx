@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ProjectList } from "@/components/ProjectList";
 import { Tags } from "@/components/Tags";
 import { formatDate, getProjects, getTags, sortedStudies } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 import { getDictionary, locales, type Locale } from "@/locales";
 
 type Params = Promise<{ locale: string; tag: string }>;
@@ -11,6 +12,17 @@ export const dynamicParams = false;
 
 export function generateStaticParams() {
   return locales.flatMap((locale) => getTags(locale).map(([tag]) => ({ locale, tag })));
+}
+
+export async function generateMetadata({ params }: { params: Params }) {
+  const { locale, tag } = await params;
+  const l = locale as Locale;
+  const path = `/tags/${tag}`;
+  return {
+    ...pageMetadata({ locale: l, path, title: `#${tag}`, description: getDictionary(l).meta.description }),
+    // As tags têm nomes diferentes em cada idioma, então não há página equivalente para o hreflang.
+    alternates: { canonical: `/${l}${path}` },
+  };
 }
 
 export default async function TagPage({ params }: { params: Params }) {
