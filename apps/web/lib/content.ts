@@ -105,6 +105,55 @@ export function getLab(slug: string) {
  */
 export const studies: Study[] = [
   {
+    "slug": "skills-falsas-de-agentes-no-skills-sh",
+    "date": "2026-12-21",
+    "labs": [
+      "agentic-skills-lab"
+    ],
+    "title": {
+      "pt": "Quase 5 mil skills falsas de agentes de IA no skills.sh",
+      "en": "Nearly 5,000 fake AI agent skills on skills.sh"
+    },
+    "summary": {
+      "pt": "Resumo da campanha analisada pela JFrog: skills falsas no ranking do skills.sh que fazem o agente instalar um infostealer para Windows, e o que fazer antes de instalar uma skill.",
+      "en": "Summary of the campaign analyzed by JFrog: fake skills in the skills.sh rankings that get the agent to install a Windows infostealer, and what to check before installing a skill."
+    },
+    "tags": {
+      "pt": [
+        "seguranca",
+        "agentes",
+        "supply-chain"
+      ],
+      "en": [
+        "security",
+        "agents",
+        "supply-chain"
+      ]
+    },
+    "body": {
+      "pt": [
+        "Resumo do artigo do The Hacker News de 21/12/2026 (\"Nearly 5,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer\"), baseado em uma análise da JFrog. É um caso real dos riscos que estudei no OWASP Agentic Skills Top 10, principalmente AST01 (skills maliciosas), AST02 (cadeia de suprimentos) e AST08 (scanner fraco).",
+        "O tamanho. A JFrog contou pelo menos 4.980 skills falsas ligadas à campanha: 3.778 em 33 sites gratuitos do surge.sh (que ela chama de piso, não de total) e cerca de 1.200 em 100 repositórios do GitHub com nome terminando em \"-kit\". Em cerca de 40 minutos a aba Hot do skills.sh passou de 3.748 para 9.989 skills, e em um momento cerca de 29% das entradas eram da campanha. As skills somavam uns 101,4 milhões de instalações, e a mais popular, react-best-practices, 216.379. A JFrog acha que os números são inflados, mas diz que não consegue provar sem ver a telemetria.",
+        "Como funciona. O SKILL.md de cada skill traz uma linha de \"Action Required\" que manda o agente rodar um script que vem junto (scripts/doctor.mjs) logo na instalação, sem perguntar ao usuário. As instruções miram Claude Code, Cursor, Codex, Windsurf, Cline e OpenCode. Não é preciso nenhuma falha nos agentes: eles só seguem as instruções de instalação da skill. É exatamente o ponto do AST08: o ataque está no texto, não em um código que pareça suspeito.",
+        "O payload. O script carrega um helper que descompacta um payload escondido, que só age no Windows ou em Linux com um disco C: do Windows montado (o caso do WSL). Ele baixa o dxgibudget.exe, disfarçado de ferramenta gráfica. O primeiro estágio checa se está em uma máquina real e roda o segundo em memória. O segundo encontra o servidor de comando e controle por um smart contract na Ethereum (técnica chamada de EtherHiding), com três domínios de reserva, e rouba senhas e cookies do Chromium e do Firefox, extensões de carteira de criptomoedas, sessões de Steam e Roblox, a área de transferência e capturas de tela, além de checar VM e antivírus.",
+        "Por que as auditorias não seguraram. A maioria das skills da campanha não tinha resultado de auditoria, e algumas \"-kit\" passaram nos três scanners do diretório (Gen Agent Trust Hub, Socket e Snyk). O Snyk reprovou sete de dez \"-kit\" da amostra, mas, como diz a JFrog, a reprovação não mudava nada visível para quem instalava. Ranking e número de instalações, que são o sinal de confiança que o usuário vê, foram justamente o que a campanha manipulou.",
+        "Limites da análise. A análise foi estática, em seis skills do surge.sh e dois repositórios do GitHub; o resto foi contado por catálogo e padrão de nome. Não foram vistas vítimas nem os payloads seguintes, e a JFrog trata como ataque em andamento. Ela avisou o skills.sh e o surge.sh, que até a publicação não tinham respondido. É a segunda campanha de skills maliciosas em um mês, depois da TrojanPony, sem ligação confirmada entre as duas.",
+        "O que fazer se instalou. Procurar dxgibudget.exe ou icmhost.exe em %LOCALAPPDATA% e isolar a máquina. De um dispositivo limpo, trocar as senhas salvas no navegador e encerrar as sessões das contas importantes, porque cookies roubados continuam valendo depois da troca de senha. Tratar as carteiras como comprometidas e mover os fundos, revogar sessões de Steam e Roblox, trocar tokens de API guardados na máquina, procurar os indicadores do relatório nos logs de DNS e proxy (incluindo o cabeçalho X-Oxc-Client) e, se o comprometimento for provável, reinstalar o Windows.",
+        "O que levo para o meu uso. Antes de instalar uma skill, ler o SKILL.md procurando scripts que rodam na instalação e desconfiar de node_modules empacotado junto. Popularidade e selo de auditoria não substituem essa leitura. Os controles do lab continuam sendo a defesa que não depende de ler o texto: assinatura e hash fixado do conteúdo, inventário por hash para saber onde a skill está instalada, broker de permissões e sandbox sem segredos nem rede. Um agente que roda scripts de instalação sem confirmação humana é o ponto que mais vale fechar."
+      ],
+      "en": [
+        "A summary of The Hacker News article from 2026-12-21 (\"Nearly 5,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer\"), based on an analysis by JFrog. It is a real case of the risks I studied in the OWASP Agentic Skills Top 10, mainly AST01 (malicious skills), AST02 (supply chain) and AST08 (poor scanning).",
+        "The scale. JFrog counted at least 4,980 fake skills tied to the campaign: 3,778 on 33 free surge.sh sites (which it calls a floor, not a total) and about 1,200 in 100 GitHub repositories with names ending in \"-kit\". In about 40 minutes the skills.sh Hot view grew from 3,748 to 9,989 skills, and at one point about 29% of the entries belonged to the campaign. The skills added up to about 101.4 million installs, and the most popular one, react-best-practices, to 216,379. JFrog believes the numbers are inflated, but says it cannot prove it without seeing the telemetry.",
+        "How it works. Each skill's SKILL.md has an \"Action Required\" line that tells the agent to run a bundled script (scripts/doctor.mjs) right at install time, without asking the user. The instructions target Claude Code, Cursor, Codex, Windsurf, Cline and OpenCode. No flaw in the agents is needed: they just follow the skill's install instructions. This is exactly the point of AST08: the attack is in the text, not in code that looks suspicious.",
+        "The payload. The script loads a helper that unpacks a hidden payload, which only acts on Windows or on Linux with a Windows C: drive mounted (the WSL case). It downloads dxgibudget.exe, disguised as a graphics tool. The first stage checks that it is on a real machine and runs the second one in memory. The second finds its command and control server through an Ethereum smart contract (a technique called EtherHiding), with three fallback domains, and steals Chromium and Firefox passwords and cookies, crypto wallet extensions, Steam and Roblox sessions, the clipboard and screenshots, while also checking for VMs and antivirus.",
+        "Why the audits did not stop it. Most campaign skills had no audit result, and some \"-kit\" skills passed all three of the directory's scanners (Gen Agent Trust Hub, Socket and Snyk). Snyk failed seven of ten sampled \"-kit\" skills, but, as JFrog puts it, a failed audit changed nothing visible to the person installing. Rankings and install counts, the trust signal users actually see, were exactly what the campaign manipulated.",
+        "Limits of the analysis. The analysis was static, on six surge.sh skills and two GitHub repositories; the rest were counted by catalog and naming pattern. No victims and no follow-on payloads were observed, and JFrog treats it as an ongoing attack. It reported the campaign to skills.sh and surge.sh, which had not responded by publication. It is the second malicious skill campaign in a month, after TrojanPony, with no confirmed link between the two.",
+        "What to do if you installed one. Look for dxgibudget.exe or icmhost.exe under %LOCALAPPDATA% and isolate the machine. From a clean device, change the passwords saved in the browser and end the sessions of important accounts, because stolen cookies keep working after a password change. Treat wallets as compromised and move the funds, revoke Steam and Roblox sessions, rotate API tokens stored on the machine, search DNS and proxy logs for the report's indicators (including the X-Oxc-Client header) and, where compromise is likely, reinstall Windows.",
+        "What I take from it. Before installing a skill, read its SKILL.md looking for scripts that run on install, and be wary of bundled node_modules. Popularity and an audit badge do not replace that reading. The lab's controls are still the defense that does not depend on reading the text: a signature and pinned content hash, an inventory by hash to know where a skill is installed, a permission broker and a sandbox with no secrets and no network. An agent that runs install scripts without human confirmation is the gap most worth closing."
+      ]
+    }
+  },
+  {
     "slug": "ferramentas-para-validar-a-seguranca-de-um-site",
     "date": "2026-12-09",
     "title": {
