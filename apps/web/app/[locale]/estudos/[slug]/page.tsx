@@ -38,6 +38,20 @@ export default async function StudyPage({ params }: { params: Params }) {
       <div className="mt-8 space-y-5 text-[17px] leading-relaxed text-stone-800">
         {study.body[l].map((para) => <p key={para}>{para}</p>)}
       </div>
+      {study.references?.length ? (
+        <section className="mt-10 border-t border-stone-200 pt-6">
+          <h2 className="font-mono text-xs uppercase tracking-wide text-[#9a3412]">{t.site.references}</h2>
+          <ol className="mt-3 list-decimal space-y-2 pl-5 text-[15px] text-stone-700">
+            {study.references.map((ref) => (
+              <li key={ref.url}>
+                <a href={ref.url} target="_blank" rel="noopener noreferrer" className="break-words text-[#1e4fa3] hover:underline">
+                  {ref.title}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ) : null}
       {study.labs?.length ? (
         <aside className="mt-10 rounded-md border border-stone-200 bg-white p-5">
           <p className="font-mono text-xs uppercase tracking-wide text-[#9a3412]">{t.site.labs.forStudy}</p>

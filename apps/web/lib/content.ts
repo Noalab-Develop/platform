@@ -13,6 +13,13 @@ export interface Study {
   body: Record<Locale, string[]>;
   /** Labs (repositórios) que colocam o estudo em prática */
   labs?: string[];
+  /** Fontes do resumo, mostradas ao final do texto */
+  references?: Reference[];
+}
+
+export interface Reference {
+  title: string;
+  url: string;
 }
 
 export interface Lab {
@@ -109,6 +116,12 @@ export const studies: Study[] = [
     "date": "2026-12-21",
     "labs": [
       "agentic-skills-lab"
+    ],
+    "references": [
+      {
+        "title": "The Hacker News: Nearly 5,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer",
+        "url": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html"
+      }
     ],
     "title": {
       "pt": "Quase 5 mil skills falsas de agentes de IA no skills.sh",
