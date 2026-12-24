@@ -1,7 +1,23 @@
 import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
+import type { NextFetchEvent, NextRequest } from "next/server";
+import { describeRequest, isWatched, recordRequest } from "@/lib/analytics/requests";
 
-export function proxy(request: NextRequest) {
+// O "next start" passa duas vezes por aqui quando o pedido termina em 404. O valor aleatório marca
+// o pedido já registrado sem que um cliente consiga imitar a marca.
+const SEEN_HEADER = "x-request-seen";
+const seen = crypto.randomUUID();
+
+export function proxy(request: NextRequest, event: NextFetchEvent) {
+  const { pathname } = request.nextUrl;
+  if (pathname !== "/") {
+    // O registro corre em segundo plano e o pedido segue o caminho normal, com a resposta de sempre.
+    if (!isWatched(pathname) || request.headers.get(SEEN_HEADER) === seen) return NextResponse.next();
+    event.waitUntil(recordRequest(describeRequest(request)).catch(console.error));
+    const headers = new Headers(request.headers);
+    headers.set(SEEN_HEADER, seen);
+    return NextResponse.next({ request: { headers } });
+  }
+
   const acceptLanguage = request.headers.get("accept-language") ?? "";
 
   // Extrai o idioma principal (ex: "pt-BR,pt;q=0.9,en;q=0.8" → "pt")
@@ -18,5 +34,9 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/"],
+  // A "/" e o que não é página, arquivo ou API do site.
+  matcher: [
+    "/",
+    "/((?!_next/|(?:pt|en)(?:[/.]|$)|api/(?:analytics|vulnerabilidades)/|icons/|weather/|(?:sw\\.js|offline\\.html|favicon\\.ico|robots\\.txt|sitemap\\.xml|llms\\.txt|manifest\\.webmanifest)$).+)",
+  ],
 };
