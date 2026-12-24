@@ -1,5 +1,5 @@
 import { analyticsCopy } from "@/lib/analytics/copy";
-import type { WatchedRequest, WatchReport } from "@/lib/analytics/requests";
+import { labelOf, type WatchReport } from "@/lib/analytics/requests";
 import type { Locale } from "@/locales";
 
 const CARD = "rounded-md border border-stone-200 bg-white p-5";
@@ -9,7 +9,6 @@ const NUM = "py-2 pr-4 text-right font-mono tabular-nums";
 // Caminho e user agent são escritos pelo cliente: aparecem só como texto, nunca como link.
 const CLIENT_TEXT = "break-all font-mono text-xs text-stone-700";
 const TOP = 15;
-const RECENT = 50;
 
 /** Seção do painel com os pedidos a caminhos observados e a origem deles. */
 export function Requests({ report, locale }: { report: WatchReport | null; locale: Locale }) {
@@ -35,15 +34,10 @@ export function Requests({ report, locale }: { report: WatchReport | null; local
     );
   }
 
-  const byPath = new Map<string, number>();
-  const details = new Map<string, WatchedRequest>();
-  for (const a of report.requests) {
-    byPath.set(a.path, (byPath.get(a.path) ?? 0) + 1);
-    if (!details.has(a.network)) details.set(a.network, a);
-  }
   const top = (m: Map<string, number>) => [...m].sort((a, b) => b[1] - a[1]).slice(0, TOP);
-  const place = (a: WatchedRequest | undefined) =>
-    [a?.country && countries.of(a.country), a?.asn && `AS${a.asn}`].filter(Boolean).join(" · ") || t.unknown;
+  const place = (a: { country: string; asn: string }) =>
+    [a.country && countries.of(a.country), a.asn && `AS${a.asn}`].filter(Boolean).join(" · ") || t.unknown;
+  const sources = report.sources.sort((a, b) => b.count - a.count).slice(0, TOP);
 
   const ranking = (title: string, column: string, rows: { key: string; note?: string; count: number }[]) => (
     <div>
@@ -58,7 +52,7 @@ export function Requests({ report, locale }: { report: WatchReport | null; local
           </thead>
           <tbody className="divide-y divide-stone-100">
             {rows.map((r) => (
-              <tr key={r.key}>
+              <tr key={`${r.key} ${r.note}`}>
                 <td className="py-2 pr-4">
                   <span className={CLIENT_TEXT}>{r.key}</span>
                   {r.note && <span className="block text-xs text-stone-500">{r.note}</span>}
@@ -76,7 +70,7 @@ export function Requests({ report, locale }: { report: WatchReport | null; local
     <section className="space-y-6">
       {heading}
       <dl className="grid gap-4 sm:grid-cols-2">
-        {[[t.total, report.total] as const, [t.sources, report.sources.size] as const].map(([label, value]) => (
+        {[[t.total, report.total] as const, [t.sources, report.sources.length] as const].map(([label, value]) => (
           <div key={label} className={CARD}>
             <dt className="text-sm text-stone-500">{label}</dt>
             <dd className="mt-1 text-3xl font-semibold text-[#0A2540]">{number.format(value)}</dd>
@@ -84,9 +78,20 @@ export function Requests({ report, locale }: { report: WatchReport | null; local
         ))}
       </dl>
 
+      <p className="text-sm text-stone-700">
+        {t.download}{" "}
+        {["csv", "json"].map((format) => (
+          <a key={format} href={`/api/analytics/requests?formato=${format}`} download className="mr-3 font-mono text-[#1e4fa3] hover:underline">
+            {format.toUpperCase()}
+          </a>
+        ))}
+      </p>
+
+      {ranking(t.labels, t.label, top(report.labels).map(([key, count]) => ({ key: key || t.unlabeled, count })))}
+
       <div className="grid gap-6 md:grid-cols-2">
-        {ranking(t.paths, t.path, top(byPath).map(([key, count]) => ({ key, count })))}
-        {ranking(t.sources, t.origin, top(report.sources).map(([key, count]) => ({ key, count, note: place(details.get(key)) })))}
+        {ranking(t.paths, t.path, top(report.paths).map(([key, count]) => ({ key, count })))}
+        {ranking(t.sources, t.origin, sources.map((s) => ({ key: s.network, count: s.count, note: place(s) })))}
       </div>
 
       <div>
@@ -101,11 +106,12 @@ export function Requests({ report, locale }: { report: WatchReport | null; local
               </tr>
             </thead>
             <tbody className="divide-y divide-stone-100">
-              {report.requests.slice(0, RECENT).map((a, i) => (
+              {report.recent.map((a, i) => (
                 <tr key={i} className="align-top">
                   <td className="whitespace-nowrap py-2 pr-4 text-stone-500">{time.format(new Date(a.at))}</td>
                   <td className="min-w-56 py-2 pr-4">
                     <span className={CLIENT_TEXT}>{a.method} {a.path}</span>
+                    <span className="block text-xs text-stone-700">{labelOf(a.path)}</span>
                     <span className="block break-all text-[11px] text-stone-500">{a.agent || "–"}</span>
                   </td>
                   <td className="min-w-40 py-2 pr-4">
