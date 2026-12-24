@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import { PageViews } from "@/components/PageViews";
 import { RegisterServiceWorker } from "@/components/Pwa";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -7,10 +7,12 @@ import { SITE_URL, htmlLang, pageMetadata } from "@/lib/seo";
 import { getDictionary, locales, type Locale } from "@/locales";
 import "../globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
+// A Inter (subset latin, variável) fica no repositório para o build não depender do Google Fonts.
+const inter = localFont({
+  src: "../fonts/inter-latin-variable.woff2",
   variable: "--font-inter",
-  weight: ["400", "500", "600", "700"],
+  weight: "400 700",
+  display: "swap",
 });
 
 export const dynamicParams = false;
