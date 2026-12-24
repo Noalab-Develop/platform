@@ -112,6 +112,69 @@ export function getLab(slug: string) {
  */
 export const studies: Study[] = [
   {
+    "slug": "repositorios-no-hugging-face-para-testar-ataques-a-ia",
+    "date": "2026-12-24",
+    "labs": [
+      "agentic-skills-lab"
+    ],
+    "references": [
+      {
+        "title": "The Hacker News: Researchers Uncover 40+ Hugging Face Repositories Used to Test Attacks on AI Infrastructure",
+        "url": "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html"
+      },
+      {
+        "title": "JFrog Security Research: HF commit history exposed an attacker's AI infrastructure testing lab",
+        "url": "https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/"
+      },
+      {
+        "title": "Hugging Face Docs: Pickle Scanning",
+        "url": "https://huggingface.co/docs/hub/security-pickle"
+      }
+    ],
+    "title": {
+      "pt": "Mais de 40 repositórios no Hugging Face usados para testar ataques à infraestrutura de IA",
+      "en": "Over 40 Hugging Face repositories used to test attacks on AI infrastructure"
+    },
+    "summary": {
+      "pt": "Resumo da análise da JFrog: modelos LoRA falsos que testam pickle malicioso, SSRF e troca de arquivo depois da validação contra quem baixa e carrega modelos de terceiros.",
+      "en": "Summary of the JFrog analysis: fake LoRA models that test malicious pickles, SSRF and swapping a file after validation against services that download and load third-party models."
+    },
+    "tags": {
+      "pt": [
+        "seguranca",
+        "ia",
+        "supply-chain"
+      ],
+      "en": [
+        "security",
+        "ai",
+        "supply-chain"
+      ]
+    },
+    "body": {
+      "pt": [
+        "Resumo do artigo do The Hacker News de 24/12/2026 (\"Researchers Uncover 40+ Hugging Face Repositories Used to Test Attacks on AI Infrastructure\"), baseado em uma análise que a JFrog publicou em 23/12. No estudo anterior, o ataque vinha em uma skill. Aqui ele vem em um modelo, e o alvo é o backend que baixa e processa esse modelo.",
+        "O que foi encontrado. São mais de 40 repositórios com nomes padronizados, em duas contas do Hugging Face: uma criada em 20/12/2026 e outra que existe desde julho de 2023, com um histórico de ML sem relação aparente. Eles imitam adaptadores LoRA, arquivos pequenos que ajustam um modelo maior. Nomes como \"fal-lora\" e \"fal-ssrf\" indicam que o alvo provável é a fal.ai, plataforma que executa modelos de terceiros.",
+        "Pickle malicioso. O pickle é um formato do Python que pode executar código quando é carregado. Os arquivos foram feitos para coletar variáveis de ambiente, onde costumam ficar chaves de API e credenciais de nuvem, sondar serviços internos e enviar o resultado para um endereço no webhook.site.",
+        "SSRF. Outros repositórios tentam fazer o servidor acessar endereços internos: os metadados da AWS e do Google Cloud e portas locais usadas por Redis, Consul, Prometheus, Nomad e ComfyUI. Alguns usam nomes como 169.254.169.254.sslip.io, que apontam para um IP interno e servem para testar se a validação olha só o texto da URL.",
+        "Validar um arquivo e carregar outro. Foi a parte que achei mais interessante. No histórico de commits, arquivos .safetensors alternam entre um conteúdo válido e um pickle malicioso com o mesmo nome. Dois commits, \"pre-valid\" e \"swap-pkl\", têm 17 segundos entre eles. Parece um teste de TOCTOU (time of check to time of use): se o serviço valida o arquivo e depois baixa de novo para carregar, pode acabar carregando outro conteúdo.",
+        "Outros testes. Há arquivos SafeTensors malformados, para testar o parser, e textos de SQL injection, template e CRLF nos metadados do modelo. Um Space com cara de site comum também roda scripts que sondam endereços internos a partir do navegador.",
+        "Limites da análise. A JFrog não confirmou que o alvo foi comprometido, nem que algum dos testes funcionou. Também não sabe quem está por trás, nem se as duas contas são da mesma pessoa ou se a mais antiga foi invadida. Pode ser uma pesquisa de segurança, mas ela não encontrou nenhuma referência a uma autorização. O relatório não diz se os repositórios foram removidos. A JFrog vende produtos que analisam modelos.",
+        "O que levo para o meu uso. Um modelo de terceiros é uma dependência e merece o mesmo cuidado que um pacote. Na prática: preferir SafeTensors e recusar pickle, conferindo o conteúdo e não só a extensão; fixar o hash do commit em vez de usar a branch; baixar uma vez, validar e carregar exatamente os mesmos bytes. O processo que carrega o modelo deve rodar isolado, sem segredos nas variáveis de ambiente e sem acesso aos metadados da nuvem ou à rede interna. Para URLs, validar o IP depois da resolução do DNS. É a mesma ideia do hash fixado e do sandbox que usei no lab de skills."
+      ],
+      "en": [
+        "A summary of The Hacker News article from 2026-12-24 (\"Researchers Uncover 40+ Hugging Face Repositories Used to Test Attacks on AI Infrastructure\"), based on an analysis JFrog published on 2026-12-23. In the previous study, the attack came in a skill. Here it comes in a model, and the target is the backend that downloads and processes that model.",
+        "What was found. There are more than 40 systematically named repositories, in two Hugging Face accounts: one created on 2026-12-20 and another that has existed since July 2023, with an apparently unrelated ML history. They imitate LoRA adapters, small files that adjust a larger model. Names such as \"fal-lora\" and \"fal-ssrf\" suggest the likely target is fal.ai, a platform that runs third-party models.",
+        "Malicious pickle. Pickle is a Python format that can execute code when it is loaded. The files were built to collect environment variables, where API keys and cloud credentials often live, probe internal services and send the result to a webhook.site address.",
+        "SSRF. Other repositories try to make the server reach internal addresses: AWS and Google Cloud metadata, and local ports used by Redis, Consul, Prometheus, Nomad and ComfyUI. Some use names such as 169.254.169.254.sslip.io, which point to an internal IP and test whether validation only looks at the text of the URL.",
+        "Validating one file and loading another. This was the part I found most interesting. In the commit history, .safetensors files alternate between valid content and a malicious pickle under the same name. Two commits, \"pre-valid\" and \"swap-pkl\", are 17 seconds apart. It looks like a TOCTOU (time of check to time of use) test: if the service validates the file and then downloads it again to load it, it may end up loading different content.",
+        "Other tests. There are malformed SafeTensors files, to test the parser, and SQL injection, template and CRLF strings in the model metadata. A Space that looks like an ordinary website also runs scripts that probe internal addresses from the browser.",
+        "Limits of the analysis. JFrog did not confirm that the target was compromised, or that any of the tests worked. It also does not know who is behind it, or whether the two accounts belong to the same person or the older one was taken over. It could be security research, but JFrog found no reference to an authorization. The report does not say whether the repositories were removed. JFrog sells products that scan models.",
+        "What I take from it. A third-party model is a dependency and deserves the same care as a package. In practice: prefer SafeTensors and refuse pickle, checking the content and not just the extension; pin the commit hash instead of using the branch; download once, then validate and load exactly the same bytes. The process that loads the model should run isolated, with no secrets in environment variables and no access to cloud metadata or the internal network. For URLs, validate the IP after DNS resolution. It is the same idea as the pinned hash and the sandbox I used in the skills lab."
+      ]
+    }
+  },
+  {
     "slug": "skills-falsas-de-agentes-no-skills-sh",
     "date": "2026-12-21",
     "labs": [
