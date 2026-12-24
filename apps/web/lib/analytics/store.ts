@@ -2,6 +2,7 @@
  * Contagem de acessos no Redis (Upstash), pela API REST.
  * Cada dia é um hash "views:AAAA-MM-DD", com um campo por caminho ("/pt/estudos/x") e o total de acessos.
  * Nada que identifique o visitante é guardado. Os dias não expiram.
+ * Os pedidos observados ficam em chaves separadas (requests.ts).
  */
 const TIME_ZONE = "America/Sao_Paulo";
 const LOGIN_WINDOW_SECONDS = 15 * 60;
@@ -22,7 +23,7 @@ export function storeConfigured(): boolean {
   return credentials() !== null;
 }
 
-async function pipeline(commands: (string | number)[][]): Promise<unknown[]> {
+export async function pipeline(commands: (string | number)[][]): Promise<unknown[]> {
   const c = credentials();
   if (!c) throw new Error("Analytics: Redis não configurado");
   const res = await fetch(`${c.url}/pipeline`, {
@@ -49,10 +50,15 @@ export async function recordView(path: string): Promise<void> {
   await pipeline([["HINCRBY", `views:${today()}`, path, 1]]);
 }
 
+/** Os últimos dias (AAAA-MM-DD), de hoje para trás. */
+export function recentDays(days: number): string[] {
+  const last = Date.parse(`${today()}T00:00:00Z`);
+  return Array.from({ length: days }, (_, i) => new Date(last - i * 86_400_000).toISOString().slice(0, 10));
+}
+
 /** Acessos dos últimos dias, do mais recente para o mais antigo, incluindo os dias sem acesso. */
 export async function readViews(days: number): Promise<DayViews[]> {
-  const last = Date.parse(`${today()}T00:00:00Z`);
-  const keys = Array.from({ length: days }, (_, i) => new Date(last - i * 86_400_000).toISOString().slice(0, 10));
+  const keys = recentDays(days);
   const results = await pipeline(keys.map((day) => ["HGETALL", `views:${day}`]));
   return keys.map((day, i) => {
     // A API REST devolve o hash como lista plana: [campo, valor, campo, valor, ...].

@@ -109,6 +109,7 @@ Configuration, in Vercel (Production), followed by a new deploy:
 |---|---|
 | `KV_REST_API_URL`, `KV_REST_API_TOKEN` | created when an Upstash Redis database (Vercel Marketplace) is connected to the project |
 | `ANALYTICS_PASSWORD` | the dashboard password: a long random string |
+| `ANALYTICS_WATCH` (optional) | regular expression with extra paths to record. Requests to them show up in the dashboard with their source network, country and user agent, and are deleted after 30 days |
 
 Without them the site works normally and nothing is recorded.
 

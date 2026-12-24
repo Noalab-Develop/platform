@@ -5,9 +5,11 @@ import { notFound } from "next/navigation";
 import { SESSION_COOKIE, authConfigured, sessionValid } from "@/lib/analytics/auth";
 import { analyticsCopy } from "@/lib/analytics/copy";
 import { pageLabel, splitPath } from "@/lib/analytics/pages";
+import { readRequests, type WatchReport } from "@/lib/analytics/requests";
 import { readViews, storeConfigured, type DayViews } from "@/lib/analytics/store";
 import { locales, type Locale } from "@/locales";
 import { signIn, signOut } from "./actions";
+import { Requests } from "./Requests";
 
 export const dynamic = "force-dynamic";
 
@@ -107,12 +109,14 @@ export default async function AnalyticsPage({
   }
 
   const period = PERIODS.find((p) => String(p) === query.dias) ?? 30;
-  let days: DayViews[] | null = null;
-  try {
-    days = await readViews(period);
-  } catch (e) {
+  const failed = (e: unknown) => {
     console.error(e);
-  }
+    return null;
+  };
+  const [days, requests]: [DayViews[] | null, WatchReport | null] = await Promise.all([
+    readViews(period).catch(failed),
+    readRequests(period).catch(failed),
+  ]);
 
   const header = (
     <div className="flex flex-wrap items-baseline justify-between gap-3">
@@ -265,6 +269,8 @@ export default async function AnalyticsPage({
           </section>
         </>
       )}
+
+      <Requests report={requests} locale={l} />
     </div>
   );
 }

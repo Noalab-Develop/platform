@@ -26,6 +26,20 @@ const pt = {
   topOfDay: "Mais acessada",
   clearDay: "Ver o período todo",
   empty: "Nenhum acesso registrado ainda.",
+  requests: {
+    title: "Pedidos observados",
+    intro: "Pedidos aos caminhos definidos em ANALYTICS_WATCH. Ficam guardados por 30 dias, com a rede de origem no lugar do IP completo.",
+    total: "Pedidos",
+    sources: "Origens",
+    paths: "Caminhos mais pedidos",
+    path: "Caminho",
+    origin: "Origem",
+    recent: "Pedidos recentes",
+    when: "Quando",
+    unknown: "Desconhecida",
+    empty: "Nenhum pedido registrado no período.",
+    limits: "Por dia, são guardados os detalhes de até 30 pedidos por rede e 300 no total, e a contagem para perto de 1.000. Em dias de muito volume, os números reais são maiores.",
+  },
 };
 
 export const analyticsCopy: Record<Locale, typeof pt> = {
@@ -56,5 +70,19 @@ export const analyticsCopy: Record<Locale, typeof pt> = {
     topOfDay: "Most viewed",
     clearDay: "Show the whole period",
     empty: "No views recorded yet.",
+    requests: {
+      title: "Watched requests",
+      intro: "Requests for the paths set in ANALYTICS_WATCH. Kept for 30 days, with the source network instead of the full IP.",
+      total: "Requests",
+      sources: "Sources",
+      paths: "Most requested paths",
+      path: "Path",
+      origin: "Source",
+      recent: "Recent requests",
+      when: "When",
+      unknown: "Unknown",
+      empty: "No requests recorded in this period.",
+      limits: "Per day, details are kept for up to 30 requests per network and 300 overall, and counting stops at around 1,000. On high-volume days the real numbers are higher.",
+    },
   },
 };
