@@ -8,11 +8,13 @@ const SEEN_HEADER = "x-request-seen";
 const seen = crypto.randomUUID();
 
 export function proxy(request: NextRequest, event: NextFetchEvent) {
-  const { pathname } = request.nextUrl;
+  const { pathname, search } = request.nextUrl;
+  const watched = isWatched(pathname + search) && request.headers.get(SEEN_HEADER) !== seen;
+  // O registro corre em segundo plano e o pedido segue o caminho normal, com a resposta de sempre.
+  if (watched) event.waitUntil(recordRequest(describeRequest(request)).catch(console.error));
+
   if (pathname !== "/") {
-    // O registro corre em segundo plano e o pedido segue o caminho normal, com a resposta de sempre.
-    if (!isWatched(pathname) || request.headers.get(SEEN_HEADER) === seen) return NextResponse.next();
-    event.waitUntil(recordRequest(describeRequest(request)).catch(console.error));
+    if (!watched) return NextResponse.next();
     const headers = new Headers(request.headers);
     headers.set(SEEN_HEADER, seen);
     return NextResponse.next({ request: { headers } });

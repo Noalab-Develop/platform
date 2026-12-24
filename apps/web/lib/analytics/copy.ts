@@ -28,9 +28,13 @@ const pt = {
   empty: "Nenhum acesso registrado ainda.",
   requests: {
     title: "Pedidos observados",
-    intro: "Pedidos aos caminhos definidos em ANALYTICS_WATCH. Ficam guardados por 30 dias, com a rede de origem no lugar do IP completo.",
+    intro: "Pedidos aos caminhos definidos em ANALYTICS_WATCH. Ficam guardados por 180 dias, com a rede de origem no lugar do IP completo.",
     total: "Pedidos",
     sources: "Origens",
+    labels: "Categorias",
+    label: "Categoria",
+    unlabeled: "Sem categoria",
+    download: "Baixar o registro completo (180 dias):",
     paths: "Caminhos mais pedidos",
     path: "Caminho",
     origin: "Origem",
@@ -38,7 +42,7 @@ const pt = {
     when: "Quando",
     unknown: "Desconhecida",
     empty: "Nenhum pedido registrado no período.",
-    limits: "Por dia, são guardados os detalhes de até 30 pedidos por rede e 300 no total, e a contagem para perto de 1.000. Em dias de muito volume, os números reais são maiores.",
+    limits: "Por dia, são guardados os detalhes de até 300 pedidos por rede e 1.000 no total, e a contagem para perto de 2.000. Em dias de muito volume, os números reais são maiores.",
   },
 };
 
@@ -72,9 +76,13 @@ export const analyticsCopy: Record<Locale, typeof pt> = {
     empty: "No views recorded yet.",
     requests: {
       title: "Watched requests",
-      intro: "Requests for the paths set in ANALYTICS_WATCH. Kept for 30 days, with the source network instead of the full IP.",
+      intro: "Requests for the paths set in ANALYTICS_WATCH. Kept for 180 days, with the source network instead of the full IP.",
       total: "Requests",
       sources: "Sources",
+      labels: "Categories",
+      label: "Category",
+      unlabeled: "Uncategorized",
+      download: "Download the full log (180 days):",
       paths: "Most requested paths",
       path: "Path",
       origin: "Source",
@@ -82,7 +90,7 @@ export const analyticsCopy: Record<Locale, typeof pt> = {
       when: "When",
       unknown: "Unknown",
       empty: "No requests recorded in this period.",
-      limits: "Per day, details are kept for up to 30 requests per network and 300 overall, and counting stops at around 1,000. On high-volume days the real numbers are higher.",
+      limits: "Per day, details are kept for up to 300 requests per network and 1,000 overall, and counting stops at around 2,000. On high-volume days the real numbers are higher.",
     },
   },
 };

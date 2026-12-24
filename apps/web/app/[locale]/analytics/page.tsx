@@ -115,7 +115,7 @@ export default async function AnalyticsPage({
   };
   const [days, requests]: [DayViews[] | null, WatchReport | null] = await Promise.all([
     readViews(period).catch(failed),
-    readRequests(period).catch(failed),
+    readRequests(period, 50).catch(failed),
   ]);
 
   const header = (
