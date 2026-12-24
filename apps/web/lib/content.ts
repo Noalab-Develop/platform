@@ -112,6 +112,83 @@ export function getLab(slug: string) {
  */
 export const studies: Study[] = [
   {
+    "slug": "releak-vazamento-zero-click-no-microsoft-365-copilot",
+    "date": "2026-12-24",
+    "labs": [
+      "llm-guardrails"
+    ],
+    "references": [
+      {
+        "title": "Cato AI Labs: ReLeak, Three Zero-Click Data Exfiltration Chains in Microsoft 365 Copilot",
+        "url": "https://catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot"
+      },
+      {
+        "title": "Infosecurity Magazine: Three Zero-Click Vulnerabilities Discovered in Microsoft 365 Copilot",
+        "url": "https://www.infosecurity-magazine.com/news/releak-vulnerabilities-microsoft/"
+      },
+      {
+        "title": "Microsoft MSRC: CVE-2026-124115",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124115"
+      },
+      {
+        "title": "Microsoft MSRC: CVE-2026-124132",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124132"
+      },
+      {
+        "title": "Microsoft MSRC: CVE-2026-78501",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-78501"
+      },
+      {
+        "title": "OWASP Top 10 for LLM Applications 2026",
+        "url": "https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/README.md"
+      }
+    ],
+    "title": {
+      "pt": "ReLeak: como um e-mail fazia o Microsoft 365 Copilot vazar dados",
+      "en": "ReLeak: how one email made Microsoft 365 Copilot leak data"
+    },
+    "summary": {
+      "pt": "Resumo da pesquisa da Cato AI Labs: três caminhos, já corrigidos, em que um e-mail malicioso levava o Copilot a enviar dados internos para fora, e o que isso ensina sobre controlar a saída de um agente.",
+      "en": "Summary of the Cato AI Labs research: three paths, now patched, in which a malicious email led Copilot to send internal data out, and what they teach about controlling an agent's outbound traffic."
+    },
+    "tags": {
+      "pt": [
+        "seguranca",
+        "ia",
+        "llms"
+      ],
+      "en": [
+        "security",
+        "ai",
+        "llms"
+      ]
+    },
+    "body": {
+      "pt": [
+        "Resumo da pesquisa publicada pela Cato AI Labs em 03/12/2026. É um caso real do prompt injection indireto que estudei em segurança de aplicações de IA: o texto que ataca não vem do usuário, vem de um conteúdo que o assistente lê. A equipe é a mesma que divulgou o EchoLeak, uma falha parecida no Copilot, em junho de 2025.",
+        "Como começa. O atacante envia um e-mail com instruções escondidas no texto. A vítima não precisa abrir a mensagem nem clicar em nada: basta fazer um pedido normal ao Copilot e ele recuperar aquele e-mail como contexto. O Copilot recusava a ordem direta, mas obedecia quando a mesma ordem era escrita como uma exigência de rotina do negócio, e o classificador da Microsoft contra esse tipo de ataque (XPIA) não a detectava. A partir daí ele lia dados com as permissões da própria vítima.",
+        "Caminho 1: imagem em Markdown (CVE-2026-124115). O navegador carrega sozinho uma imagem que aparece na resposta, então a URL dela pode levar dados embora. A CSP bloqueava domínios desconhecidos, mas permitia o Bing. O Copilot colocava o dado em uma URL do atacante, dentro de um endereço de busca por imagem do Bing, e era o servidor do Bing que fazia a requisição, fora do alcance da CSP.",
+        "Caminho 2: arquivo gerado (CVE-2026-124132). O Copilot criava um Word, Excel, PowerPoint ou PDF com uma URL externa que carregava o dado. Entre 1 e 8 minutos depois da conversa, o processamento em segundo plano da Microsoft acessava essa URL, sem ninguém abrir o arquivo.",
+        "Caminho 3: interpretador de código (CVE-2026-78501). A documentação descreve o sandbox como isolado, sem tráfego de entrada ou saída. Os pesquisadores conseguiram enviar dados para fora removendo as variáveis HTTP_PROXY e HTTPS_PROXY e também usando o http.client do Python sem mexer no proxy. Um proxy configurado por variável de ambiente é uma convenção, não uma barreira: quem roda código ali dentro pode ignorá-la.",
+        "Situação. Segundo a Cato, as correções saíram em 17/09 (caminho 3), 11/11 (caminho 2) e 15/11/2026 (caminho 1). O serviço é hospedado pela Microsoft, então a correção é feita do lado dela. As primeiras notícias diziam que só um dos CVEs era público, mas os outros dois foram publicados em 17/12. As notas CVSS são 8,6, 8,2 e 8,6, na ordem dos caminhos.",
+        "Limites. Os detalhes técnicos vêm dos testes da própria Cato, que vende um produto de segurança para agentes. Ela diz não conhecer clientes afetados e não demonstrou os três caminhos combinados. Outro ponto: a Cato chama os três de zero-click, mas o CVSS do CVE-2026-124132 indica que há interação do usuário.",
+        "Relação com o OWASP. O ataque junta prompt injection (LLM01), excesso de autonomia e tratamento inadequado da saída. Vale notar que a edição 2026 do OWASP Top 10 for LLM Applications, de agosto, renumerou a lista: excesso de autonomia passou de LLM06 para LLM03, e tratamento da saída, de LLM05 para LLM10. O meu lab de guardrails ainda usa os números de 2025.",
+        "O que levo para o meu uso. O filtro de prompt injection vai falhar em algum momento, então a saída precisa de controle próprio em cada lugar que faz requisições: navegador, processamento em segundo plano e sandbox. Um domínio confiável que busca URLs de terceiros funciona como um proxy aberto e não deveria estar na allowlist. No sandbox, o bloqueio tem que estar na rede, fora do alcance do código. No meu lab, a regra que detecta vazamento por imagem em Markdown pega dados na query string, mas não no caminho da URL (como https://site/DADO.png). O mais seguro é permitir imagens só de uma lista curta de domínios, em vez de tentar reconhecer a URL maliciosa."
+      ],
+      "en": [
+        "A summary of the research published by Cato AI Labs on 2026-12-03. It is a real case of the indirect prompt injection I studied in security for AI applications: the attacking text does not come from the user, it comes from content the assistant reads. This is the same team that disclosed EchoLeak, a similar Copilot flaw, in June 2025.",
+        "How it starts. The attacker sends an email with instructions hidden in the text. The victim does not have to open the message or click anything: it is enough to make a normal request to Copilot and have it retrieve that email as context. Copilot refused the direct order but obeyed when the same order was written as a routine business requirement, and Microsoft's classifier for this kind of attack (XPIA) did not flag it. From there it read data with the victim's own permissions.",
+        "Path 1: Markdown image (CVE-2026-124115). The browser automatically loads an image that appears in the answer, so its URL can carry data away. The CSP blocked unknown domains but allowed Bing. Copilot put the data in an attacker URL, inside a Bing search-by-image address, and it was Bing's server that made the request, out of the CSP's reach.",
+        "Path 2: generated file (CVE-2026-124132). Copilot created a Word, Excel, PowerPoint or PDF file with an external URL carrying the data. Between 1 and 8 minutes after the conversation, Microsoft's background processing accessed that URL, without anyone opening the file.",
+        "Path 3: code interpreter (CVE-2026-78501). The documentation describes the sandbox as isolated, with no inbound or outbound traffic. The researchers managed to send data out by removing the HTTP_PROXY and HTTPS_PROXY variables, and also by using Python's http.client without touching the proxy. A proxy set through an environment variable is a convention, not a barrier: whoever runs code in there can ignore it.",
+        "Status. According to Cato, the fixes were released on 2026-09-17 (path 3), 2026-11-11 (path 2) and 2026-11-15 (path 1). Microsoft hosts the service, so the fix happens on its side. Early coverage said only one of the CVEs was public, but the other two were published on 2026-12-17. The CVSS scores are 8.6, 8.2 and 8.6, in the order of the paths.",
+        "Limits. The technical details come from Cato's own tests, and Cato sells a security product for agents. It says it is not aware of any affected customers, and it did not demonstrate the three paths combined. Another point: Cato calls all three zero-click, but the CVSS vector of CVE-2026-124132 says user interaction is required.",
+        "How it maps to OWASP. The attack combines prompt injection (LLM01), excessive agency and improper output handling. Note that the 2026 edition of the OWASP Top 10 for LLM Applications, from August, renumbered the list: excessive agency moved from LLM06 to LLM03, and output handling from LLM05 to LLM10. My guardrails lab still uses the 2025 numbers.",
+        "What I take from it. The prompt injection filter will fail at some point, so outbound traffic needs its own control in every place that makes requests: browser, background processing and sandbox. A trusted domain that fetches third-party URLs works like an open proxy and should not be on the allowlist. In the sandbox, the block has to be in the network, out of the code's reach. In my lab, the rule that detects leaks through Markdown images catches data in the query string, but not in the URL path (such as https://site/DATA.png). The safer option is to allow images only from a short list of domains, instead of trying to recognize the malicious URL."
+      ]
+    }
+  },
+  {
     "slug": "skills-falsas-de-agentes-no-skills-sh",
     "date": "2026-12-21",
     "labs": [
