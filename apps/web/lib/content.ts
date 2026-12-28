@@ -112,6 +112,76 @@ export function getLab(slug: string) {
  */
 export const studies: Study[] = [
   {
+    "slug": "segredos-em-ci-e-sandboxes-de-ia",
+    "date": "2026-12-28",
+    "references": [
+      {
+        "title": "The Hacker News: Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved",
+        "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html"
+      },
+      {
+        "title": "SecurityWeek: Mistral AI Discloses Security Breach Affecting Vibe Users",
+        "url": "https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/"
+      },
+      {
+        "title": "ScyllaDB: Scylla Cloud security incident",
+        "url": "https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident/"
+      },
+      {
+        "title": "NebuSec: ScyllaDB security incident",
+        "url": "https://nebusec.ai/research/scylladb-security-incident/"
+      },
+      {
+        "title": "SafeDep: Adoptium CI secrets",
+        "url": "https://safedep.io/blog/adoptium-ci-secrets"
+      },
+      {
+        "title": "The Hacker News: Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL",
+        "url": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html"
+      }
+    ],
+    "title": {
+      "pt": "Segredos em CI e sandboxes de IA: três incidentes de dezembro",
+      "en": "Secrets in CI and AI sandboxes: three incidents from December"
+    },
+    "summary": {
+      "pt": "O que os incidentes da ScyllaDB Cloud, do Eclipse Adoptium e da Mistral Vibe mostram sobre credenciais guardadas em ambientes de apoio, e o que revisar primeiro.",
+      "en": "What the ScyllaDB Cloud, Eclipse Adoptium and Mistral Vibe incidents show about credentials kept in supporting environments, and what to review first."
+    },
+    "tags": {
+      "pt": [
+        "seguranca",
+        "ci-cd",
+        "ia"
+      ],
+      "en": [
+        "security",
+        "ci-cd",
+        "ai"
+      ]
+    },
+    "body": {
+      "pt": [
+        "Resumo de três incidentes divulgados em dezembro de 2026. O mais recente é o da Mistral AI, noticiado pelo The Hacker News e pela SecurityWeek em 28/12. Os casos não têm ligação conhecida entre si, mas levantam a mesma pergunta: que credenciais estão guardadas nos ambientes de apoio, como o CI e os sandboxes de IA, e até onde elas chegam?",
+        "ScyllaDB Cloud: do monitor de builds à produção. Um serviço interno que mostrava o estado do Jenkins estava acessível pela internet e tinha uma falha de SSRF. O invasor fez o serviço enviar o token de administrador do Jenkins para um servidor dele e usou o console de scripts para decifrar as credenciais guardadas ali. Com elas, chegou ao plano de controle de produção. O ataque começou em 16/12, e a ScyllaDB notificou 11 clientes de vazamento de dados. Segundo a empresa, o banco de dados em si não teve relação com a falha.",
+        "A volta do invasor. Foi a parte que achei mais importante. A ScyllaDB fez a primeira contenção em 18/12, e no dia seguinte o invasor voltou com outras credenciais roubadas. Segundo o relatório da NebuSec, elas tinham sido removidas do Jenkins, mas continuavam válidas em quem as emitiu. Apagar um segredo do cofre não é o mesmo que revogá-lo.",
+        "Eclipse Adoptium: segredos em logs públicos. Em 24/12, duas contas de bots do projeto que distribui o Java Temurin, aparentemente comprometidas, rodaram workflows que imprimiram segredos do CI em logs públicos do GitHub Actions. O GitHub mascara os segredos procurando o texto exato, e eles foram convertidos em números antes de serem impressos, então a máscara não os reconheceu. Uma das chaves vazadas assinou um link de download adulterado do Temurin 17, revertido em cerca de quatro minutos.",
+        "Mistral Vibe: o sandbox também guarda segredos. A Mistral informou que alguém acessou um número limitado de sandboxes do Vibe, sua ferramenta de programação com IA, criados em 3 e 4 de novembro. Eles podiam conter código de repositórios do GitHub, arquivos enviados e o histórico das sessões. A empresa diz que conteve o acesso em poucas horas, mas que não consegue confirmar o que foi copiado, e orientou os clientes afetados a trocar as credenciais que pudessem estar ali. Os avisos começaram a sair em 24/12.",
+        "Limites da análise. A Mistral não disse como o invasor entrou, quando percebeu o acesso nem quantos clientes foram afetados, então esse caso mostra o que um sandbox pode expor, e não uma falha específica. No Adoptium, a SafeDep não encontrou alteração nos binários do Temurin até a verificação de 24/12. Algumas mensagens de commit falavam em um pentest autorizado, o que ela não confirmou. A ScyllaDB ainda promete um post-mortem.",
+        "O que levo para o meu uso. A lista é minha, a partir dos três casos. Trocar chaves fixas por credenciais temporárias, via OIDC, com o mínimo de permissão. Tirar da internet as ferramentas internas de build, exigir autenticação nelas e limitar o tráfego de saída. Não confiar só na máscara de logs, porque um segredo codificado passa por ela. Separar as credenciais de teste das de produção. Tratar o sandbox de IA como ambiente exposto, sem segredos de longa duração. E ter um inventário que permita revogar tudo no emissor, de uma vez, porque uma contenção parcial deixa a porta aberta."
+      ],
+      "en": [
+        "A summary of three incidents disclosed in December 2026. The most recent is Mistral AI's, reported by The Hacker News and SecurityWeek on 2026-12-28. The cases have no known link to each other, but they raise the same question: which credentials are kept in supporting environments, such as CI and AI sandboxes, and how far do they reach?",
+        "ScyllaDB Cloud: from the build monitor to production. An internal service that showed the state of Jenkins was reachable from the internet and had an SSRF flaw. The attacker made the service send its Jenkins administrator token to a server they controlled and used the script console to decrypt the credentials stored there. With those, they reached the production control plane. The attack began on 2026-12-16, and ScyllaDB notified 11 customers of a data breach. According to the company, the database software itself was not involved.",
+        "The attacker came back. This was the part I found most important. ScyllaDB carried out a first containment on 2026-12-18, and the next day the attacker returned with other stolen credentials. According to the NebuSec report, they had been removed from Jenkins but were still valid at their issuers. Deleting a secret from the store is not the same as revoking it.",
+        "Eclipse Adoptium: secrets in public logs. On 2026-12-24, two bot accounts of the project that distributes Java Temurin, apparently compromised, ran workflows that printed CI secrets to public GitHub Actions logs. GitHub masks secrets by looking for the exact text, and these were converted into numbers before being printed, so the mask did not recognize them. One of the leaked keys signed an altered Temurin 17 download link, reverted in about four minutes.",
+        "Mistral Vibe: the sandbox holds secrets too. Mistral said someone accessed a limited number of sandboxes of Vibe, its AI coding tool, created on November 3 and 4. They could contain code from GitHub repositories, uploaded files and session history. The company says it contained the access within a few hours but cannot confirm what was copied, and it advised affected customers to replace any credentials that might have been there. Notices started going out on 2026-12-24.",
+        "Limits of the analysis. Mistral did not say how the attacker got in, when it noticed the access or how many customers were affected, so this case shows what a sandbox can expose, not a specific flaw. At Adoptium, SafeDep found no change to the Temurin binaries as of its check on 2026-12-24. Some commit messages mentioned an authorized pentest, which it has not verified. ScyllaDB still promises a post-mortem.",
+        "What I take from it. The list is mine, drawn from the three cases. Replace fixed keys with temporary credentials, through OIDC, with the least privilege. Take internal build tools off the internet, require authentication on them and limit outbound traffic. Do not rely on log masking alone, because an encoded secret gets past it. Separate test credentials from production ones. Treat the AI sandbox as an exposed environment, with no long-lived secrets. And keep an inventory that makes it possible to revoke everything at the issuer, at once, because a partial containment leaves the door open."
+      ]
+    }
+  },
+  {
     "slug": "repositorios-no-hugging-face-para-testar-ataques-a-ia",
     "date": "2026-12-24",
     "labs": [
