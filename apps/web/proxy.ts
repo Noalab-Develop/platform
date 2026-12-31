@@ -39,6 +39,6 @@ export const config = {
   // A "/" e o que não é página, arquivo ou API do site.
   matcher: [
     "/",
-    "/((?!_next/|(?:pt|en)(?:[/.]|$)|api/(?:analytics|vulnerabilidades)/|icons/|weather/|(?:sw\\.js|offline\\.html|favicon\\.ico|robots\\.txt|sitemap\\.xml|llms\\.txt|manifest\\.webmanifest)$).+)",
+    "/((?!_next/|(?:pt|en)(?:[/.]|$)|api/(?:analytics|posts|vulnerabilidades)/|icons/|weather/|(?:sw\\.js|offline\\.html|favicon\\.ico|robots\\.txt|sitemap\\.xml|llms\\.txt|manifest\\.webmanifest)$).+)",
   ],
 };

@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PostInteractions } from "@/components/PostInteractions";
 import { Tags } from "@/components/Tags";
 import { formatDate, getLab, studies } from "@/lib/content";
-import { pageMetadata } from "@/lib/seo";
+import { postsCopy } from "@/lib/posts/copy";
+import { SITE_URL, htmlLang, pageMetadata } from "@/lib/seo";
 import { getDictionary, locales, type Locale } from "@/locales";
 
 type Params = Promise<{ locale: string; slug: string }>;
@@ -67,6 +69,14 @@ export default async function StudyPage({ params }: { params: Params }) {
           </ul>
         </aside>
       ) : null}
+      <PostInteractions
+        key={study.slug}
+        slug={study.slug}
+        url={`${SITE_URL}/${l}/estudos/${study.slug}`}
+        title={study.title[l]}
+        lang={htmlLang[l]}
+        copy={postsCopy[l].post}
+      />
     </article>
   );
 }

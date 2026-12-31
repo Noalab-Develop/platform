@@ -69,12 +69,16 @@ export async function readViews(days: number): Promise<DayViews[]> {
   });
 }
 
-/** Conta uma tentativa de login e devolve quantas houve na janela de 15 minutos. */
-export async function countLoginAttempt(client: string): Promise<number> {
-  const key = `login:${client}`;
+/** Soma um à chave e devolve o total na janela, que começa no primeiro uso e expira sozinha. */
+export async function countInWindow(key: string, seconds: number): Promise<number> {
   const [count] = await pipeline([
     ["INCR", key],
-    ["EXPIRE", key, LOGIN_WINDOW_SECONDS, "NX"],
+    ["EXPIRE", key, seconds, "NX"],
   ]);
   return Number(count);
+}
+
+/** Conta uma tentativa de login e devolve quantas houve na janela de 15 minutos. */
+export function countLoginAttempt(client: string): Promise<number> {
+  return countInWindow(`login:${client}`, LOGIN_WINDOW_SECONDS);
 }
