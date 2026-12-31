@@ -27,6 +27,7 @@ export const en: Dictionary = {
     count: { one: "project", many: "projects" },
     studiesEmpty: "Coming soon: notes on what I'm studying.",
     references: "References",
+    glossary: { more: "Learn more", moreInEnglish: "Learn more" },
     aboutShort:
       "I'm José Henrique, a software engineer with 13+ years of experience in distributed systems, applied AI and information security. NoaLab Consulting is my consultancy.",
     about: [

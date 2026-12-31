@@ -25,6 +25,7 @@ export const pt = {
     count: { one: "projeto", many: "projetos" },
     studiesEmpty: "Em breve: anotações sobre o que estou estudando.",
     references: "Referências",
+    glossary: { more: "Saiba mais", moreInEnglish: "Saiba mais (em inglês)" },
     aboutShort:
       "Sou José Henrique, engenheiro de software com mais de 13 anos de experiência em sistemas distribuídos, IA aplicada e segurança da informação. A NoaLab Consulting é a minha consultoria.",
     about: [
