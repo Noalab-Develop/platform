@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PostInteractions } from "@/components/PostInteractions";
+import { StudyText } from "@/components/StudyText";
 import { Tags } from "@/components/Tags";
 import { formatDate, getLab, studies } from "@/lib/content";
 import { postsCopy } from "@/lib/posts/copy";
@@ -38,7 +39,7 @@ export default async function StudyPage({ params }: { params: Params }) {
       <h1 className="mt-2 font-serif text-4xl font-semibold leading-tight text-[#0A2540]">{study.title[l]}</h1>
       <div className="mt-4"><Tags locale={l} tags={study.tags[l]} /></div>
       <div className="mt-8 space-y-5 text-[17px] leading-relaxed text-stone-800">
-        {study.body[l].map((para) => <p key={para}>{para}</p>)}
+        {study.body[l].map((para) => <StudyText key={para} locale={l} text={para} />)}
       </div>
       {study.references?.length ? (
         <section className="mt-10 border-t border-stone-200 pt-6">
