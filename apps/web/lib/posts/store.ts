@@ -6,7 +6,7 @@ import { studies } from "@/lib/content";
 
 /*
  * Curtidas e comentários dos estudos, no mesmo Redis do analytics. PT e EN dividem os mesmos números.
- *   likes:SLUG          conjunto com o código aleatório de cada navegador que curtiu
+ *   likes:SLUG          conjunto com o código aleatório de cada visitante que curtiu (visitor.ts)
  *   comments:post:SLUG  hash id -> comentário aprovado (JSON)
  *   comments:pending    hash id -> comentário à espera de aprovação (JSON)
  *   limit:TIPO:CÓDIGO   contador de uso por cliente, que expira em uma hora
@@ -36,6 +36,8 @@ export type PublicComment = Omit<Comment, "slug">;
 
 export interface Interactions {
   likes: number;
+  /** Se quem pediu já curtiu. */
+  liked: boolean;
   comments: PublicComment[];
 }
 
@@ -62,15 +64,20 @@ export async function withinLimit(kind: keyof typeof LIMITS, headers: Headers): 
   return (await countInWindow(`limit:${kind}:${client}`, LIMIT_WINDOW_SECONDS)) <= LIMITS[kind];
 }
 
-export async function readInteractions(slug: string): Promise<Interactions> {
-  const [likes, comments] = await pipeline([["SCARD", likesKey(slug)], ["HVALS", commentsKey(slug)]]);
+export async function readInteractions(slug: string, visitor: string | null): Promise<Interactions> {
+  const [likes, comments, liked] = await pipeline([
+    ["SCARD", likesKey(slug)],
+    ["HVALS", commentsKey(slug)],
+    ...(visitor ? [["SISMEMBER", likesKey(slug), visitor]] : []),
+  ]);
   return {
     likes: Number(likes),
+    liked: Number(liked ?? 0) === 1,
     comments: parse(comments).map(({ id, name, text, at, author }) => ({ id, name, text, at, author })),
   };
 }
 
-/** Marca ou desmarca a curtida de um navegador e devolve o total. Repetir o pedido não muda o resultado. */
+/** Marca ou desmarca a curtida de um visitante e devolve o total. Repetir o pedido não muda o resultado. */
 export async function setLike(slug: string, visitor: string, liked: boolean): Promise<number> {
   const [, likes] = await pipeline([[liked ? "SADD" : "SREM", likesKey(slug), visitor], ["SCARD", likesKey(slug)]]);
   return Number(likes);

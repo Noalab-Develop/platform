@@ -129,9 +129,11 @@ share menu) and comments. The Portuguese and English versions share the same lik
 - **Limits:** per client and per hour, 5 comments and 30 likes; at most 200 comments wait for approval at a time.
   Comments are shown as plain text, so links in them are not clickable.
 - **Privacy (LGPD):** a comment stores the name or nickname given, the text and the date. No email is asked and the IP is
-  not stored: the limits use a keyed hash of it that expires in one hour. A like stores a random code created in the
-  browser on the first like. Deleting a comment in the dashboard erases it.
-- New likes and approved comments can take up to 30 seconds to reach other visitors (edge cache).
+  not stored: the limits use a keyed hash of it that expires in one hour. Deleting a comment in the
+  dashboard erases it.
+- **One like per device:** the first like sets an `HttpOnly` cookie with a random code, and the total is the number of
+  distinct codes. Visitors who never like get no cookie. Without a login or fingerprinting, the same person counts again
+  in another browser, in a private window, after clearing cookies or on another domain of the site.
 
 ## Checks
 
