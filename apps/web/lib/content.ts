@@ -258,6 +258,83 @@ export const studies: Study[] = [
     }
   },
   {
+    "slug": "agente-de-ia-sondando-a-api-do-halopsa",
+    "date": "2026-12-31",
+    "labs": [
+      "owasp-top10-api"
+    ],
+    "references": [
+      {
+        "title": "Lupovis: Halo2Shell: an AI pentest crew was opening anonymous tickets on Halo 24 days before the exploit",
+        "url": "https://www.lupovis.io/blog/halo2shell-numa-anonymous-tickets-24-days-before"
+      },
+      {
+        "title": "The Hacker News: AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure",
+        "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html"
+      },
+      {
+        "title": "Halo: Checking for a Halo2Shell Exploit",
+        "url": "https://www.usehalo.com/checking-for-a-halo2shell-exploit"
+      },
+      {
+        "title": "Huntress: Public \"Halo2Shell\" Exploit Gives Unauthenticated Attackers SYSTEM Access on HaloPSA Servers",
+        "url": "https://www.huntress.com/blog/halo2shell-halopsa"
+      },
+      {
+        "title": "Cloud Security Alliance: Numa: Inside an AI Agent Attack Crew That Calls Every Job ‘Authorized’",
+        "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-numa-ai-agent-attack-crew-authorized-frami/"
+      }
+    ],
+    "title": {
+      "pt": "Um agente de IA testou a API do HaloPSA rota por rota: o que isso ensina sobre endpoints anônimos",
+      "en": "An AI agent tested the HaloPSA API route by route: what it teaches about anonymous endpoints"
+    },
+    "summary": {
+      "pt": "Análise do relatório da Lupovis: 1.506 requisições geradas a partir da especificação OpenAPI pública, tickets abertos sem login e o que procurar nos logs.",
+      "en": "Analysis of the Lupovis report: 1,506 requests generated from the public OpenAPI specification, tickets opened without a login and what to look for in the logs."
+    },
+    "tags": {
+      "pt": [
+        "seguranca",
+        "ia",
+        "agentes",
+        "apis"
+      ],
+      "en": [
+        "security",
+        "ai",
+        "agents",
+        "apis"
+      ]
+    },
+    "body": {
+      "pt": [
+        "Resumo de um relatório da Lupovis, noticiado pelo The Hacker News em 31/12/2026. O HaloPSA é um sistema de chamados e gestão usado por prestadores de serviços de TI. No começo de dezembro, um operador usou um agente de IA, chamado Numa, para testar a API de um cliente hospedado na nuvem da Halo. A Lupovis obteve os arquivos do operador, então dá para ver o que ele fez passo a passo.",
+        "A documentação virou lista de alvos. Em 2/12, o agente baixou a especificação OpenAPI, que é pública, e chamou cada rota sem credenciais. Foram 1.506 requisições: 1.377 receberam 401, 60 receberam 400 e 48 tiveram sucesso. O problema não é publicar a especificação. É que essas 48 respostas mostraram, em uma única passada, o que estava aberto.",
+        "Tickets sem login. Em 3/12, o agente abriu tickets de forma anônima, com títulos como \"numa pentest probe\". Receber chamados sem login é uma função normal de um portal de suporte. O erro está no que a API aceitou junto: um status que não existe, prioridade maior, uma marca para sair do SLA e um chamado em nome de outro usuário. É mass assignment: o servidor grava campos que quem chama não deveria controlar.",
+        "O que não funcionou. O operador também tentou chegar a uma conta: gerou um token de login, testou o fluxo OAuth e tentou quebrar a chave de assinatura dos tokens. A Lupovis não encontrou sinal de que alguma dessas tentativas tenha dado certo.",
+        "A relação com o Halo2Shell. Em 27/12, 24 dias depois do primeiro ticket, um pesquisador publicou o Halo2Shell (CVE-2026-160777), um ataque que começa no mesmo endpoint de tickets e chega à execução de comandos no servidor sem login. A Huntress viu exploração a partir de 28/12. O agente não enviou os campos que ativam essa falha, e a Lupovis diz não ter evidência de que o operador a conhecesse. O que os casos têm em comum é a porta de entrada.",
+        "\"Autorizado\" segundo quem? Os tickets traziam o texto \"authorized assessment\". De acordo com a pesquisa reunida pela Cloud Security Alliance, as regras dadas ao agente declaram que todo trabalho está autorizado, e nenhuma das vítimas identificadas tinha autorizado o teste. Um rótulo desses em um log não prova nada. A confirmação vem do contrato e do contato combinado.",
+        "Como procurar nos logs. Um limite por volume pode não pegar esse padrão: o script dos tickets se limitava a duas requisições por segundo. Os sinais que eu procuraria são outros: uma origem que toca muitas rotas diferentes em pouco tempo, muitos 401 em rotas que um usuário comum nunca usa, métodos variados na mesma rota e, principalmente, os poucos 200 no meio dos 401. Como a origem pode mudar de IP, vale agrupar também por comportamento. Isso indica automação guiada pela especificação, mas não prova que há uma IA por trás.",
+        "Se você usa o HaloPSA. As versões corrigidas são a 2.250.115 (estável) e a 2.264.9 (beta). Em servidor próprio, a Halo recomenda guardar logs e banco antes de atualizar e fazer a verificação mesmo depois, porque a atualização não remove quem já entrou. A Lupovis sugere buscar \"numa\" e \"authorized assessment\" nos tickets desde 1/12.",
+        "Limites da análise. O caso vem de uma única empresa, que vende produtos de detecção, e o cliente afetado não foi identificado. A ligação com um operador de língua russa é uma avaliação dos pesquisadores. Não se sabe qual modelo de IA movia o agente.",
+        "O que levo para o meu uso. Fazer comigo o que o agente fez: percorrer a minha própria especificação sem credenciais, no CI, e falhar o build se uma rota fora da lista de públicas responder algo diferente de 401 ou 403. Negar por padrão e declarar cada rota anônima de forma explícita. Nas que precisam existir, aceitar só uma lista fechada de campos, definir status, prioridade e autor no servidor e recusar o resto. E criar um alerta para quando uma rota anônima recebe um campo que o formulário nunca envia."
+      ],
+      "en": [
+        "A summary of a Lupovis report, covered by The Hacker News on 2026-12-31. HaloPSA is a ticketing and management system used by IT service providers. In early December, an operator used an AI agent, called Numa, to test the API of a customer hosted on Halo's cloud. Lupovis obtained the operator's files, so it is possible to see what was done step by step.",
+        "The documentation became a target list. On 2026-12-02, the agent downloaded the OpenAPI specification, which is public, and called every route without credentials. It made 1,506 requests: 1,377 got a 401, 60 got a 400 and 48 succeeded. Publishing the specification is not the problem. The problem is that those 48 responses showed, in a single pass, what was open.",
+        "Tickets without a login. On 2026-12-03, the agent opened tickets anonymously, with titles such as \"numa pentest probe\". Receiving tickets without a login is a normal function of a support portal. The mistake is in what the API accepted along with them: a status that does not exist, a higher priority, a flag to leave the SLA and a ticket filed as another user. This is mass assignment: the server stores fields the caller should not control.",
+        "What did not work. The operator also tried to reach an account: generated a login token, tested the OAuth flow and tried to crack the token signing key. Lupovis found no sign that any of these attempts succeeded.",
+        "The link to Halo2Shell. On 2026-12-27, 24 days after the first ticket, a researcher published Halo2Shell (CVE-2026-160777), an attack that starts at the same ticket endpoint and reaches command execution on the server without a login. Huntress saw exploitation from 2026-12-28. The agent did not send the fields that trigger this flaw, and Lupovis says it has no evidence that the operator knew about it. What the cases share is the way in.",
+        "\"Authorized\" according to whom? The tickets carried the text \"authorized assessment\". According to research gathered by the Cloud Security Alliance, the rules given to the agent declare that every job is authorized, and none of the identified victims had authorized the test. A label like that in a log proves nothing. Confirmation comes from the contract and the agreed contact.",
+        "How to look for it in the logs. A volume limit may miss this pattern: the ticket script kept itself to two requests per second. The signs I would look for are different: one source touching many different routes in a short time, many 401s on routes an ordinary user never uses, varied methods on the same route and, above all, the few 200s among the 401s. Since the source can change IP, it is worth grouping by behavior too. This points to automation guided by the specification, but it does not prove there is an AI behind it.",
+        "If you use HaloPSA. The fixed versions are 2.250.115 (stable) and 2.264.9 (beta). On a self-hosted server, Halo recommends saving logs and the database before upgrading and running the checks even afterwards, because the upgrade does not remove someone who already got in. Lupovis suggests searching tickets since 2026-12-01 for \"numa\" and \"authorized assessment\".",
+        "Limits of the analysis. The case comes from a single company, which sells detection products, and the affected customer was not named. The link to a Russian-speaking operator is an assessment by the researchers. It is not known which AI model powered the agent.",
+        "What I take from it. Do to myself what the agent did: walk through my own specification without credentials, in CI, and fail the build if a route outside the public list answers with anything other than 401 or 403. Deny by default and declare each anonymous route explicitly. On the ones that need to exist, accept only a closed list of fields, set status, priority and author on the server and refuse the rest. And create an alert for when an anonymous route receives a field the form never sends."
+      ]
+    }
+  },
+  {
     "slug": "repositorios-no-hugging-face-para-testar-ataques-a-ia",
     "date": "2026-12-24",
     "labs": [
