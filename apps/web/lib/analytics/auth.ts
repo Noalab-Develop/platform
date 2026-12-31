@@ -22,6 +22,13 @@ export function passwordMatches(given: string): boolean {
   return expected !== null && timingSafeEqual(sign(expected, given), sign(expected, expected));
 }
 
+/** Código que representa um cliente nos limites de uso, sem revelar o IP a quem não tem a senha. */
+export function clientCode(address: string): string {
+  const secret = password();
+  if (!secret) throw new Error("Analytics: ANALYTICS_PASSWORD não configurada");
+  return sign(secret, `client:${address}`).toString("hex").slice(0, 32);
+}
+
 /** Valor do cookie: "validade.assinatura". */
 export function createSession(): string {
   const secret = password();

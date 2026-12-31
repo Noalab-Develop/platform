@@ -7,8 +7,10 @@ import { analyticsCopy } from "@/lib/analytics/copy";
 import { pageLabel, splitPath } from "@/lib/analytics/pages";
 import { readRequests, type WatchReport } from "@/lib/analytics/requests";
 import { readViews, storeConfigured, type DayViews } from "@/lib/analytics/store";
+import { readModeration, type Moderation } from "@/lib/posts/store";
 import { locales, type Locale } from "@/locales";
 import { signIn, signOut } from "./actions";
+import { Comments } from "./Comments";
 import { Requests } from "./Requests";
 
 export const dynamic = "force-dynamic";
@@ -113,9 +115,10 @@ export default async function AnalyticsPage({
     console.error(e);
     return null;
   };
-  const [days, requests]: [DayViews[] | null, WatchReport | null] = await Promise.all([
+  const [days, requests, moderation]: [DayViews[] | null, WatchReport | null, Moderation | null] = await Promise.all([
     readViews(period).catch(failed),
     readRequests(period, 50).catch(failed),
+    readModeration().catch(failed),
   ]);
 
   const header = (
@@ -179,6 +182,8 @@ export default async function AnalyticsPage({
           ))}
         </nav>
       </div>
+
+      <Comments moderation={moderation} locale={l} />
 
       <dl className="grid gap-4 sm:grid-cols-3">
         {stats.map((s) => (

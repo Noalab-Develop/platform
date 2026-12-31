@@ -21,6 +21,8 @@ The repo holds the web app and the infrastructure that deploys it.
   and mitigation steps built from each CVE's own data, as a page and an RSS feed, refreshed every hour.
 - **Own analytics:** views per page and per day in a password-protected dashboard, with no third-party
   script, no cookies for visitors and no personal data stored.
+- **Likes, comments and sharing:** on every study note, with no account, no third-party widget and
+  comments published only after approval.
 - **Readable by search engines, ATS and AI tools:** schema.org `Person` JSON-LD, hreflang, Open Graph,
   `sitemap.xml`, `robots.txt` and a plain-text `/llms.txt` profile.
 - **Infrastructure as code:** Vercel projects for `dev` and `prod` managed with Terraform.
@@ -42,6 +44,7 @@ apps/web/
   app/api/vulnerabilidades/refresh/  # trigger for the vulnerability feed
   app/api/analytics/view/            # records a page view
   app/api/analytics/requests/        # exports the watched requests (needs the dashboard session)
+  app/api/posts/[slug]/              # likes and comments of a study note
   app/sitemap.ts     # sitemap with pt/en alternates
   app/robots.ts
   app/llms.txt/      # plain-text profile for LLMs
@@ -113,6 +116,22 @@ Configuration, in Vercel (Production), followed by a new deploy:
 | `ANALYTICS_WATCH` (optional) | extra paths to record, one rule per line: a regular expression, or `label => expression`. The dashboard shows and exports these requests (CSV and JSON). They are deleted after 180 days |
 
 Without them the site works normally and nothing is recorded.
+
+## Likes, comments and sharing
+
+Each study note ends with a like button, share links (LinkedIn, WhatsApp, X, copy link and the device's own
+share menu) and comments. The Portuguese and English versions share the same likes and comments.
+
+- **Configuration:** none besides the analytics one. It uses the same Redis and `ANALYTICS_PASSWORD`. Without them, or in
+  preview deployments, only the share links are shown.
+- **Moderation:** a comment waits in `/pt/analytics` (Comments section) until it is approved or deleted. Comments
+  sent while signed in to the dashboard are published right away with an "author" badge.
+- **Limits:** per client and per hour, 5 comments and 30 likes; at most 200 comments wait for approval at a time.
+  Comments are shown as plain text, so links in them are not clickable.
+- **Privacy (LGPD):** a comment stores the name or nickname given, the text and the date. No email is asked and the IP is
+  not stored: the limits use a keyed hash of it that expires in one hour. A like stores a random code created in the
+  browser on the first like. Deleting a comment in the dashboard erases it.
+- New likes and approved comments can take up to 30 seconds to reach other visitors (edge cache).
 
 ## Checks
 
