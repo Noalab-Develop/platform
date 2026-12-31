@@ -10,41 +10,6 @@ const BUTTON =
   "inline-flex h-9 items-center gap-2 rounded border border-stone-300 bg-white px-3 text-sm text-stone-700 hover:border-[#1e4fa3] hover:text-[#1e4fa3] disabled:opacity-60";
 const FIELD = "mt-1 block w-full rounded border border-stone-300 bg-white px-3 py-2 text-base text-stone-800";
 
-// O que este navegador curtiu fica só nele. O código aleatório é criado na primeira curtida e evita contar duas vezes.
-const LIKES_KEY = "noalab_likes";
-const LIKES_EVENT = "noalab:likes";
-
-interface MyLikes {
-  visitor: string;
-  slugs: string[];
-}
-
-function readRaw(): string | null {
-  try {
-    return localStorage.getItem(LIKES_KEY);
-  } catch {
-    return null; // Armazenamento bloqueado pelo navegador.
-  }
-}
-
-function parseLikes(raw: string | null): MyLikes | null {
-  try {
-    const value = JSON.parse(raw ?? "null") as MyLikes | null;
-    return value && typeof value.visitor === "string" && Array.isArray(value.slugs) ? value : null;
-  } catch {
-    return null;
-  }
-}
-
-function subscribe(onChange: () => void) {
-  window.addEventListener("storage", onChange);
-  window.addEventListener(LIKES_EVENT, onChange);
-  return () => {
-    window.removeEventListener("storage", onChange);
-    window.removeEventListener(LIKES_EVENT, onChange);
-  };
-}
-
 async function post<T>(path: string, body: object): Promise<T | { error: string }> {
   try {
     const res = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -54,41 +19,29 @@ async function post<T>(path: string, body: object): Promise<T | { error: string 
   }
 }
 
-function LikeButton({ slug, count, copy }: { slug: string; count: number | undefined; copy: PostCopy }) {
-  const mine = parseLikes(useSyncExternalStore(subscribe, readRaw, () => null));
-  const liked = mine?.slugs.includes(slug) ?? false;
-  const [updated, setUpdated] = useState<number>();
+type Likes = Pick<Interactions, "likes" | "liked">;
+
+function LikeButton({ slug, initial, copy }: { slug: string; initial: Likes | undefined; copy: PostCopy }) {
+  const [updated, setUpdated] = useState<Likes>();
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
-  // O total pode vir do cache de antes da curtida: quem curtiu nunca vê zero.
-  const total = Math.max(updated ?? count ?? 0, liked ? 1 : 0);
+  const { likes, liked } = updated ?? initial ?? { likes: 0, liked: false };
 
   async function toggle() {
     setBusy(true);
     setFailed(false);
-    const visitor = mine?.visitor ?? crypto.randomUUID();
-    const result = await post<{ likes: number }>(`/api/posts/${slug}/like`, { visitor, liked: !liked });
-    if ("error" in result) {
-      setFailed(true);
-    } else {
-      const others = mine?.slugs.filter((s) => s !== slug) ?? [];
-      try {
-        localStorage.setItem(LIKES_KEY, JSON.stringify({ visitor, slugs: liked ? others : [...others, slug] }));
-      } catch {
-        // Sem armazenamento a curtida vale, mas o botão não lembra dela.
-      }
-      window.dispatchEvent(new Event(LIKES_EVENT));
-      setUpdated(result.likes);
-    }
+    const result = await post<Likes>(`/api/posts/${slug}/like`, { liked: !liked });
+    if ("error" in result) setFailed(true);
+    else setUpdated(result);
     setBusy(false);
   }
 
   return (
     <>
-      <button type="button" onClick={toggle} disabled={busy || count === undefined} aria-pressed={liked} className={BUTTON}>
+      <button type="button" onClick={toggle} disabled={busy || !initial} aria-pressed={liked} className={BUTTON}>
         {liked ? <FaHeart aria-hidden="true" className="text-[#9a3412]" /> : <FaRegHeart aria-hidden="true" />}
         {liked ? copy.liked : copy.like}
-        <span className="font-mono text-xs tabular-nums">{total}</span>
+        <span className="font-mono text-xs tabular-nums">{likes}</span>
       </button>
       {failed && <p role="alert" className="order-last w-full text-sm text-[#9a3412]">{copy.likeFailed}</p>}
     </>
@@ -201,8 +154,7 @@ export function PostInteractions({ slug, url, title, lang, copy }: Props) {
 
   useEffect(() => {
     let current = true;
-    // Depois de publicar, o parâmetro novo evita ler a versão antiga do cache.
-    fetch(`/api/posts/${slug}${version ? `?v=${Date.now()}` : ""}`)
+    fetch(`/api/posts/${slug}`)
       .then((res) => (res.ok ? (res.json() as Promise<Interactions>) : null))
       .catch(() => null)
       .then((value) => {
@@ -218,7 +170,7 @@ export function PostInteractions({ slug, url, title, lang, copy }: Props) {
   return (
     <div className="mt-10 border-t border-stone-200 pt-6">
       <div className="flex flex-wrap items-center gap-2">
-        {data !== null && <LikeButton slug={slug} count={data?.likes} copy={copy} />}
+        {data !== null && <LikeButton slug={slug} initial={data ?? undefined} copy={copy} />}
         <Share url={url} title={title} copy={copy} />
       </div>
       {data && (
