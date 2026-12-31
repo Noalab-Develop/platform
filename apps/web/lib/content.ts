@@ -112,6 +112,82 @@ export function getLab(slug: string) {
  */
 export const studies: Study[] = [
   {
+    "slug": "nist-p-256-e-ed25519-inventario-e-migracao",
+    "date": "2026-12-31",
+    "references": [
+      {
+        "title": "NIST CSRC: Transition Timelines",
+        "url": "https://csrc.nist.gov/projects/crypto-transitions/timelines"
+      },
+      {
+        "title": "NSA: USG Follow-Up Joint Statement on Post-Quantum Cryptography",
+        "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/"
+      },
+      {
+        "title": "The Hacker News: NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries",
+        "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html"
+      },
+      {
+        "title": "PostQuantum.com: NIST Deprecates P-256 and Ed25519 With a 2027 Cutoff",
+        "url": "https://postquantum.com/security-pqc/nist-deprecates-p256-ed25519/"
+      },
+      {
+        "title": "OpenSSH: Release Notes",
+        "url": "https://www.openssh.org/releasenotes.html"
+      },
+      {
+        "title": "RFC 9964: ML-DSA for JOSE and COSE",
+        "url": "https://datatracker.ietf.org/doc/rfc9964/"
+      }
+    ],
+    "title": {
+      "pt": "P-256 e Ed25519 até 2027: como inventariar TLS, SSH e JWT",
+      "en": "P-256 and Ed25519 until 2027: how to inventory TLS, SSH and JWT"
+    },
+    "summary": {
+      "pt": "O NIST antecipou para o fim de 2027 o limite para novas assinaturas e trocas de chaves com curvas menores que 384 bits. O que a mudança diz, a quem se aplica e como planejar a migração.",
+      "en": "NIST moved up to the end of 2027 the limit for new signatures and key exchanges with curves smaller than 384 bits. What the change says, who it applies to and how to plan the migration."
+    },
+    "tags": {
+      "pt": [
+        "seguranca",
+        "criptografia",
+        "sistemas-distribuidos"
+      ],
+      "en": [
+        "security",
+        "cryptography",
+        "distributed-systems"
+      ]
+    },
+    "body": {
+      "pt": [
+        "Resumo da mudança que o NIST publicou em 30/12/2026, noticiada pelo The Hacker News em 31/12. P-256 e Ed25519 estão em quase todo sistema que conheço: no certificado do site, na chave de SSH, no token de login. Por isso me interessou menos a notícia e mais a pergunta prática: onde eu uso essas curvas e em que ordem devo trocar?",
+        "O que mudou. As curvas elípticas com menos de 384 bits, como P-256 e Ed25519, passaram a \"deprecated\": ainda podem ser usadas, com algum risco. Depois de 31/12/2027 ficam \"disallowed\" para novas assinaturas e novas trocas de chaves. O plano anterior previa 2035. Verificar assinaturas antigas continua permitido, como uso legado.",
+        "O calendário completo. RSA a partir de 2048 bits, P-384 e P-521 seguem aceitos até o fim de 2028, ficam \"deprecated\" em 2029 e deixam de valer para novas assinaturas e chaves em 2033. Ou seja, trocar P-256 por P-384 ganha tempo, mas não é o destino. O destino é ML-KEM para troca de chaves e ML-DSA ou SLH-DSA para assinaturas.",
+        "Por que agora. O comunicado conjunto de NSA, CISA, NIST e outros dois órgãos do governo americano diz que descobertas matemáticas de laboratórios de IA dos EUA trazem risco para parte da criptografia de chave pública. Ele não diz quais laboratórios nem o que descobriram, e não relata ataque a um sistema em produção. Os casos que pedem ação imediata são outros: DSA, grupos antigos de Diffie-Hellman (como os grupos 22, 23 e 24 do IKE) e criptografia baseada em pairing.",
+        "A quem se aplica. As datas definem o que o NIST aprova e obrigam os sistemas federais dos EUA. Para as outras empresas não são um prazo legal geral, mas costumam virar referência em auditorias, contratos e produtos. Nada para de funcionar sozinho em 1º de janeiro de 2028.",
+        "Inventário de TLS. Há duas coisas separadas para anotar em cada endpoint: o grupo da troca de chaves e a chave de cada certificado da cadeia. O comando \"openssl s_client -connect host:443 -showcerts\" ajuda nas duas. Vale incluir o que fica atrás do balanceador: mTLS entre serviços, bancos, filas e a CA interna, que costuma ser a parte mais esquecida.",
+        "Inventário de SSH. O comando \"ssh-keygen -lf\" mostra o tipo de cada chave, inclusive em um arquivo authorized_keys. É preciso olhar chaves de usuários, de servidores, de deploy e de assinatura de commits. O OpenSSH 10.6 já aceita chaves híbridas ssh-mldsa44-ed25519 e registra no servidor os clientes que usam uma troca de chaves sem proteção pós-quântica. Esse log já é um inventário. No 10.7, de 28/12, o ssh-keygen deixou de gerar Ed25519 por padrão e passou a gerar P-384.",
+        "Inventário de JWT. O campo \"alg\" do cabeçalho responde quase tudo: ES256 usa P-256, e EdDSA normalmente indica Ed25519. É preciso conferir quem emite, o que está publicado no JWKS e quem valida, inclusive provedores de login de terceiros. A RFC 9964, de maio de 2026, define o ML-DSA para JWT, mas uma assinatura ML-DSA-65 tem 3.309 bytes, contra 64 do ES256. Isso pode estourar limites de cabeçalho HTTP e de cookie, então precisa de teste antes.",
+        "Limites da análise. Não consegui abrir a página do anúncio do NIST e usei a tabela oficial de prazos, atualizada em 30/12. Segundo o PostQuantum.com, que vende serviços de migração, os documentos formais (SP 800-131A e IR 8547) ainda mostram as datas antigas. O mesmo site aponta que o X25519 não aparece na tabela e sugere tratá-lo como o P-256. A combinação de uma curva com ML-KEM continua permitida.",
+        "O que levo para o meu uso. A ordem é minha. Primeiro, eliminar DSA e os grupos antigos de Diffie-Hellman. Depois, a troca de chaves híbrida no TLS e no SSH, porque o tráfego gravado hoje pode ser decifrado no futuro. Em seguida, as chaves que vivem muito e sustentam a confiança: CA interna, assinatura de código e de tokens. Por último, os certificados curtos, que se renovam sozinhos. E deixar o algoritmo como configuração, com duas chaves aceitas ao mesmo tempo durante a troca, porque o P-384 também tem data para sair."
+      ],
+      "en": [
+        "A summary of the change NIST published on 2026-12-30, reported by The Hacker News on 2026-12-31. P-256 and Ed25519 are in almost every system I know: in the site certificate, the SSH key, the login token. So I was less interested in the news than in the practical question: where do I use these curves, and in what order should I replace them?",
+        "What changed. Elliptic curves under 384 bits, such as P-256 and Ed25519, are now \"deprecated\": they may still be used, with some risk. After 2027-12-31 they become \"disallowed\" for new signatures and new key exchanges. The previous plan said 2035. Verifying old signatures is still allowed, as legacy use.",
+        "The full schedule. RSA from 2048 bits, P-384 and P-521 remain acceptable until the end of 2028, become deprecated in 2029 and are no longer allowed for new signatures and keys in 2033. In other words, moving from P-256 to P-384 buys time, but it is not the destination. The destination is ML-KEM for key exchange and ML-DSA or SLH-DSA for signatures.",
+        "Why now. The joint statement from NSA, CISA, NIST and two other US government bodies says that mathematical discoveries by US AI labs pose a risk to some public-key cryptography. It does not say which labs or what they found, and it reports no attack on a production system. The cases that call for immediate action are different ones: DSA, old Diffie-Hellman groups (such as IKE groups 22, 23 and 24) and pairing-based cryptography.",
+        "Who it applies to. The dates define what NIST approves and are mandatory for US federal systems. For other companies they are not a general legal deadline, but they tend to become a reference in audits, contracts and products. Nothing stops working by itself on January 1, 2028.",
+        "TLS inventory. There are two separate things to record for each endpoint: the key exchange group and the key of every certificate in the chain. The command \"openssl s_client -connect host:443 -showcerts\" helps with both. It is worth including what sits behind the load balancer: mTLS between services, databases, queues and the internal CA, which is often the most forgotten part.",
+        "SSH inventory. The command \"ssh-keygen -lf\" shows the type of each key, including in an authorized_keys file. User, server, deploy and commit-signing keys all need checking. OpenSSH 10.6 already accepts hybrid ssh-mldsa44-ed25519 keys and logs, on the server, clients that use a key exchange without post-quantum protection. That log is already an inventory. In 10.7, from 2026-12-28, ssh-keygen stopped generating Ed25519 by default and now generates P-384.",
+        "JWT inventory. The \"alg\" field in the header answers almost everything: ES256 uses P-256, and EdDSA usually means Ed25519. It is necessary to check who issues the tokens, what is published in the JWKS and who validates them, including third-party login providers. RFC 9964, from May 2026, defines ML-DSA for JWT, but an ML-DSA-65 signature is 3,309 bytes, against 64 for ES256. That can exceed HTTP header and cookie limits, so it needs testing first.",
+        "Limits of the analysis. I could not open the NIST announcement page and used the official timeline table, updated on 2026-12-30. According to PostQuantum.com, which sells migration services, the formal documents (SP 800-131A and IR 8547) still show the old dates. The same site points out that X25519 is not in the table and suggests treating it like P-256. Combining a curve with ML-KEM is still allowed.",
+        "What I take from it. The order is mine. First, eliminate DSA and the old Diffie-Hellman groups. Then, hybrid key exchange in TLS and SSH, because traffic recorded today may be decrypted in the future. Next, the long-lived keys that hold up trust: internal CA, code signing and token signing. Last, short-lived certificates, which renew themselves. And keep the algorithm as configuration, with two keys accepted at once during the change, because P-384 also has an end date."
+      ]
+    }
+  },
+  {
     "slug": "segredos-em-ci-e-sandboxes-de-ia",
     "date": "2026-12-28",
     "references": [

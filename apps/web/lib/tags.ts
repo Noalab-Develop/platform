@@ -8,6 +8,7 @@ const ptToEn: Record<string, string> = {
   agentes: "agents",
   automacao: "automation",
   "automacao-industrial": "industrial-automation",
+  criptografia: "cryptography",
   "extracao-de-dados": "data-extraction",
   ferramentas: "tools",
   ia: "ai",
