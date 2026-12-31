@@ -398,6 +398,74 @@ export const studies: Study[] = [
     }
   },
   {
+    "slug": "tls-pos-quantico-no-android",
+    "date": "2026-12-31",
+    "references": [
+      {
+        "title": "Android Developers Blog: Securing Android's network connections for the quantum era",
+        "url": "https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era"
+      },
+      {
+        "title": "The Hacker News: Google Rolls Out Post-Quantum TLS Protection for Supported Android 12 and Newer Devices",
+        "url": "https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html"
+      },
+      {
+        "title": "RFC 10024: Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3",
+        "url": "https://www.rfc-editor.org/rfc/rfc10024.html"
+      },
+      {
+        "title": "NGINX: Post-Quantum Cryptography (PQC) support in NGINX",
+        "url": "https://blog.nginx.org/blog/pqc-nginx"
+      }
+    ],
+    "title": {
+      "pt": "TLS pós-quântico no Android 12+: o que muda no servidor",
+      "en": "Post-quantum TLS on Android 12+: what changes on the server"
+    },
+    "summary": {
+      "pt": "O Android vai preferir a troca de chaves híbrida X25519MLKEM768. Como ela responde ao \"capturar agora, decifrar depois\" e o que conferir em servidores, balanceadores e apps.",
+      "en": "Android will prefer the hybrid X25519MLKEM768 key exchange. How it answers \"store now, decrypt later\" and what to check in servers, load balancers and apps."
+    },
+    "tags": {
+      "pt": [
+        "seguranca",
+        "criptografia",
+        "android"
+      ],
+      "en": [
+        "security",
+        "cryptography",
+        "android"
+      ]
+    },
+    "body": {
+      "pt": [
+        "Resumo do anúncio do Google de 29/12/2026, noticiado pelo The Hacker News em 31/12. O Android 12 e versões mais novas vão preferir uma troca de chaves pós-quântica no TLS 1.3, com distribuição até o fim de janeiro de 2027. O celular recebe a mudança sozinho, mas ela só protege a conexão se o servidor também souber negociar.",
+        "Capturar agora, decifrar depois. Alguém pode gravar hoje o tráfego cifrado e guardar até ter um computador quântico capaz de abri-lo. Para um dado que perde valor em uma semana, isso importa pouco. Para prontuários, contratos ou documentos de identidade, a proteção precisa durar anos, e o que já foi gravado não pode ser protegido depois.",
+        "Como funciona. O X25519MLKEM768 faz duas trocas de chaves na mesma conexão: a clássica, com X25519, e a pós-quântica, com ML-KEM-768. Os dois segredos entram juntos no cálculo da chave da sessão. A ideia é que a conexão continue protegida enquanto pelo menos um dos dois resistir. Se o servidor não aceitar o híbrido, a nova ordem do Android tenta P-384, depois X25519 e depois P-256.",
+        "O que muda para cada app. WebView, Cronet, HttpEngine e Chrome já tinham ML-KEM desde 2024 e 2025. A novidade é o Conscrypt, a biblioteca usada por HttpsURLConnection e pelo OkHttp na configuração padrão, atualizada em janeiro pelo Google Play. Apps que levam a própria biblioteca de TLS, como BoringSSL ou OpenSSL, não recebem nada disso automaticamente.",
+        "O que muda no servidor. O híbrido exige TLS 1.3. No NGINX compilado com OpenSSL 3.5 ou mais novo, ele já vem na lista padrão. O detalhe que mais me chamou a atenção é que uma linha antiga de ssl_ecdh_curve, copiada de um guia de hardening, substitui essa lista e desliga o híbrido sem nenhum erro. Se o TLS termina em uma CDN ou em um balanceador, é ali que a configuração vale, e o trecho até a aplicação precisa ser visto à parte.",
+        "O primeiro pacote cresce. A parte do cliente passa de 32 bytes, no X25519, para 1.216, e a do servidor vai para 1.120. Com isso, a primeira mensagem do TLS, o ClientHello, pode não caber mais em um pacote. O Google pede para testar se servidores, firewalls e proteções contra bots e DDoS aceitam a mensagem dividida. Um equipamento antigo que espera tudo em um pacote pode derrubar a conexão, e o sintoma seria um timeout só em parte dos celulares.",
+        "Certificados são outro assunto. A troca híbrida protege o sigilo, não a identidade do servidor, que continua com assinaturas clássicas. Em paralelo, o Android vai deixar de confiar em CAs públicas, raiz ou intermediárias, com chave ECDSA P-256, pouco depois de o Chrome fazer o mesmo em março de 2027. O certificado do próprio site em P-256 continua aceito. Quem fixa certificados no app (pinning) deve revisar os pins antes disso.",
+        "Como testar. Com OpenSSL 3.5 no cliente, o comando \"openssl s_client -groups X25519MLKEM768 -tls1_3 -connect host:443\" mostra o grupo negociado. O Google também oferece um beta público dos serviços do sistema para testar em um aparelho real em janeiro.",
+        "Limites da análise. Não testei em um aparelho nem medi o impacto na latência. O anúncio não traz números de compatibilidade nem de desempenho, e as datas são planos do Google, que podem mudar.",
+        "O que levo para o meu uso. Verificar cada ponto onde o TLS termina, e não só o site principal. Procurar listas fixas de curvas na configuração e removê-las quando o padrão da biblioteca for melhor. Registrar no log o grupo negociado, para saber quanto do tráfego já está protegido. Testar o ClientHello grande passando pelo WAF e pelo firewall antes de janeiro acabar. E começar pelos serviços cujos dados precisam continuar em sigilo por muitos anos."
+      ],
+      "en": [
+        "A summary of Google's announcement from 2026-12-29, covered by The Hacker News on 2026-12-31. Android 12 and newer versions will prefer a post-quantum key exchange in TLS 1.3, with the rollout running through January 2027. The phone gets the change by itself, but it only protects the connection if the server can negotiate it too.",
+        "Store now, decrypt later. Someone can record encrypted traffic today and keep it until there is a quantum computer able to open it. For data that loses its value in a week, this matters little. For medical records, contracts or identity documents, the protection has to last for years, and what has already been recorded cannot be protected afterwards.",
+        "How it works. X25519MLKEM768 performs two key exchanges in the same connection: the classical one, with X25519, and the post-quantum one, with ML-KEM-768. Both secrets go into the calculation of the session key. The idea is that the connection stays protected as long as at least one of the two holds. If the server does not accept the hybrid, Android's new order tries P-384, then X25519, then P-256.",
+        "What changes for each app. WebView, Cronet, HttpEngine and Chrome have had ML-KEM since 2024 and 2025. What is new is Conscrypt, the library used by HttpsURLConnection and by OkHttp in its default configuration, updated in January through Google Play. Apps that ship their own TLS library, such as BoringSSL or OpenSSL, get none of this automatically.",
+        "What changes on the server. The hybrid requires TLS 1.3. In NGINX built with OpenSSL 3.5 or newer, it is already in the default list. The detail that caught my attention most is that an old ssl_ecdh_curve line, copied from a hardening guide, replaces that list and turns the hybrid off with no error. If TLS terminates at a CDN or a load balancer, that is where the configuration counts, and the stretch to the application has to be looked at separately.",
+        "The first packet grows. The client's part goes from 32 bytes, in X25519, to 1,216, and the server's goes to 1,120. As a result, the first TLS message, the ClientHello, may no longer fit in one packet. Google asks for testing that servers, firewalls and bot and DDoS protection accept the split message. An old device that expects everything in one packet may drop the connection, and the symptom would be a timeout on only some phones.",
+        "Certificates are a separate matter. The hybrid exchange protects confidentiality, not the server's identity, which still relies on classical signatures. In parallel, Android will stop trusting public CAs, root or intermediate, with an ECDSA P-256 key, shortly after Chrome does the same in March 2027. A P-256 certificate for the site itself is still accepted. Anyone pinning certificates in an app should review the pins before then.",
+        "How to test. With OpenSSL 3.5 on the client, the command \"openssl s_client -groups X25519MLKEM768 -tls1_3 -connect host:443\" shows the negotiated group. Google also offers a public beta of its system services for testing on a real device in January.",
+        "Limits of the analysis. I did not test on a device or measure the impact on latency. The announcement gives no compatibility or performance figures, and the dates are Google's plans, which may change.",
+        "What I take from it. Check every point where TLS terminates, not just the main site. Look for fixed curve lists in the configuration and remove them when the library default is better. Log the negotiated group, to know how much of the traffic is already protected. Test the large ClientHello through the WAF and the firewall before January ends. And start with the services whose data must stay confidential for many years."
+      ]
+    }
+  },
+  {
     "slug": "skills-falsas-de-agentes-no-skills-sh",
     "date": "2026-12-21",
     "labs": [
