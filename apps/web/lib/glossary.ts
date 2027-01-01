@@ -337,6 +337,56 @@ export const glossary = {
       en: "Continuous integration: tests and checks that run by themselves on every code change.",
     },
   },
+
+  // Linguagens e memória
+  ownership: {
+    text: {
+      pt: "Modelo em que cada valor na memória tem um único dono. Quando o dono deixa de existir, a memória é liberada, e o compilador impede o uso depois disso.",
+      en: "A model in which every value in memory has a single owner. When the owner goes away, the memory is freed, and the compiler prevents any use after that.",
+    },
+  },
+  "garbage-collector": {
+    text: {
+      pt: "Parte do programa que procura, enquanto ele roda, a memória que ninguém usa mais e a libera. Facilita a vida de quem programa, mas consome CPU e memória.",
+      en: "The part of a program that looks, while it runs, for memory nobody uses anymore and frees it. It makes programming easier but costs CPU and memory.",
+    },
+  },
+  "use-after-free": {
+    text: {
+      pt: "Falha em que o programa usa um trecho de memória depois de liberá-lo. Ele pode ler dados de outra parte do programa, e atacantes exploram isso para tomar o controle.",
+      en: "A flaw where the program uses a piece of memory after freeing it. It may read data from another part of the program, and attackers exploit this to take control.",
+    },
+  },
+  "data-race": {
+    text: {
+      pt: "Duas tarefas mexem no mesmo dado ao mesmo tempo, e pelo menos uma delas escreve. O resultado muda de uma execução para outra e é difícil de reproduzir.",
+      en: "Two tasks touch the same data at the same time, and at least one of them writes. The result changes from run to run and is hard to reproduce.",
+    },
+  },
+  "integer-overflow": {
+    text: {
+      pt: "Acontece quando uma conta passa do maior número que cabe no tipo usado. Sem checagem, o valor dá a volta e recomeça do menor, o que já causou falhas graves.",
+      en: "Happens when a calculation goes past the largest number the type can hold. Without a check, the value wraps around to the smallest, which has caused serious flaws.",
+    },
+  },
+  "supply-chain": {
+    text: {
+      pt: "Ataque que chega por algo em que você confia, como uma biblioteca ou ferramenta usada no projeto, em vez de atacar o seu sistema diretamente.",
+      en: "An attack that arrives through something you trust, such as a library or tool used in the project, instead of targeting your system directly.",
+    },
+  },
+  ffi: {
+    text: {
+      pt: "Foreign function interface: o mecanismo que permite a uma linguagem chamar código escrito em outra, geralmente C. As garantias da linguagem não valem do outro lado.",
+      en: "Foreign function interface: the mechanism that lets one language call code written in another, usually C. The language's guarantees do not hold on the other side.",
+    },
+  },
+  hashdos: {
+    text: {
+      pt: "Ataque de negação de serviço em que alguém envia muitas chaves escolhidas para cair na mesma posição de uma tabela. Cada busca fica lenta, e poucos dados ocupam toda a CPU.",
+      en: "A denial-of-service attack in which someone sends many keys chosen to land in the same position of a table. Every lookup gets slow, and little data takes up all the CPU.",
+    },
+  },
 } satisfies Record<string, GlossaryEntry>;
 
 export type GlossaryId = keyof typeof glossary;
