@@ -6,7 +6,7 @@ Source for the [NoaLab](https://noalab.is-a.dev/) website: the engineering journ
 José Henrique de Sousa Albano, with detailed projects, current study notes and a profile page.
 The repo holds the web app and the infrastructure that deploys it.
 
-**Live:** https://noalab.vercel.app/
+**Live:** https://noalab.is-a.dev/
 
 ## Highlights
 
