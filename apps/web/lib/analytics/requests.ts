@@ -1,7 +1,8 @@
 import { pipeline, recentDays, storeConfigured, today } from "./store";
 
 /*
- * Pedidos a caminhos observados. Quais são fica na variável ANALYTICS_WATCH, com uma regra por linha:
+ * Log de páginas não encontradas: pedidos a endereços que não são páginas do site. O que entra no log é
+ * filtrado pela variável NOT_FOUND_LOG_RULES, com uma regra por linha:
  *   expressão regular
  *   rótulo => expressão regular
  * A regra é testada contra o caminho e contra o caminho com a query string, em minúsculas, e vale a primeira
@@ -25,7 +26,7 @@ export const MAX_PER_DAY = 1000;
 export const MAX_PER_SOURCE = 300;
 const TTL_SECONDS = RETENTION_DAYS * 24 * 60 * 60;
 
-export interface WatchedRequest {
+export interface LoggedRequest {
   /** Momento, em ISO 8601 (UTC). */
   at: string;
   method: string;
@@ -41,7 +42,7 @@ export interface WatchedRequest {
   agent: string;
   referer: string;
   contentType: string;
-  /** Impressão digital TLS (JA4): identifica a ferramenta mesmo quando o user agent mente. */
+  /** Impressão digital TLS (JA4) do cliente, ou "". */
   ja4: string;
 }
 
@@ -65,7 +66,7 @@ function parseRules(source: string): Rule[] {
   });
 }
 
-const rules = parseRules(process.env.ANALYTICS_WATCH ?? "");
+const rules = parseRules(process.env.NOT_FOUND_LOG_RULES ?? "");
 
 /** Regra que casa com o caminho (com ou sem query string), se houver. */
 function ruleFor(target: string): Rule | undefined {
@@ -84,7 +85,7 @@ export function labelOf(path: string): string {
   return ruleFor(path)?.label ?? "";
 }
 
-export function isWatched(target: string): boolean {
+export function shouldLog(target: string): boolean {
   // Prévias da Vercel não entram na conta, como nos acessos.
   const env = process.env.VERCEL_ENV;
   if (!rules.length || !storeConfigured() || (env && env !== "production")) return false;
@@ -122,7 +123,7 @@ function redact(target: string): string {
   return (path + query).replace(EMAIL, "[email]");
 }
 
-export function describeRequest(req: { method: string; url: string; headers: Headers }): WatchedRequest {
+export function describeRequest(req: { method: string; url: string; headers: Headers }): LoggedRequest {
   const { pathname, search } = new URL(req.url);
   const get = (name: string) => req.headers.get(name) ?? "";
   // Na Vercel os cabeçalhos x-vercel-* e x-forwarded-for são escritos pela plataforma, não pelo cliente.
@@ -146,7 +147,7 @@ export function describeRequest(req: { method: string; url: string; headers: Hea
 // Depois que o limite do dia estoura, esta instância para de chamar o Redis, para não gastar a cota.
 let fullDay = "";
 
-export async function recordRequest(request: WatchedRequest): Promise<void> {
+export async function recordRequest(request: LoggedRequest): Promise<void> {
   const day = today();
   if (fullDay === day) return;
   const keys = ["total", "sources", "paths", "log"].map((name) => `req:${name}:${day}`);
@@ -175,10 +176,10 @@ export interface Source {
   count: number;
 }
 
-export interface WatchReport {
+export interface RequestReport {
   total: number;
   /** Pedidos mais recentes, do mais novo para o mais antigo. */
-  recent: WatchedRequest[];
+  recent: LoggedRequest[];
   sources: Source[];
   /** Pedidos por caminho e por rótulo, incluindo os que passaram do limite de detalhes. */
   paths: Map<string, number>;
@@ -195,16 +196,16 @@ async function* readDays(days: string[], commands: (day: string) => (string | nu
   }
 }
 
-const parseLog = (lines: unknown) => ((lines ?? []) as string[]).map((line) => JSON.parse(line) as WatchedRequest);
+const parseLog = (lines: unknown) => ((lines ?? []) as string[]).map((line) => JSON.parse(line) as LoggedRequest);
 
 function addAll(target: Map<string, number>, flat: unknown) {
   const list = (flat ?? []) as string[];
   for (let i = 0; i < list.length; i += 2) target.set(list[i], (target.get(list[i]) ?? 0) + Number(list[i + 1]));
 }
 
-export async function readRequests(days: number, recentLimit: number): Promise<WatchReport> {
+export async function readRequests(days: number, recentLimit: number): Promise<RequestReport> {
   const sources = new Map<string, number>();
-  const report: WatchReport = { total: 0, recent: [], sources: [], paths: new Map(), labels: new Map() };
+  const report: RequestReport = { total: 0, recent: [], sources: [], paths: new Map(), labels: new Map() };
   const read = readDays(
     recentDays(Math.min(days, RETENTION_DAYS)),
     (day) => [
@@ -237,7 +238,7 @@ export async function readRequests(days: number, recentLimit: number): Promise<W
 export interface DayLog {
   day: string;
   total: number;
-  requests: (WatchedRequest & { label: string })[];
+  requests: (LoggedRequest & { label: string })[];
 }
 
 /** Registro completo, do dia mais antigo para o mais novo, sem os dias vazios. */

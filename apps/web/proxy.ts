@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextFetchEvent, NextRequest } from "next/server";
-import { describeRequest, isWatched, recordRequest } from "@/lib/analytics/requests";
+import { describeRequest, shouldLog, recordRequest } from "@/lib/analytics/requests";
 
 // O "next start" passa duas vezes por aqui quando o pedido termina em 404. O valor aleatório marca
 // o pedido já registrado sem que um cliente consiga imitar a marca.
@@ -9,12 +9,12 @@ const seen = crypto.randomUUID();
 
 export function proxy(request: NextRequest, event: NextFetchEvent) {
   const { pathname, search } = request.nextUrl;
-  const watched = isWatched(pathname + search) && request.headers.get(SEEN_HEADER) !== seen;
+  const logged = shouldLog(pathname + search) && request.headers.get(SEEN_HEADER) !== seen;
   // O registro corre em segundo plano e o pedido segue o caminho normal, com a resposta de sempre.
-  if (watched) event.waitUntil(recordRequest(describeRequest(request)).catch(console.error));
+  if (logged) event.waitUntil(recordRequest(describeRequest(request)).catch(console.error));
 
   if (pathname !== "/") {
-    if (!watched) return NextResponse.next();
+    if (!logged) return NextResponse.next();
     const headers = new Headers(request.headers);
     headers.set(SEEN_HEADER, seen);
     return NextResponse.next({ request: { headers } });

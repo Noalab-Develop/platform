@@ -43,7 +43,7 @@ apps/web/
   app/[locale]/      # root layout, home, projetos, estudos, vulnerabilidades, sobre, tags
   app/api/vulnerabilidades/refresh/  # trigger for the vulnerability feed
   app/api/analytics/view/            # records a page view
-  app/api/analytics/requests/        # exports the watched requests (needs the dashboard session)
+  app/api/analytics/requests/        # exports the not-found log (needs the dashboard session)
   app/api/posts/[slug]/              # likes and comments of a study note
   app/sitemap.ts     # sitemap with pt/en alternates
   app/robots.ts
@@ -113,7 +113,7 @@ Configuration, in Vercel (Production), followed by a new deploy:
 |---|---|
 | `KV_REST_API_URL`, `KV_REST_API_TOKEN` | created when an Upstash Redis database (Vercel Marketplace) is connected to the project |
 | `ANALYTICS_PASSWORD` | the dashboard password: a long random string |
-| `ANALYTICS_WATCH` (optional) | extra paths to record, one rule per line: a regular expression, or `label => expression`. The dashboard shows and exports these requests (CSV and JSON). They are deleted after 180 days |
+| `NOT_FOUND_LOG_RULES` (optional) | which not-found requests to log, one rule per line: a regular expression, or `label => expression`. The dashboard shows and exports these requests (CSV and JSON). They are deleted after 180 days |
 
 Without them the site works normally and nothing is recorded.
 
