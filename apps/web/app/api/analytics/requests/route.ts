@@ -37,7 +37,7 @@ async function* json(days: AsyncGenerator<DayLog>) {
   yield "\n]}\n";
 }
 
-/** Exporta o registro completo dos pedidos observados. Só com a sessão do painel. */
+/** Exporta o log completo de páginas não encontradas. Só com a sessão do painel. */
 export async function GET(req: Request) {
   if (!storeConfigured() || !sessionValid((await cookies()).get(SESSION_COOKIE)?.value)) {
     return new Response("Unauthorized", { status: 401 });

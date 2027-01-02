@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { SESSION_COOKIE, authConfigured, sessionValid } from "@/lib/analytics/auth";
 import { analyticsCopy } from "@/lib/analytics/copy";
 import { pageLabel, splitPath } from "@/lib/analytics/pages";
-import { readRequests, type WatchReport } from "@/lib/analytics/requests";
+import { readRequests, type RequestReport } from "@/lib/analytics/requests";
 import { readViews, storeConfigured, type DayViews } from "@/lib/analytics/store";
 import { readModeration, type Moderation } from "@/lib/posts/store";
 import { locales, type Locale } from "@/locales";
@@ -115,7 +115,7 @@ export default async function AnalyticsPage({
     console.error(e);
     return null;
   };
-  const [days, requests, moderation]: [DayViews[] | null, WatchReport | null, Moderation | null] = await Promise.all([
+  const [days, requests, moderation]: [DayViews[] | null, RequestReport | null, Moderation | null] = await Promise.all([
     readViews(period).catch(failed),
     readRequests(period, 50).catch(failed),
     readModeration().catch(failed),

@@ -1,5 +1,5 @@
 import { analyticsCopy } from "@/lib/analytics/copy";
-import { labelOf, type WatchReport } from "@/lib/analytics/requests";
+import { labelOf, type RequestReport } from "@/lib/analytics/requests";
 import type { Locale } from "@/locales";
 
 const CARD = "rounded-md border border-stone-200 bg-white p-5";
@@ -10,8 +10,8 @@ const NUM = "py-2 pr-4 text-right font-mono tabular-nums";
 const CLIENT_TEXT = "break-all font-mono text-xs text-stone-700";
 const TOP = 15;
 
-/** Seção do painel com os pedidos a caminhos observados e a origem deles. */
-export function Requests({ report, locale }: { report: WatchReport | null; locale: Locale }) {
+/** Seção do painel com o log de páginas não encontradas. */
+export function Requests({ report, locale }: { report: RequestReport | null; locale: Locale }) {
   const c = analyticsCopy[locale];
   const t = c.requests;
   const lang = locale === "pt" ? "pt-BR" : "en-US";

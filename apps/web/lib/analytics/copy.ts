@@ -27,8 +27,8 @@ const pt = {
   clearDay: "Ver o período todo",
   empty: "Nenhum acesso registrado ainda.",
   requests: {
-    title: "Pedidos observados",
-    intro: "Pedidos aos caminhos definidos em ANALYTICS_WATCH. Ficam guardados por 180 dias, com a rede de origem no lugar do IP completo.",
+    title: "Páginas não encontradas",
+    intro: "Pedidos a endereços que não são páginas do site, filtrados por NOT_FOUND_LOG_RULES. Ficam guardados por 180 dias, com a rede de origem no lugar do IP completo.",
     total: "Pedidos",
     sources: "Origens",
     labels: "Categorias",
@@ -75,8 +75,8 @@ export const analyticsCopy: Record<Locale, typeof pt> = {
     clearDay: "Show the whole period",
     empty: "No views recorded yet.",
     requests: {
-      title: "Watched requests",
-      intro: "Requests for the paths set in ANALYTICS_WATCH. Kept for 180 days, with the source network instead of the full IP.",
+      title: "Pages not found",
+      intro: "Requests for addresses that are not pages of the site, filtered by NOT_FOUND_LOG_RULES. Kept for 180 days, with the source network instead of the full IP.",
       total: "Requests",
       sources: "Sources",
       labels: "Categories",

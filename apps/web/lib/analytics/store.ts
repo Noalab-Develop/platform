@@ -2,7 +2,7 @@
  * Contagem de acessos no Redis (Upstash), pela API REST.
  * Cada dia é um hash "views:AAAA-MM-DD", com um campo por caminho ("/pt/estudos/x") e o total de acessos.
  * Nada que identifique o visitante é guardado. Os dias não expiram.
- * Os pedidos observados ficam em chaves separadas (requests.ts).
+ * O log de páginas não encontradas fica em chaves separadas (requests.ts).
  */
 const TIME_ZONE = "America/Sao_Paulo";
 const LOGIN_WINDOW_SECONDS = 15 * 60;
