@@ -92,6 +92,16 @@ export const labs: Lab[] = [
     },
     stack: ["Python", "FinOps", "FOCUS", "LLM"],
   },
+  {
+    slug: "blood-lab",
+    url: "https://github.com/Heinric/blood-lab",
+    title: { pt: "Blood na prática: segurança e comparação com Go", en: "Blood in practice: security and a comparison with Go" },
+    summary: {
+      pt: "Laboratório que testa as garantias de segurança da linguagem Blood 0.0.30 e compara seu desempenho com Go. Programas inseguros e dependências maliciosas inofensivas verificam o que o compilador barra, e outros casos mostram o que ainda passa, como HashDoS no mapa padrão. O projeto principal é um analisador de logs de acesso que aponta sinais de ataque, escrito nas duas linguagens com a mesma saída. Todos os testes e o benchmark podem ser repetidos com scripts.",
+      en: "A lab that tests the security guarantees of the Blood language 0.0.30 and compares its performance with Go. Unsafe programs and harmless malicious dependencies check what the compiler blocks, and other cases show what still gets through, such as HashDoS on the default map. The main project is an access log analyzer that flags signs of attack, written in both languages with the same output. Every test and the benchmark can be repeated with scripts.",
+    },
+    stack: ["Blood", "Go", "AppSec", "Benchmark"],
+  },
 ];
 
 export function getLab(slug: string) {
@@ -114,6 +124,9 @@ export const studies: Study[] = [
   {
     "slug": "linguagem-blood-seguranca-e-desempenho",
     "date": "2027-01-01",
+    "labs": [
+      "blood-lab"
+    ],
     "references": [
       {
         "title": "Blood: official repository",
