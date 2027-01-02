@@ -25,7 +25,7 @@ export function GET() {
     "## Career",
     ...s.timeline.map((i) => `- ${i.period} | ${i.place} | ${i.role}: ${i.detail}`),
     "",
-    "## Projects (hands-on professional work)",
+    "## Projects (professional work and personal labs)",
   ];
   for (const p of getProjects("en")) {
     lines.push(

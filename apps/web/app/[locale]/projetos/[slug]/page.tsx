@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Tags } from "@/components/Tags";
+import { getLab } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { getDictionary, locales, type Locale } from "@/locales";
 
@@ -38,6 +39,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
   const p = dict.projects.find((x) => x.slug === slug);
   if (!p) notFound();
   const s = dict.project;
+  const lab = getLab(slug);
 
   return (
     <article className="mx-auto max-w-3xl">
@@ -50,6 +52,11 @@ export default async function ProjectPage({ params }: { params: Params }) {
         {s.role}: {p.role}
       </p>
       <div className="mt-4"><Tags locale={l} tags={p.tags} /></div>
+      {lab && (
+        <a href={lab.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block font-mono text-xs text-[#1e4fa3] hover:underline">
+          {dict.site.labs.code} ↗
+        </a>
+      )}
       <p className="mt-8 font-serif text-xl leading-relaxed text-stone-700">{p.description}</p>
 
       <aside className="mt-8 rounded-md border border-stone-200 bg-white p-5">
