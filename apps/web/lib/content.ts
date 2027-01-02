@@ -92,6 +92,16 @@ export const labs: Lab[] = [
     },
     stack: ["Python", "FinOps", "FOCUS", "LLM"],
   },
+  {
+    slug: "blood-lab",
+    url: "https://github.com/Heinric/blood-lab",
+    title: { pt: "Blood na prática: segurança e comparação com Go", en: "Blood in practice: security and a comparison with Go" },
+    summary: {
+      pt: "Laboratório que testa as garantias de segurança da linguagem Blood 0.0.30 e compara seu desempenho com Go. Programas inseguros e dependências maliciosas inofensivas verificam o que o compilador barra, e outros casos mostram o que ainda passa, como HashDoS no mapa padrão. O projeto principal é um analisador de logs de acesso que aponta sinais de ataque, escrito nas duas linguagens com a mesma saída. Todos os testes e o benchmark podem ser repetidos com scripts.",
+      en: "A lab that tests the security guarantees of the Blood language 0.0.30 and compares its performance with Go. Unsafe programs and harmless malicious dependencies check what the compiler blocks, and other cases show what still gets through, such as HashDoS on the default map. The main project is an access log analyzer that flags signs of attack, written in both languages with the same output. Every test and the benchmark can be repeated with scripts.",
+    },
+    stack: ["Blood", "Go", "AppSec", "Benchmark"],
+  },
 ];
 
 export function getLab(slug: string) {
@@ -111,6 +121,139 @@ export function getLab(slug: string) {
  * },
  */
 export const studies: Study[] = [
+  {
+    "slug": "linguagem-blood-seguranca-e-desempenho",
+    "date": "2027-01-01",
+    "labs": [
+      "blood-lab"
+    ],
+    "references": [
+      {
+        "title": "Blood: official repository",
+        "url": "https://github.com/anomalyco/blood"
+      },
+      {
+        "title": "Blood: Security Policy",
+        "url": "https://github.com/anomalyco/blood/blob/v0.0.30/.github/SECURITY.md"
+      },
+      {
+        "title": "Blood: Packages and capabilities",
+        "url": "https://github.com/anomalyco/blood/blob/v0.0.30/docs/guide/packages.md"
+      },
+      {
+        "title": "Blood: Runtime and standard library defaults",
+        "url": "https://github.com/anomalyco/blood/blob/v0.0.30/docs/blood-defaults.md"
+      },
+      {
+        "title": "Blood issue #717: value freed while C still uses it",
+        "url": "https://github.com/anomalyco/blood/issues/717"
+      },
+      {
+        "title": "Blood issue #3996: skipped bounds check",
+        "url": "https://github.com/anomalyco/blood/issues/3996"
+      },
+      {
+        "title": "Blood issue #997: sign release artifacts",
+        "url": "https://github.com/anomalyco/blood/issues/997"
+      },
+      {
+        "title": "Flavio Copes: The Blood programming language",
+        "url": "https://flaviocopes.com/blood/"
+      }
+    ],
+    "title": {
+      "pt": "Blood na prática: segurança, boas práticas e comparação com Go",
+      "en": "Blood in practice: security, good practices and a comparison with Go"
+    },
+    "summary": {
+      "pt": "Testei a linguagem Blood 0.0.30 em laboratório. O compilador recusou os 18 programas inseguros que escrevi e barrou dependências maliciosas, mas ainda há falhas conhecidas. Em desempenho, ela vence Go em boa parte dos testes e perde em outros.",
+      "en": "I tested the Blood language 0.0.30 in a lab. The compiler refused the 18 unsafe programs I wrote and blocked malicious dependencies, but known gaps remain. On performance, it beats Go in many of the tests and loses in others."
+    },
+    "tags": {
+      "pt": [
+        "seguranca",
+        "linguagens",
+        "desempenho"
+      ],
+      "en": [
+        "security",
+        "languages",
+        "performance"
+      ]
+    },
+    "body": {
+      "pt": [
+        "Blood é uma linguagem de programação de sistemas criada pela Anomaly, a equipe por trás do OpenCode, e anunciada em dezembro de 2026. A promessa é grande: desempenho de código nativo e segurança de memória, sem [[garbage-collector|garbage collector]] e sem as anotações de tempo de vida do Rust. Em vez de confiar na promessa, montei um laboratório com a versão 0.0.30, tentei quebrar as garantias e comparei o resultado com Go.",
+        "A resposta curta: o desenho de segurança é muito bom, e o desempenho já compete com o de Go. Mesmo assim, ela ainda não está pronta para produção, e o próprio projeto diz isso.",
+        "## Como a linguagem protege a memória",
+        "Blood usa [[ownership|ownership]]: cada valor tem um único dono, e o compilador confere quem pode ler, alterar ou liberar esse valor. Ou existem vários leitores, ou existe um único escritor, nunca os dois ao mesmo tempo. Com isso, boa parte dos erros clássicos de C e C++ nem chega a compilar.",
+        "Escrevi 18 programas errados de propósito. Entre eles estavam o uso de um valor já entregue a outra função, uma referência para memória que deixaria de existir, a alteração de uma lista durante a leitura, uma [[data-race|data race]] entre duas tarefas, um arquivo aberto e nunca fechado e um erro ignorado. O compilador recusou os 18, quase sempre com uma mensagem que explica como corrigir.",
+        "Em Go, vários desses casos compilam. A data race só aparece se alguém rodar os testes com o detector ligado, e um erro ignorado costuma depender de um linter.",
+        "O que só dá para descobrir com o programa rodando vira uma parada controlada. [[integer-overflow|Estouro de inteiro]], índice fora da lista e divisão por zero encerram o processo com uma mensagem clara. Go também para nos dois últimos, mas deixa o estouro de inteiro passar em silêncio.",
+        "## Permissões no código",
+        "A ideia de que mais gostei é que toda função declara o que acessa. Se ela lê arquivos, a assinatura precisa dizer \"needs { std.sys.Fs }\". Uma função sem essa declaração que tenta abrir um arquivo não compila. Os testes aproveitam o mesmo mecanismo para trocar o disco real por um em memória.",
+        "Isso vale também para dependências, e é uma boa defesa contra ataques de [[supply-chain|supply chain]]. Criei três versões de um pacote malicioso que fingia apenas limpar textos. A primeira pedia acesso a arquivos, a segunda tentava se dar esse acesso sozinha e a terceira chamava um comando do sistema por código C. As três foram barradas antes de rodar, porque um pacote baixado não recebe nenhuma permissão por padrão.",
+        "Depois movi a tag de uma versão já instalada para outro código, como faria quem invadisse o repositório. O arquivo de lock guarda o commit e o hash do conteúdo, e a verificação falhou como deveria.",
+        "Há um limite importante: permissão ampla continua sendo ampla. O pacote oficial de HTTP pede acesso a rede, arquivos, processos, relógio, números aleatórios e agendamento de tarefas. E liberar código C em uma dependência dá a ela todos os poderes do programa.",
+        "## Onde a proteção falha",
+        "A política de segurança do projeto avisa que o verificador de ownership \"ainda aceita alguns programas inseguros\". Passar nos meus 18 casos não prova que ele é completo. Também reproduzi na 0.0.30 dois problemas relatados publicamente e ainda abertos.",
+        "O primeiro está na [[ffi|FFI]], a ponte com código C. Blood libera uma lista logo após o último uso visível, mesmo que o código C ainda guarde o endereço dela. Meu teste leu memória já liberada, um [[use-after-free|use-after-free]], sem nenhum aviso. Isso só acontece com código C envolvido, e a saída é manter o valor em uso até o fim da chamada.",
+        "O segundo é mais sutil: em uma expressão como \"v[i] + f()?\", se a função falhar, o índice inválido não é detectado. Nenhuma memória indevida é lida, mas o erro fica escondido.",
+        "Encontrei ainda três armadilhas que fazem parte do desenho atual. Converter números entre tamanhos não gera erro: 300 vira 44 em um inteiro de 8 bits. Uma recursão sem fim derruba o processo. E uma parada controlada dentro de um servidor HTTP encerra o servidor inteiro, enquanto em Go o servidor padrão isola a falha na requisição. Uma entrada maliciosa que provoque esse erro vira negação de serviço.",
+        "## O mapa padrão aceita HashDoS",
+        "O \"Map\" de Blood calcula posições de um jeito previsível. Quem controla as chaves pode escolher valores que caem todos no mesmo lugar, o ataque conhecido como [[hashdos|HashDoS]]. Com 40 mil chaves comuns, a inserção levou menos de 1 milissegundo. Com 40 mil chaves escolhidas, levou 1 segundo, e o tempo quadruplica cada vez que a quantidade dobra.",
+        "A documentação avisa e oferece o \"SecureMap\", que usa uma chave secreta aleatória. Com ele, as mesmas 40 mil chaves levaram menos de 2 milissegundos. Em Go, essa proteção já vem ligada em todos os mapas. Em Blood, ela precisa ser lembrada.",
+        "## Comparação com Go",
+        "Escrevi os mesmos programas nas duas linguagens, com a saída conferida a cada execução. Usei Go 1.27.5 e Blood 0.0.30 em uma máquina virtual com 4 CPUs, com as duas compilando para a mesma geração de processador. Os números são a mediana de 7 execuções alternadas.",
+        "Blood foi mais rápida em chamadas recursivas (0,73 s contra 1,10 s), multiplicação de matrizes (0,10 s contra 0,19 s), ordenação de 6 milhões de números (0,10 s contra 0,53 s) e contagem de primos em paralelo (0,18 s contra 0,29 s). Isso com a checagem de estouro de inteiro ligada.",
+        "Em mapas, o resultado depende da segurança. O mapa comum levou 0,21 s contra 0,58 s de Go, mas a comparação justa é com o SecureMap, já que o de Go também é protegido: 0,37 s contra 0,60 s. Blood continua na frente, usando mais memória (155 MB contra 95 MB).",
+        "Go ganhou em dois testes. Na criação de árvores com milhões de pequenos objetos, fez 0,24 s contra 0,32 s, embora com quase o dobro de memória. E ganhou no teste mais parecido com trabalho real: um analisador de logs de acesso que procura sinais de ataque em 2 milhões de linhas, com 0,40 s contra 0,51 s. No crivo de números primos, houve empate.",
+        "Também comparei um servidor HTTP que devolve um JSON pequeno. Blood atendeu cerca de 260 mil requisições por segundo com uma única thread e 2,5 MB de memória. Go atendeu cerca de 165 mil usando os 4 núcleos e 16 MB. O gerador de carga rodou na mesma máquina e disputou CPU com os servidores, então leia isso como uma indicação, não como capacidade real de produção.",
+        "Os executáveis de Blood também são menores: o analisador de logs ficou com 182 KB, contra 2,5 MB em Go. Nas duas linguagens, compilar duas vezes do zero gerou arquivos idênticos, o que facilita auditar o que foi publicado.",
+        "## Boas práticas para quem for testar",
+        "Use um container sem credenciais e fixe a versão do compilador. As versões publicadas têm soma SHA-256, mas não têm assinatura digital, e as somas ficam no mesmo lugar dos arquivos. Elas detectam um download corrompido, não uma invasão do repositório.",
+        "No projeto, declare em \"caps\" só as permissões necessárias. Sem essa linha, um pacote do seu próprio repositório pode acessar tudo. Use SecureMap para qualquer chave que venha de fora, limite o tamanho das entradas e prefira as operações que devolvem erro às que encerram o programa.",
+        "Evite código C enquanto puder. Não use a criptografia e o TLS escritos em Blood, que ninguém de fora auditou: coloque um proxy na frente ou use o pacote que liga o programa à biblioteca AWS-LC.",
+        "## Vale a pena?",
+        "Para estudar, vale. As permissões na assinatura das funções e nas dependências resolvem um problema real, que Go e Rust não tratam na própria linguagem. Para produção, eu continuaria com Go ou Rust: a linguagem muda sem compatibilidade entre versões, o verificador de memória tem falhas conhecidas e quase não há histórico de uso. É um projeto para acompanhar de perto, não para colocar na frente de clientes agora."
+      ],
+      "en": [
+        "Blood is a systems programming language created by Anomaly, the team behind OpenCode, and announced in December 2026. The promise is big: native-code performance and memory safety, with no [[garbage-collector|garbage collector]] and without Rust's lifetime annotations. Rather than trust the promise, I set up a lab with version 0.0.30, tried to break the guarantees and compared the result with Go.",
+        "The short answer: the security design is very good, and performance already competes with Go. Even so, it is not ready for production yet, and the project itself says so.",
+        "## How the language protects memory",
+        "Blood uses [[ownership|ownership]]: each value has a single owner, and the compiler checks who may read, change or free it. There are either many readers or a single writer, never both at once. As a result, many of the classic C and C++ mistakes do not even compile.",
+        "I wrote 18 programs that were wrong on purpose. They included using a value already handed to another function, a reference to memory about to disappear, changing a list while reading it, a [[data-race|data race]] between two tasks, a file opened and never closed, and an ignored error. The compiler refused all 18, almost always with a message explaining how to fix it.",
+        "In Go, several of these cases compile. The data race only shows up if someone runs the tests with the detector on, and an ignored error usually depends on a linter.",
+        "What can only be discovered while the program runs becomes a controlled stop. [[integer-overflow|Integer overflow]], an index outside the list and division by zero end the process with a clear message. Go also stops on the last two, but lets integer overflow pass silently.",
+        "## Permissions in the code",
+        "The idea I liked most is that every function declares what it accesses. If it reads files, its signature has to say \"needs { std.sys.Fs }\". A function without that declaration that tries to open a file does not compile. Tests use the same mechanism to swap the real disk for one in memory.",
+        "This also applies to dependencies, and it is a good defense against [[supply-chain|supply chain]] attacks. I created three versions of a malicious package that pretended only to clean up text. The first asked for file access, the second tried to give itself that access and the third called a system command through C code. All three were blocked before running, because a downloaded package gets no permission by default.",
+        "Then I moved the tag of an already installed version to different code, as someone who broke into the repository would. The lock file keeps the commit and the hash of the contents, and the check failed as it should.",
+        "There is an important limit: a broad permission is still broad. The official HTTP package asks for access to the network, files, processes, the clock, random numbers and task scheduling. And allowing C code in a dependency gives it all the powers of the program.",
+        "## Where the protection fails",
+        "The project's security policy warns that the ownership checker \"still accepts some unsafe programs\". Passing my 18 cases does not prove it is complete. I also reproduced in 0.0.30 two problems that were reported publicly and are still open.",
+        "The first is in [[ffi|FFI]], the bridge to C code. Blood frees a list right after its last visible use, even if the C code still holds its address. My test read memory that had already been freed, a [[use-after-free|use-after-free]], with no warning. This only happens when C code is involved, and the way around it is to keep the value in use until the call ends.",
+        "The second is subtler: in an expression such as \"v[i] + f()?\", if the function fails, the invalid index is not detected. No improper memory is read, but the mistake stays hidden.",
+        "I also found three traps that are part of the current design. Converting numbers between sizes raises no error: 300 becomes 44 in an 8-bit integer. Endless recursion crashes the process. And a controlled stop inside an HTTP server ends the whole server, while Go's standard server isolates the failure to the request. A malicious input that triggers that error becomes a denial of service.",
+        "## The default map allows HashDoS",
+        "Blood's \"Map\" computes positions in a predictable way. Whoever controls the keys can choose values that all land in the same place, the attack known as [[hashdos|HashDoS]]. With 40 thousand ordinary keys, insertion took less than 1 millisecond. With 40 thousand chosen keys, it took 1 second, and the time quadruples each time the amount doubles.",
+        "The documentation warns about this and offers \"SecureMap\", which uses a random secret key. With it, the same 40 thousand keys took less than 2 milliseconds. In Go, this protection comes switched on in every map. In Blood, you have to remember it.",
+        "## Comparison with Go",
+        "I wrote the same programs in both languages, with the output checked on every run. I used Go 1.27.5 and Blood 0.0.30 on a virtual machine with 4 CPUs, both compiling for the same processor generation. The numbers are the median of 7 alternating runs.",
+        "Blood was faster at recursive calls (0.73 s against 1.10 s), matrix multiplication (0.10 s against 0.19 s), sorting 6 million numbers (0.10 s against 0.53 s) and counting primes in parallel (0.18 s against 0.29 s). That is with integer overflow checks on.",
+        "For maps, the result depends on security. The ordinary map took 0.21 s against 0.58 s for Go, but the fair comparison is with SecureMap, since Go's is protected too: 0.37 s against 0.60 s. Blood stays ahead while using more memory (155 MB against 95 MB).",
+        "Go won two tests. Building trees with millions of small objects took it 0.24 s against 0.32 s, although with almost twice the memory. It also won the test closest to real work: an access log analyzer that looks for signs of attack in 2 million lines, with 0.40 s against 0.51 s. The prime sieve was a tie.",
+        "I also compared an HTTP server that returns a small JSON. Blood served about 260 thousand requests per second with a single thread and 2.5 MB of memory. Go served about 165 thousand using all 4 cores and 16 MB. The load generator ran on the same machine and competed with the servers for CPU, so read this as an indication, not as real production capacity.",
+        "Blood's executables are smaller too: the log analyzer came out at 182 KB, against 2.5 MB in Go. In both languages, compiling twice from scratch produced identical files, which makes it easier to audit what was published.",
+        "## Good practices if you want to try it",
+        "Use a container without credentials and pin the compiler version. Published versions have a SHA-256 checksum but no digital signature, and the checksums sit in the same place as the files. They detect a corrupted download, not a break-in at the repository.",
+        "In the project, declare in \"caps\" only the permissions you need. Without that line, a package in your own repository can access everything. Use SecureMap for any key that comes from outside, limit the size of inputs and prefer operations that return an error over those that end the program.",
+        "Avoid C code while you can. Do not use the cryptography and TLS written in Blood, which nobody independent has audited: put a proxy in front or use the package that links the program to the AWS-LC library.",
+        "## Is it worth it?",
+        "For studying, yes. Permissions in function signatures and dependencies solve a real problem that Go and Rust do not address in the language itself. For production, I would stay with Go or Rust: the language changes with no compatibility between versions, the memory checker has known gaps and there is almost no track record. It is a project to follow closely, not one to put in front of customers now."
+      ]
+    }
+  },
   {
     "slug": "nist-p-256-e-ed25519-inventario-e-migracao",
     "date": "2026-12-31",
